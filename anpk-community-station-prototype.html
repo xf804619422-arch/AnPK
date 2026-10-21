@@ -276,6 +276,7 @@
     .map-options { display: grid; gap: 8px; margin-top: 12px; }
     .map-option { width: 100%; border: 1px solid var(--line); border-radius: 11px; background: #fbfdfc; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 14px; cursor: pointer; text-align: left; }
     .map-option:hover, .map-option.selected { border-color: #8bc8be; background: var(--brand-soft); }
+    .map-option:disabled { opacity: .5; cursor: not-allowed; }
     .map-option strong { display: block; font-size: 11px; }
     .map-option small { display: block; color: var(--muted); margin-top: 3px; font-size: 9px; }
     .map-option > span { color: var(--brand); font-size: 10px; font-weight: 800; }
@@ -432,6 +433,9 @@
         healthHours: '09:00–20:00',
         bloodHours: '09:00–18:00',
         stationProfile: { address:'广州市天河区体育西路 128 号', lng:'113.3236', lat:'23.1321', phone:'020-8898 2271' },
+        stationName: '天河悦康社区合作站',
+        stationRegion: '广东省 · 广州市 · 天河区',
+        stationChange: { status: 'none', submittedAt: '', rejectReason: '', items: [] },
         orderFilter: 'all', orderQuery: '', selectedOrderId: null, verifyOrderId: null,
         boundUserFilter: 'all', boundUserQuery: '', boundUserTotal: 386,
         boundCommissionTotal: 28460,
@@ -451,9 +455,9 @@
           { id:'KC20260824011', type:'订单锁定', qty:-1, before:46, after:45, ref:'ZT202608240061', time:'2026-08-24 14:56' }
         ],
         workers: [
-          { id:'W01', name:'梁欣怡', phone:'138****9031', health:true, blood:false, joined:'2026-07-18', records:36 },
-          { id:'W02', name:'徐文浩', phone:'186****3817', health:true, blood:true, joined:'2026-07-22', records:48 },
-          { id:'W03', name:'林晓雯', phone:'139****6789', health:false, blood:true, joined:'2026-08-02', records:21 }
+          { id:'W01', name:'梁欣怡', phone:'138****9031', health:true, blood:false, joined:'2026-07-18', records:36, verifiedOrders:128, bloodForms:0 },
+          { id:'W02', name:'徐文浩', phone:'186****3817', health:true, blood:true, joined:'2026-07-22', records:48, verifiedOrders:236, bloodForms:187 },
+          { id:'W03', name:'林晓雯', phone:'139****6789', health:false, blood:true, joined:'2026-08-02', records:21, verifiedOrders:0, bloodForms:232 }
         ],
         logs: [
           { type:'采血服务', action:'接收采血单', detail:'采血单 CX202608250047', time:'2026-08-26 09:12', operator:'站点管理员' },
@@ -628,7 +632,7 @@
         const list = state.workers.filter(w => w[type]);
         return `${head(isHealth?'HEALTH STAFF':'BLOOD COLLECTION STAFF',isHealth?'健康服务工作人员':'采血服务工作人员',isHealth?'被授权后，工作人员可在小程序扫描核销二维码并处理本站自提订单。':'被授权后，工作人员可在小程序接收采血单并登记样本寄出。',`<button class="btn primary" data-action="open-add-worker" data-type="${type}">添加工作人员</button>`)}
           <div class="notice blue"><strong>工作人员与管理员账号相互独立</strong>管理员通过已注册小程序的手机号添加人员。一个用户暂不允许归属于多个社区合作站，但可以同时获得本站两项服务权限。</div>
-          <div class="section card table-card"><table><thead><tr><th>工作人员</th><th>手机号码</th><th>本站权限</th><th>加入时间</th><th>累计业务操作</th><th>操作</th></tr></thead><tbody>${list.map(w=>`<tr><td><div class="cell-main">${w.name}</div><div class="cell-sub">人员编号 ${w.id}</div></td><td>${w.phone}</td><td>${w.health?'<span class="badge green">健康服务</span>':''} ${w.blood?'<span class="badge blue">采血服务</span>':''}</td><td>${w.joined}</td><td>${w.records} 次</td><td><div class="table-actions"><button class="btn small ghost" data-action="view-worker" data-id="${w.id}">查看记录</button><button class="btn small danger" data-action="unbind-worker" data-id="${w.id}" data-type="${type}">解绑</button></div></td></tr>`).join('')}</tbody></table>${pager(list.length)}</div>`;
+          <div class="section card table-card"><table><thead><tr><th>工作人员</th><th>手机号码</th><th>本站权限</th><th>核销订单</th><th>采血单</th><th>加入时间</th><th>操作</th></tr></thead><tbody>${list.map(w=>`<tr><td><div class="cell-main">${w.name}</div><div class="cell-sub">人员编号 ${w.id}</div></td><td>${w.phone}</td><td>${w.health?'<span class="badge green">健康服务</span>':''} ${w.blood?'<span class="badge blue">采血服务</span>':''}</td><td><strong>${w.verifiedOrders}</strong> 笔</td><td><strong>${w.bloodForms}</strong> 张</td><td>${w.joined}</td><td><div class="table-actions"><button class="btn small ghost" data-action="view-worker" data-id="${w.id}">查看记录</button><button class="btn small danger" data-action="unbind-worker" data-id="${w.id}" data-type="${type}">解绑</button></div></td></tr>`).join('')}</tbody></table>${pager(list.length)}</div>`;
       }
 
       function bloodOverviewPage() {
@@ -700,10 +704,17 @@
 
       function stationProfilePage() {
         const profile = state.stationProfile;
-        return `${head('STATION PROFILE','站点资料','查看社区合作站主体信息，维护服务地址、联系电话和营业时间。',`<button class="btn primary" data-action="edit-station-profile">编辑站点资料</button>`)}
+        const change = state.stationChange;
+        const changePending = change.status === 'pending';
+        const changeRejected = change.status === 'rejected';
+        const changeBadge = changePending ? '<span class="badge orange">待审核</span>' : changeRejected ? '<span class="badge red">审核驳回</span>' : '<span class="badge green">已通过</span>';
+        const itemsSummary = change.items.map(i => i.field).join('、');
+        const fieldPending = field => changePending && change.items.some(i => i.field === field) ? '<span class="badge orange">待审核</span>' : '';
+        return `${head('STATION PROFILE','站点资料','查看社区合作站主体信息，维护服务地址、联系电话和营业时间；站点名称、区域、详细地址、开通服务变更需平台审核。',`<button class="btn primary" data-action="edit-station-profile">编辑站点资料</button>`)}
           <div class="grid cols-2"><div class="card service-card"><span class="service-icon">健</span><div><strong>健康服务</strong><p>承接用户到站自提订单，查看通用采集盒库存</p></div><span class="badge ${state.healthOpen?'green':'gray'}">${state.healthOpen?'营业已开启':'营业已关闭'}</span></div><div class="card service-card"><span class="service-icon blue">采</span><div><strong>采血服务</strong><p>接收用户采血单，线下采血并寄送样本</p></div><span class="badge ${state.bloodOpen?'green':'gray'}">${state.bloodOpen?'营业已开启':'营业已关闭'}</span></div></div>
-          <div class="profile-grid section"><div class="card profile-card"><h3>主体资料</h3><div class="info-row"><span>站点名称</span><strong>天河悦康社区合作站</strong></div><div class="info-row"><span>所属地区</span><strong>广东省 · 广州市 · 天河区</strong></div><div class="info-row"><span>城市合伙人</span><strong>广州城市运营中心</strong></div><div class="info-row"><span>联系人</span><strong>陈女士 · 138****6208</strong></div><div class="info-row"><span>创建时间</span><strong>2026-07-15</strong></div></div>
-          <div class="card profile-card"><div class="panel-title"><h3>地址与服务时间</h3><button class="btn small secondary" data-action="edit-station-profile">编辑</button></div><div class="info-row"><span>服务地址</span><strong>${profile.address}</strong></div><div class="info-row"><span>经纬度</span><strong>${profile.lng}, ${profile.lat}</strong></div><div class="info-row"><span>联系电话</span><strong>${profile.phone}</strong></div><div class="info-row"><span>健康服务时间</span><strong>${state.healthHours}</strong></div><div class="info-row"><span>采血服务时间</span><strong>${state.bloodHours}</strong></div><div style="display:flex;gap:9px;margin-top:16px"><button class="btn secondary" data-action="edit-hours" data-type="health">编辑健康服务时间</button><button class="btn ghost" data-action="edit-hours" data-type="blood">查看采血服务时间</button></div></div></div>`;
+          ${change.status !== 'none' ? `<div class="card detail-card section"><div class="detail-title"><h3>信息变更审核</h3>${changeBadge}</div>${changePending ? `<div class="notice green"><strong>变更审核中</strong>提交于 ${change.submittedAt}，审核通过后生效。</div><div class="info-row" style="margin-top:10px"><span>变更内容</span><strong>${esc(itemsSummary)}</strong></div><div style="margin-top:12px;display:flex;gap:8px"><button class="btn small primary" data-action="demo-change-approve">原型演示：模拟通过</button><button class="btn small danger" data-action="demo-change-reject">原型演示：模拟驳回</button></div>` : changeRejected ? `<div class="notice red"><strong>变更被驳回</strong>${esc(change.rejectReason)}</div>` : `<div class="notice green"><strong>变更已通过</strong>新信息已生效。</div>`}</div>` : ''}
+          <div class="profile-grid section"><div class="card profile-card"><h3>主体资料</h3><div class="info-row"><span>站点名称</span><strong>${state.stationName} ${fieldPending('站点名称')}</strong></div><div class="info-row"><span>所属地区</span><strong>${state.stationRegion} ${fieldPending('所属地区')}</strong></div><div class="info-row"><span>城市合伙人</span><strong>广州城市运营中心</strong></div><div class="info-row"><span>联系人</span><strong>陈女士 · 138****6208</strong></div><div class="info-row"><span>创建时间</span><strong>2026-07-15</strong></div></div>
+          <div class="card profile-card"><div class="panel-title"><h3>地址与服务时间</h3><button class="btn small secondary" data-action="edit-station-profile">编辑</button></div><div class="info-row"><span>服务地址</span><strong>${profile.address} ${fieldPending('详细地址')}</strong></div><div class="info-row"><span>经纬度</span><strong>${profile.lng}, ${profile.lat}</strong></div><div class="info-row"><span>联系电话</span><strong>${profile.phone}</strong></div><div class="info-row"><span>健康服务时间</span><strong>${state.healthHours}</strong></div><div class="info-row"><span>采血服务时间</span><strong>${state.bloodHours}</strong></div><div style="display:flex;gap:9px;margin-top:16px"><button class="btn secondary" data-action="edit-hours" data-type="health">编辑健康服务时间</button><button class="btn ghost" data-action="edit-hours" data-type="blood">查看采血服务时间</button></div></div></div>`;
       }
 
       function logsPage() {
@@ -789,35 +800,94 @@
 
       function openStationProfileEditor() {
         const profile = state.stationProfile;
+        const change = state.stationChange;
+        const changePending = change.status === 'pending';
+        const changeRejected = change.status === 'rejected';
+        const nameItem = change.items.find(i => i.field === '站点名称');
+        const regionItem = change.items.find(i => i.field === '所属地区');
+        const addressItem = change.items.find(i => i.field === '详细地址');
+        const editName = changeRejected && nameItem ? nameItem.after : state.stationName;
+        const editProvince = changeRejected && regionItem ? regionItem.province : (state.stationRegion.split(' · ')[0] || '广东省');
+        const editCity = changeRejected && regionItem ? regionItem.city : (state.stationRegion.split(' · ')[1] || '广州市');
+        const editAddress = changeRejected && addressItem ? addressItem.after : profile.address;
+        const editLng = changeRejected && addressItem ? addressItem.lng : profile.lng;
+        const editLat = changeRejected && addressItem ? addressItem.lat : profile.lat;
+        const disabled = changePending ? 'disabled' : '';
+        const provinces = ['广东省','浙江省','江苏省','四川省'];
+        const cities = ['广州市','深圳市','佛山市','东莞市'];
+        const provinceOptions = provinces.map(p => `<option ${p===editProvince?'selected':''}>${p}</option>`).join('');
+        const cityOptions = cities.map(c => `<option ${c===editCity?'selected':''}>${c}</option>`).join('');
         const locations = [
           { address:'广州市天河区体育西路 128 号', lng:'113.3236', lat:'23.1321', note:'体育西路 · 距当前定位约 20 米' },
           { address:'广州市天河区花城大道 62 号', lng:'113.3269', lat:'23.1196', note:'花城大道 · 距当前定位约 1.6 公里' },
           { address:'广州市天河区黄埔大道西 100 号', lng:'113.3351', lat:'23.1268', note:'黄埔大道西 · 距当前定位约 2.1 公里' }
         ];
-        const options = locations.map((location,index)=>`<button class="map-option ${location.address===profile.address||(!locations.some(item=>item.address===profile.address)&&index===0)?'selected':''}" data-action="select-map-location" data-address="${location.address}" data-lng="${location.lng}" data-lat="${location.lat}"><strong>${location.address}</strong><small>${location.note}</small></button>`).join('');
+        const options = locations.map((location,index)=>`<button class="map-option ${location.address===editAddress||(!locations.some(item=>item.address===editAddress)&&index===0)?'selected':''}" data-action="select-map-location" data-address="${location.address}" data-lng="${location.lng}" data-lat="${location.lat}" ${disabled}><strong>${location.address}</strong><small>${location.note}</small></button>`).join('');
         showModal('编辑站点资料',`
-          <label class="field"><span>联系电话 *</span><input id="editStationPhone" value="${esc(profile.phone)}" placeholder="请输入联系电话"></label>
-          <div class="query-line"><label class="field"><span>地图搜索地址</span><input id="mapSearch" value="${esc(profile.address)}" placeholder="输入道路、门牌号或地标"></label><button class="btn secondary" data-action="search-map-location">搜索地图</button></div>
-          <div class="map-picker"><div class="map-river"></div><span class="map-marker">站</span><div class="map-caption"><strong>当前选点</strong><span id="mapCaption">${esc(profile.address)}</span></div></div>
+          <div class="notice blue" style="margin-bottom:16px"><strong>审核说明</strong>站点名称、所属区域、详细地址、开通服务修改后需平台审核；联系电话、营业时间可自行修改并即时生效。</div>
+          <div style="font-size:12px;font-weight:800;margin:0 0 12px">需平台审核的信息 <span class="badge ${changePending?'orange':changeRejected?'red':'outline'}">${changePending?'审核中':changeRejected?'已驳回':'需审核'}</span></div>
+          ${changePending ? `<div class="notice green"><strong>变更审核中</strong>提交于 ${change.submittedAt}，审核通过后生效。</div>` : ''}
+          ${changeRejected ? `<div class="notice red"><strong>变更被驳回</strong>${esc(change.rejectReason)}</div>` : ''}
+          <label class="field"><span>站点名称 *</span><input id="editStationName" value="${esc(editName)}" placeholder="请输入站点名称" ${disabled}></label>
+          <div class="field-grid">
+            <label class="field"><span>所属省份 *</span><select id="editStationProvince" ${disabled}>${provinceOptions}</select></label>
+            <label class="field"><span>所属城市 *</span><select id="editStationCity" ${disabled}>${cityOptions}</select></label>
+          </div>
+          <div class="query-line"><label class="field"><span>地图搜索地址</span><input id="mapSearch" value="${esc(editAddress)}" placeholder="输入道路、门牌号或地标" ${disabled}></label><button class="btn secondary" data-action="search-map-location" ${disabled}>搜索地图</button></div>
+          <div class="map-picker ${changePending?'disabled':''}"><div class="map-river"></div><span class="map-marker">站</span><div class="map-caption"><strong>当前选点</strong><span id="mapCaption">${esc(editAddress)}</span></div></div>
           <div class="map-options">${options}</div>
-          <label class="field"><span>已选服务地址 *</span><input id="editStationAddress" value="${esc(profile.address)}" readonly></label>
-          <div class="field-grid"><label class="field"><span>经度</span><input id="editStationLng" value="${esc(profile.lng)}" readonly></label><label class="field"><span>纬度</span><input id="editStationLat" value="${esc(profile.lat)}" readonly></label></div>
-        `,`<button class="btn ghost" data-action="close-modal">取消</button><button class="btn primary" data-action="save-station-profile">保存资料</button>`);
+          <label class="field"><span>已选详细地址 *</span><input id="editStationAddress" value="${esc(editAddress)}" readonly></label>
+          <div class="field-grid"><label class="field"><span>经度</span><input id="editStationLng" value="${esc(editLng)}" readonly></label><label class="field"><span>纬度</span><input id="editStationLat" value="${esc(editLat)}" readonly></label></div>
+          <span style="display:block;margin:3px 0 8px;font-size:11px;font-weight:800;color:var(--muted)">开通服务 *</span>
+          <div class="check-grid"><label class="check-card"><input id="editServiceHealth" type="checkbox" checked ${disabled}><span><strong>健康服务站</strong><small>承接到站自提订单</small></span></label><label class="check-card"><input id="editServiceBlood" type="checkbox" checked ${disabled}><span><strong>采血服务站</strong><small>提供采血服务</small></span></label></div>
+          <button class="btn primary full" style="margin-top:16px" data-action="submit-station-change" ${disabled}>提交</button>
+          <div style="font-size:12px;font-weight:800;margin:16px 0 12px">可自行修改的信息 <span class="badge green">即时生效</span></div>
+          <label class="field"><span>联系电话 *</span><input id="editStationPhone" value="${esc(profile.phone)}" placeholder="请输入联系电话"></label>
+          <div class="field-grid">
+            <label class="field"><span>健康服务时间</span><input id="editHealthHours" value="${esc(state.healthHours)}"></label>
+            <label class="field"><span>采血服务时间</span><input id="editBloodHours" value="${esc(state.bloodHours)}"></label>
+          </div>
+          <button class="btn primary full" data-action="save-station-info">保存</button>
+        `,`<button class="btn ghost" data-action="close-modal">关闭</button>`);
       }
 
-      function saveStationProfile() {
-        const phone = $('#editStationPhone')?.value.trim() || '';
+      function submitStationChange() {
+        if (state.stationChange.status === 'pending') return toast('信息变更审核中，请勿重复提交');
+        const name = $('#editStationName')?.value.trim() || '';
+        const province = $('#editStationProvince')?.value || '';
+        const city = $('#editStationCity')?.value || '';
+        const region = `${province} · ${city}`;
         const address = $('#editStationAddress')?.value.trim() || '';
         const lng = $('#editStationLng')?.value.trim() || '';
         const lat = $('#editStationLat')?.value.trim() || '';
+        const healthService = $('#editServiceHealth')?.checked ?? true;
+        const bloodService = $('#editServiceBlood')?.checked ?? true;
+        if (!name) return toast('请填写站点名称');
+        if (!address || !lng || !lat) return toast('请先在地图中选择服务地址');
+        if (!healthService && !bloodService) return toast('请至少开通一项服务');
+        const items = [];
+        if (name !== state.stationName) items.push({ field:'站点名称', before:state.stationName, after:name });
+        if (region !== state.stationRegion) items.push({ field:'所属地区', before:state.stationRegion, after:region, province, city });
+        if (address !== state.stationProfile.address) items.push({ field:'详细地址', before:state.stationProfile.address, after:address, lng, lat });
+        if (!healthService || !bloodService) items.push({ field:'开通服务', before:'健康服务 + 采血服务', after:`${healthService?'健康服务':''}${healthService&&bloodService?' + ':''}${bloodService?'采血服务':''}` });
+        if (!items.length) return toast('需审核的信息没有变化');
+        state.stationChange = { status:'pending', submittedAt:now(), rejectReason:'', items };
+        addLog('站点资料','提交信息变更审核', items.map(i=>i.field).join('、'));
+        closeModal(); render(false);
+        return toast('信息变更已提交平台审核');
+      }
+
+      function saveStationInfo() {
+        const phone = $('#editStationPhone')?.value.trim() || '';
+        const healthHours = $('#editHealthHours')?.value.trim() || state.healthHours;
+        const bloodHours = $('#editBloodHours')?.value.trim() || state.bloodHours;
         const compactPhone = phone.replace(/\s+/g,'');
         if (!/^(1\d{10}|0\d{2,3}-?\d{7,8})$/.test(compactPhone)) return toast('请输入正确的手机号码或座机号码');
-        if (!address || !lng || !lat) return toast('请先在地图中选择服务地址');
-        state.stationProfile = { address, lng, lat, phone };
-        addLog('站点资料','更新服务信息',`${address} · ${phone}`);
-        closeModal();
-        render(false);
-        toast('站点资料已保存');
+        state.stationProfile = { ...state.stationProfile, phone };
+        state.healthHours = healthHours;
+        state.bloodHours = bloodHours;
+        addLog('站点资料','更新服务信息', `${state.stationProfile.address} · ${phone}`);
+        return toast('可自行修改的信息已保存');
       }
 
       function blockIncompleteProfile(serviceName, serviceType) {
@@ -997,7 +1067,30 @@
           option.click();
           return toast('已在地图中定位该地址');
         }
-        if (action==='save-station-profile') return saveStationProfile();
+        if (action==='submit-station-change') return submitStationChange();
+        if (action==='save-station-info') return saveStationInfo();
+        if (action==='demo-change-approve') {
+          if (state.stationChange.status !== 'pending') return toast('当前无待审核的信息变更');
+          const items = state.stationChange.items;
+          items.forEach(i => {
+            if (i.field === '站点名称') state.stationName = i.after;
+            if (i.field === '所属地区') state.stationRegion = i.after;
+            if (i.field === '详细地址') { state.stationProfile.address = i.after; state.stationProfile.lng = i.lng; state.stationProfile.lat = i.lat; }
+            if (i.field === '开通服务') { if (!i.after.includes('健康服务')) state.healthOpen = false; if (!i.after.includes('采血服务')) state.bloodOpen = false; }
+          });
+          state.stationChange.status = 'approved';
+          addLog('站点资料','信息变更审核通过', items.map(i=>i.field).join('、'));
+          render(false);
+          return toast('变更审核通过，新信息已生效');
+        }
+        if (action==='demo-change-reject') {
+          if (state.stationChange.status !== 'pending') return toast('当前无待审核的信息变更');
+          state.stationChange.status = 'rejected';
+          state.stationChange.rejectReason = '提交的站点名称与门头照片不一致，请核对后重新提交。';
+          addLog('站点资料','信息变更审核驳回', state.stationChange.rejectReason);
+          render(false);
+          return toast('变更被驳回，原因已返回');
+        }
         if (action==='edit-hours') return openHours(el.dataset.type);
         if (action==='save-hours') { const start=$('#startHour')?.value,end=$('#endHour')?.value; if(!start||!end||start>=end)return toast('请设置正确的营业时间'); state.healthHours=start+'–'+end; addLog('健康服务','修改营业时间',state.healthHours); closeModal();render(false);return toast('营业时间已更新'); }
         if (action==='toggle-health') return toggleHealth();

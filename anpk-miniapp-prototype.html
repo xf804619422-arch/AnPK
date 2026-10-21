@@ -347,6 +347,8 @@
       cursor: pointer; text-align: left;
     }
     .choice-card.active { border-color: var(--brand); background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--brand); }
+    .choice-card:disabled { opacity: .5; cursor: not-allowed; }
+    .shop-map-picker.disabled { pointer-events: none; opacity: .6; }
     .choice-card strong { display: block; font-size: 11px; }
     .choice-card small { display: block; color: var(--muted); margin-top: 5px; font-size: 8px; line-height: 1.5; }
 
@@ -605,10 +607,19 @@
     .person-facts { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 
     .work-hero { padding: 17px; margin-bottom: 12px; color: #fff; background: linear-gradient(145deg, #173d3a, #0d6e67); border-radius: 21px; position: relative; overflow: hidden; }
-    .work-hero::after { content: "WORK"; position: absolute; right: -3px; bottom: -17px; font-size: 50px; font-weight: 900; color: rgba(255,255,255,.05); }
+    .work-hero::after { content: "WORK"; position: absolute; right: -3px; bottom: -17px; font-size: 50px; font-weight: 900; color: rgba(255,255,255,.05); pointer-events: none; }
     .work-hero .role-chip { display: inline-flex; padding: 4px 8px; border-radius: 8px; background: rgba(255,255,255,.13); font-size: 8px; }
     .work-hero h2 { margin: 10px 0 5px; font-size: 18px; }
     .work-hero p { margin: 0; color: rgba(255,255,255,.7); font-size: 9px; }
+    .work-hero-stats { display: flex; gap: 24px; margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); position: relative; z-index: 1; }
+    .work-hero-stats div { min-width: 64px; }
+    .work-hero-stats strong { display: block; font-size: 18px; }
+    .work-hero-stats span { display: block; margin-top: 3px; color: rgba(255,255,255,.62); font-size: 8px; }
+    .work-hero-stats-link { margin-left: auto; align-self: center; border: 0; padding: 6px 11px; border-radius: 10px; color: var(--brand-dark); background: rgba(255,255,255,.92); font-size: 9px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .work-order-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .work-order-row:last-child { border-bottom: 0; }
+    .work-order-row strong { font-size: 11px; letter-spacing: .02em; }
+    .work-order-row span { color: var(--muted); font-size: 9px; }
     .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .metric { padding: 13px 8px; text-align: center; }
     .metric strong { display: block; font-size: 17px; color: var(--brand); }
@@ -678,6 +689,72 @@
     .mt-12 { margin-top: 12px; }
     .mb-10 { margin-bottom: 10px; }
     .hidden { display: none !important; }
+
+    .role-chip.owner { background: linear-gradient(145deg,#ffd98a,#f2a34a) !important; color: #5a3a12 !important; font-weight: 900; }
+    .shop-hero { margin: 2px 0 14px; padding: 20px 18px; border-radius: 24px; color: #fff; background: linear-gradient(140deg,#075e58,#0a8177 58%,#41a697); box-shadow: 0 15px 30px rgba(9,104,96,.2); position: relative; overflow: hidden; }
+    .shop-hero-top { display: flex; align-items: center; gap: 13px; }
+    .shop-logo { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28); font-size: 20px; font-weight: 900; }
+    .shop-hero-copy { min-width: 0; }
+    .shop-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .shop-name-row .role-chip { display: inline-flex; padding: 4px 8px; border-radius: 8px; font-size: 8px; font-weight: 900; }
+    .shop-hero-copy h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+    .shop-hero-copy p { margin: 4px 0 0; font-size: 10px; color: rgba(255,255,255,.72); }
+    .shop-addr { margin-top: 13px; font-size: 10px; color: rgba(255,255,255,.85); }
+    .shop-hero .station-meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+    .shop-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .shop-switch-row:last-of-type { border-bottom: 0; }
+    .shop-switch-row strong { display: block; font-size: 11px; }
+    .shop-switch-row small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; }
+    .switch { width: 46px; height: 26px; flex: 0 0 46px; padding: 3px; border: 0; border-radius: 14px; background: #c9d4d2; cursor: pointer; transition: .18s ease; }
+    .switch::after { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); transition: .18s ease; }
+    .switch.on { background: var(--brand); }
+    .switch.on::after { transform: translateX(20px); }
+    .audit-badge { display: inline-block; margin-left: 5px; padding: 2px 6px; border-radius: 6px; color: #b56b17; background: #fff3dd; font-size: 7px; font-weight: 800; }
+    .audit-tag { color: #b56b17; font-size: 8px; font-weight: 800; }
+    .shop-staff-metrics { display: flex; gap: 12px; margin-right: 4px; }
+    .shop-staff-metric { text-align: center; min-width: 42px; }
+    .shop-staff-metric strong { display: block; color: var(--ink); font-size: 14px; }
+    .shop-staff-metric span { display: block; margin-top: 2px; color: var(--muted); font-size: 7px; }
+    .shop-staff-item { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .shop-staff-item:last-child { border-bottom: 0; }
+    .shop-staff-copy { flex: 1; min-width: 0; }
+    .shop-staff-copy strong { display: block; font-size: 11px; }
+    .shop-staff-copy small { display: block; margin: 3px 0 5px; color: var(--muted); font-size: 8px; }
+    .shop-staff-copy .station-meta { display: flex; gap: 4px; }
+    .shop-staff-preview { margin-top: 10px; }
+    .shop-staff-preview .person-summary { margin-bottom: 10px; }
+    .shop-income-total { text-align: center; padding: 6px 0 14px; }
+    .shop-income-total span { display: block; color: var(--muted); font-size: 9px; }
+    .shop-income-total strong { display: block; margin-top: 6px; color: var(--brand); font-size: 30px; }
+    .shop-income-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .shop-income-item { padding: 11px 10px; border-radius: 13px; background: #f5f9f8; text-align: center; }
+    .shop-income-item span { display: block; color: var(--muted); font-size: 8px; }
+    .shop-income-item strong { display: block; margin: 5px 0 3px; font-size: 15px; color: var(--ink); }
+    .shop-income-item small { display: block; color: #9aa8a5; font-size: 7px; line-height: 1.5; }
+    .shop-income-record { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .shop-income-record:last-child { border-bottom: 0; }
+    .shop-income-record > div { flex: 1; min-width: 0; }
+    .shop-income-record strong { display: block; font-size: 10px; }
+    .shop-income-record small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; line-height: 1.5; }
+    .shop-income-amount { color: var(--brand); font-size: 13px !important; font-weight: 900; white-space: nowrap; }
+    .shop-promo { display: grid; gap: 12px; }
+    .shop-promo-codes { display: grid; gap: 10px; }
+    .shop-code-row { display: flex; align-items: center; gap: 8px; }
+    .shop-code-row span { flex: 1; color: var(--muted); font-size: 8px; }
+    .shop-code-row strong { font-size: 12px; letter-spacing: .04em; }
+    .shop-map-picker { position: relative; height: 150px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 14px; background: #eaf2ef; }
+    .shop-map-canvas { position: absolute; inset: 0; }
+    .shop-map-canvas::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(31deg, transparent 44%, rgba(255,255,255,.9) 45%, rgba(255,255,255,.9) 51%, transparent 52%), linear-gradient(112deg, transparent 38%, rgba(255,255,255,.8) 39%, rgba(255,255,255,.8) 45%, transparent 46%), linear-gradient(rgba(28,116,106,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(28,116,106,.08) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px; }
+    .shop-map-river { position: absolute; width: 145%; height: 40px; left: -20%; top: 56px; border-radius: 50%; transform: rotate(-8deg); background: rgba(84,166,199,.2); }
+    .shop-map-marker { position: absolute; left: 52%; top: 42%; width: 34px; height: 34px; transform: translate(-50%,-50%); border-radius: 50% 50% 50% 8px; background: var(--brand); border: 3px solid #fff; box-shadow: 0 8px 20px rgba(53,75,72,.25); display: grid; place-items: center; color: #fff; font-size: 10px; font-weight: 900; }
+    .shop-map-caption { position: absolute; left: 12px; right: 12px; bottom: 11px; padding: 7px 10px; border-radius: 9px; color: var(--ink); background: rgba(255,255,255,.94); box-shadow: 0 4px 14px rgba(25,65,61,.08); font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shop-map-options { display: grid; gap: 7px; margin-top: 9px; }
+    .shop-map-option { width: 100%; border: 1px solid var(--line); border-radius: 11px; background: #fbfdfc; padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; text-align: left; }
+    .shop-map-option.selected { border-color: var(--brand); background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--brand); }
+    .shop-map-option-copy { flex: 1; min-width: 0; }
+    .shop-map-option-copy strong { display: block; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shop-map-option-copy small { display: block; color: var(--muted); margin-top: 3px; font-size: 8px; }
+    .shop-map-option-tag { color: var(--brand); font-size: 9px; font-weight: 800; white-space: nowrap; }
 
     @media (max-width: 1050px) {
       .prototype-shell { grid-template-columns: 230px minmax(420px, 1fr); }
@@ -775,11 +852,10 @@
       </div>
       <div class="inspector-label simulate-label" id="simulateLabel">模拟审核流程</div>
       <div class="simulate-grid" id="simulatePanel">
-        <button class="simulate-btn approve" data-action="simulate-approve">审核通过</button>
+        <button class="simulate-btn approve" data-action="simulate-approve">审核通过（成为店主）</button>
         <button class="simulate-btn reject" data-action="simulate-reject">审核驳回</button>
-        <button class="simulate-btn build" data-action="simulate-build">创建站点</button>
       </div>
-      <div class="prototype-note">工作人员入口由手机号授权关系决定。普通用户不会看到工作台；双重授权时可同时处理自提核销与采血服务。</div>
+      <div class="prototype-note">工作人员入口由手机号授权关系决定；合作站申请审核通过后，用户自动成为「店主」并开启工作台，同时可进入「我的驿站」管理店铺。普通用户不会看到工作台。</div>
     </aside>
   </div>
 
@@ -856,6 +932,13 @@
         { id: 'R20260418012', product: products[2], person: '陈建国', date: '2026-04-18', bloodFormId: 'BC20260402031' }
       ];
 
+      const regionProvinceCities = {
+        '广东省': ['广州市', '深圳市', '佛山市', '东莞市'],
+        '浙江省': ['杭州市', '宁波市', '温州市', '嘉兴市'],
+        '江苏省': ['南京市', '苏州市', '无锡市', '常州市'],
+        '四川省': ['成都市', '绵阳市', '德阳市', '乐山市']
+      };
+
       const state = {
         page: 'home', params: {}, history: [], role: 'user', tab: 'home',
         product: products[0], quantity: 1, fulfillment: 'delivery', selectedStation: stations[0],
@@ -864,7 +947,43 @@
         createStep: 1, bloodSource: 'order', selectedEntitlementId: 'A202607290126:p1:0', entitlementUsage: { 'A202607290126:p1:0': 1 }, smsSent: false, reportVerified: false, cardValidated: false,
         orders: JSON.parse(JSON.stringify(orders)), afterSales: JSON.parse(JSON.stringify(afterSales)), bloodForms: JSON.parse(JSON.stringify(bloodForms)),
         examinees: JSON.parse(JSON.stringify(examinees)), selectedExamineeId: 'e1', selectedReportExamineeId: 'e1', selectedBloodStation: stations[2],
-        applicationStatus: 'none', applicationName: '', applicationRejectReason: '', applicationServices: { health: true, blood: true }, applicationAddress: '广州市天河区体育西路 128 号', applicationNote: '已有社区健康服务场地，希望同时申请健康服务与采血服务。'
+        applicationStatus: 'none', applicationName: '', applicationRejectReason: '', applicationServices: { health: true, blood: true }, applicationAddress: '广州市天河区体育西路 128 号', applicationNote: '已有社区健康服务场地，希望同时申请健康服务与采血服务。',
+        shopOpen: { health: true, blood: false },
+        shopInfo: { name: '天河悦康社区合作站', region: '广东省 · 广州市 · 天河区', province: '广东省', city: '广州市', address: '天河区长兴街道乐意居花苑 12 号', lng: '113.3236', lat: '23.1321', services: { health: true, blood: true }, hasImage: true, phone: '020-8898 2271', healthHours: '09:00–20:00', bloodHours: '09:00–18:00' },
+        shopEditServices: { health: true, blood: true },
+        shopEditProvince: '广东省', shopEditCity: '广州市', shopEditAddress: '天河区长兴街道乐意居花苑 12 号', shopEditLng: '113.3236', shopEditLat: '23.1321',
+        shopStaff: [
+          { id: 'w1', name: '梁欣怡', phone: '138****9031', health: true, blood: false, verifiedOrders: 128, bloodForms: 0 },
+          { id: 'w2', name: '徐文浩', phone: '186****3817', health: true, blood: true, verifiedOrders: 236, bloodForms: 187 },
+          { id: 'w3', name: '林晓雯', phone: '139****6789', health: false, blood: true, verifiedOrders: 0, bloodForms: 232 }
+        ],
+        newStaffServices: { health: true, blood: false },
+        shopIncome: { monthTotal: 7460, monthHealth: 6820, monthBlood: 640, grandTotal: 28460, bloodCount: 8, bloodUnitPrice: 80 },
+        shopStats: { verifiedOrders: 726, bloodForms: 419 },
+        workOrdersTab: 'verified',
+        verifiedOrderRecords: [
+          { id: 'A202608260021', time: '2026-08-26 10:18' },
+          { id: 'A202608250042', time: '2026-08-25 18:36' },
+          { id: 'A202608240061', time: '2026-08-24 15:28' },
+          { id: 'A202608230031', time: '2026-08-23 11:18' },
+          { id: 'A202608220064', time: '2026-08-22 16:42' }
+        ],
+        receivedBloodRecords: [
+          { id: 'BC20260825047', time: '2026-08-26 09:12' },
+          { id: 'BC20260824026', time: '2026-08-24 14:15' },
+          { id: 'BC20260821088', time: '2026-08-21 13:26' },
+          { id: 'BC20260818019', time: '2026-08-18 15:08' },
+          { id: 'BC20260816005', time: '2026-08-16 11:52' }
+        ],
+        shopIncomeRecords: [
+          { id: 'i1', type: 'commission', label: '商品订单提成', detail: '订单 A202608240012 · 陈雨桐', amount: 140, time: '2026-08-26 18:36' },
+          { id: 'i2', type: 'blood', label: '采血服务计费', detail: '采血单 BC20260824026 · 周雨辰', amount: 80, time: '2026-08-24 17:20' },
+          { id: 'i3', type: 'distribution', label: '分销佣金 · 直推', detail: '天河康悦健康服务站', amount: 180, time: '2026-08-23 11:08' },
+          { id: 'i4', type: 'commission', label: '商品订单提成', detail: '订单 A202608230031 · 彭子轩', amount: 70, time: '2026-08-23 10:06' },
+          { id: 'i5', type: 'blood', label: '采血服务计费', detail: '采血单 BC20260821088 · 吴佳琪', amount: 80, time: '2026-08-21 17:48' }
+        ],
+        shopPromoCode: 'THYK8891', shopBindingCode: 'THYK2026',
+        shopChange: { status: 'none', submittedAt: '', rejectReason: '', newName: '', newProvince: '', newCity: '', newAddress: '', newLng: '', newLat: '', newServices: null, hasName: false, hasRegion: false, hasAddress: false, hasServices: false }
       };
 
       const pageMeta = {
@@ -894,19 +1013,24 @@
         addresses: ['收货地址', 'ADDRESSES', '快递订单使用用户维护的收货地址，到站自提不需要收货地址。'],
         apply: ['合作站申请', 'PARTNER APPLY', '填写商户名称与意向服务；提交后进入平台审核，通过后建站，驳回时返回原因。'],
         work: ['工作人员工作台', 'STAFF WORKSPACE', '工作人员根据手机号授权显示核销或采血功能，并可生成合作站邀请二维码分享给微信好友。'],
+        'work-orders': ['查看订单', 'WORK ORDERS', '分 Tab 查看本站累计核销订单与采血单，展示订单/采血单编号及对应时间。'],
         'scan-verify': ['扫码核销', 'PICKUP VERIFY', '小程序工作人员通过二维码核销；数字码核销由社区合作端处理。'],
         'blood-form-search': ['查询采血单', 'BLOOD FORM SEARCH', '工作人员输入用户出示的采血单编号，查询本站待采血单并核对完整信息。'],
         'staff-blood-detail': ['核验采血单', 'BLOOD FORM VERIFY', '完整展示采血单编号、受检人、套餐、采血方式和合作站点信息。'],
-        'pending-ship': ['登记样本寄出', 'SAMPLE SHIPMENT', '展示本站所有已接收采血单，工作人员可逐单登记寄出；快递公司和物流单号为选填。']
+        'pending-ship': ['登记样本寄出', 'SAMPLE SHIPMENT', '展示本站所有已接收采血单，工作人员可逐单登记寄出；快递公司和物流单号为选填。'],
+        'station-home': ['我的驿站', 'MY STATION', '店铺管理主页：站点信息、员工、收益、推广码与暂停营业开关；合作站申请审核通过成为店主后开启。'],
+        'station-info-edit': ['编辑站点信息', 'STATION INFO EDIT', '需审核字段（名称/区域/地址/服务）与可自行修改字段（图片/电话/营业时间）分模块维护，提交后需审核字段进入平台审核。'],
+        'station-income': ['收益明细', 'INCOME DETAIL', '查看本站健康服务（商品提成 + 分销佣金）与采血服务（已寄出计费）的收益明细。']
       };
 
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const money = n => `¥${Number(n).toLocaleString('zh-CN')}`;
       const roleName = role => ({ user: '普通用户', pickup: '健康服务工作人员', blood: '采血服务工作人员', both: '双重服务工作人员' }[role]);
-      const isStaff = () => state.role !== 'user';
-      const canPickup = () => state.role === 'pickup' || state.role === 'both';
-      const canBlood = () => state.role === 'blood' || state.role === 'both';
+      const isOwner = () => state.applicationStatus === 'approved';
+      const isStaff = () => state.role !== 'user' || isOwner();
+      const canPickup = () => state.role === 'pickup' || state.role === 'both' || isOwner();
+      const canBlood = () => state.role === 'blood' || state.role === 'both' || isOwner();
       const cartSubtotal = () => state.cartItems.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
       const orderItems = order => order.items?.length ? order.items : [{ product: order.product, qty: order.qty, unitPrice: order.product.price, isAddOn: false }];
       const cartQuantity = () => state.cartItems.reduce((sum, item) => sum + item.qty, 0);
@@ -1315,7 +1439,7 @@
         return `<div class="page"><div class="profile-top"><div class="profile-user"><div class="avatar">陈</div><div><h2>陈雨桐</h2><p>138****6208 · 广州市</p></div></div></div><div class="profile-order"><div class="profile-order-head"><span>我的订单</span><button class="text-link" data-go="orders">查看全部 ›</button></div><div class="order-shortcuts"><button class="order-shortcut" data-go="orders"><strong>0</strong>待付款</button><button class="order-shortcut" data-go="orders"><strong>${deliveryCount}</strong>待收货</button><button class="order-shortcut" data-go="orders"><strong>${pickupCount}</strong>待核销</button><button class="order-shortcut" data-go="orders"><strong>${doneCount}</strong>已完成</button></div></div>
           ${isStaff() ? `<button class="work-action" data-tab="work"><span class="work-action-icon">工</span><span><h4>工作人员工作台</h4><p>天河悦康社区合作站 · 已授权</p></span><span>›</span></button>` : ''}
           <div class="card menu-card"><button class="menu-item" data-tab="blood"><span class="menu-icon">血</span><span>我的采血单</span><span class="menu-arrow">›</span></button><button class="menu-item" data-go="report-query"><span class="menu-icon">报</span><span>查看检测报告</span><span class="menu-arrow">›</span></button><button class="menu-item" data-action="manage-examinees"><span class="menu-icon">人</span><span>受检人管理</span><span class="menu-arrow">›</span></button><button class="menu-item" data-action="manage-coupons"><span class="menu-icon">券</span><span>优惠券</span><span class="menu-arrow">${state.coupons.filter(item => item.status === '可使用').length} 张 ›</span></button><button class="menu-item" data-go="addresses"><span class="menu-icon">址</span><span>收货地址</span><span class="menu-arrow">›</span></button></div>
-          <div class="card menu-card"><button class="menu-item" data-go="apply"><span class="menu-icon">合</span><span>申请社区合作站</span><span class="menu-arrow">›</span></button><button class="menu-item" data-action="service"><span class="menu-icon">服</span><span>联系客服</span><span class="menu-arrow">›</span></button><button class="menu-item" data-action="agreements"><span class="menu-icon">隐</span><span>协议与隐私</span><span class="menu-arrow">›</span></button></div>
+          <div class="card menu-card">${isOwner() ? `<button class="menu-item" data-go="station-home"><span class="menu-icon">站</span><span>我的驿站</span><span class="menu-arrow">›</span></button>` : `<button class="menu-item" data-go="apply"><span class="menu-icon">合</span><span>申请社区合作站</span><span class="menu-arrow">›</span></button>`}<button class="menu-item" data-action="service"><span class="menu-icon">服</span><span>联系客服</span><span class="menu-arrow">›</span></button><button class="menu-item" data-action="agreements"><span class="menu-icon">隐</span><span>协议与隐私</span><span class="menu-arrow">›</span></button></div>
           <p class="t-center muted" style="font-size:8px">安派科健康检测 · Prototype 1.0</p>
         </div>`;
       }
@@ -1373,25 +1497,200 @@
         if (state.applicationStatus === 'rejected') {
           return `<div class="page"><div class="card status-card"><div class="status-card-top"><div><h4>合作站申请未通过</h4><p>${state.applicationName}</p></div><span class="badge red">审核驳回</span></div></div><div class="notice red"><strong>驳回原因</strong>${state.applicationRejectReason}</div>${applicationInfoCard()}<button class="btn primary full" data-action="apply-again">修改后重新申请</button>${serviceContact()}</div>`;
         }
-        if (state.applicationStatus !== 'none') {
-          const step = state.applicationStatus === 'pending' ? 1 : state.applicationStatus === 'approved' ? 2 : 3;
-          const title = state.applicationStatus === 'pending' ? '合作站申请已提交' : state.applicationStatus === 'approved' ? '审核已通过' : '合作站已创建';
-          const badge = state.applicationStatus === 'pending' ? '<span class="badge orange">待审核</span>' : state.applicationStatus === 'approved' ? '<span class="badge green">审核通过</span>' : '<span class="badge green">已创建站点</span>';
-          const notice = state.applicationStatus === 'pending' ? '<div class="notice green"><strong>平台审核中</strong>审核通过后总部将为您创建合作站；未通过将返回原因。</div>' : state.applicationStatus === 'approved' ? '<div class="notice green"><strong>等待创建站点</strong>总部将根据申请信息创建合作站及社区合作端登录账号。</div>' : '<div class="notice green"><strong>站点已开通</strong>请通过预留手机号联系总部获取社区合作端登录账号。</div>';
-          const steps = `<div class="steps">${[['待审核',1],['审核通过',2],['已建站',3]].map(([n,i]) => `<div class="step ${step === i ? 'active' : step > i ? 'done' : ''}"><div class="step-dot">${step > i ? '✓' : i}</div><span>${n}</span></div>`).join('')}</div>`;
-          return `<div class="page"><div class="card status-card"><div class="status-card-top"><div><h4>${title}</h4><p>${state.applicationName}</p></div>${badge}</div></div>${steps}${notice}${applicationInfoCard()}${serviceContact()}</div>`;
+        if (state.applicationStatus === 'approved') {
+          return `<div class="page"><div class="verify-hero"><div class="verify-icon">✓</div><h2>合作站已开通</h2><p>您已成为店主，可管理店铺、员工与收益，并在工作台处理核销与采血业务。</p></div><div class="card form-card"><div class="info-row"><span>店铺名称</span><strong>${state.shopInfo.name}</strong></div><div class="info-row"><span>开通服务</span><strong>${shopServicesText()}</strong></div><div class="info-row"><span>站点地址</span><strong>${state.shopInfo.address}</strong></div></div><button class="btn primary full" data-go="station-home">进入「我的驿站」</button>${serviceContact()}</div>`;
+        }
+        if (state.applicationStatus === 'pending') {
+          return `<div class="page"><div class="card status-card"><div class="status-card-top"><div><h4>合作站申请已提交</h4><p>${state.applicationName}</p></div><span class="badge orange">待审核</span></div></div><div class="notice green"><strong>平台审核中</strong>审核通过后您将自动成为店主，并开启工作台与「我的驿站」。</div>${applicationInfoCard()}${serviceContact()}</div>`;
         }
         return `<div class="page"><div class="card form-card"><div class="form-title"><span class="form-num">1</span>申请人信息</div><label class="field"><span>联系人 *</span><input value="陈雨桐"></label><label class="field"><span>联系电话 *</span><input value="13800136208"></label><label class="field"><span>推荐码（选填）</span><input placeholder="请输入合作站推荐码"></label><div class="inline-fields"><label class="field"><span>省级 *</span><select id="applyProvince"><option value="广东省">广东省</option><option value="浙江省">浙江省</option><option value="江苏省">江苏省</option><option value="四川省">四川省</option></select></label><label class="field"><span>城市 *</span><select id="applyCity"><option>广州市</option><option>深圳市</option><option>佛山市</option><option>东莞市</option></select></label></div></div><div class="card form-card"><div class="form-title"><span class="form-num">2</span>合作意向<button class="form-hint" data-action="show-service-guide">说明</button></div><label class="field"><span>商户名称 *</span><input id="applyStationName" placeholder="请填写商户名称"></label><div class="choice-row"><button class="choice-card ${state.applicationServices.health ? 'active' : ''}" data-action="toggle-apply-service" data-service="health"><strong>健康服务</strong><small>承接到站自提订单</small></button><button class="choice-card ${state.applicationServices.blood ? 'active' : ''}" data-action="toggle-apply-service" data-service="blood"><strong>采血服务</strong><small>提供合作采血服务</small></button></div>${state.applicationServices.health ? `<div class="field"><span>营业执照 *</span><button class="upload-box" data-action="upload-proof"><strong>＋ 上传营业执照</strong><span>请上传清晰的营业执照照片</span></button></div><div class="field"><span>门头照片 *</span><button class="upload-box" data-action="upload-proof"><strong>＋ 上传门头照片</strong><span>门头照片需与商户名称一致</span></button></div>` : ''}<label class="field"><span>拟设站点地址 *</span><input id="applyStationAddress" value="广州市天河区体育西路 128 号"></label><label class="field"><span>补充说明</span><textarea id="applyNote">已有社区健康服务场地，希望同时申请健康服务与采血服务。</textarea></label></div><button class="btn primary full" data-action="submit-apply">提交合作申请</button></div>`;
       }
 
       function workPage() {
         if (!isStaff()) return `<div class="page"><div class="empty"><div class="empty-icon">锁</div><h3>尚未获得工作人员权限</h3><p>社区合作站管理员需要通过您的注册手机号添加授权。</p><button class="btn secondary" data-action="demo-staff">切换为演示工作人员</button></div></div>`;
-        return `<div class="page"><div class="work-hero"><span class="role-chip">${roleName(state.role)}</span><h2>天河悦康社区合作站</h2><p>今日营业 · 09:00–20:00</p></div><div class="metric-grid"><div class="metric card"><strong>${canPickup() ? '8' : '—'}</strong><span>今日核销</span></div><div class="metric card"><strong>${canBlood() ? state.bloodForms.filter(x => x.mode === 'station' && x.status === '待采血').length : '—'}</strong><span>待采血</span></div><div class="metric card"><strong>${canBlood() ? state.bloodForms.filter(x => x.mode === 'station' && x.status === '已接收').length : '—'}</strong><span>待寄出</span></div></div>
+        return `<div class="page"><div class="work-hero">${isOwner() ? '<span class="role-chip owner">店主</span>' : `<span class="role-chip">${roleName(state.role)}</span>`}<h2>天河悦康社区合作站</h2><p>今日营业 · 09:00–20:00</p><div class="work-hero-stats"><div><strong>${state.shopStats.verifiedOrders}</strong><span>累计核销订单</span></div><div><strong>${state.shopStats.bloodForms}</strong><span>累计采血单</span></div><button class="work-hero-stats-link" data-go="work-orders">查看订单 ›</button></div></div><div class="metric-grid"><div class="metric card"><strong>${canPickup() ? '8' : '—'}</strong><span>今日核销</span></div><div class="metric card"><strong>${canBlood() ? state.bloodForms.filter(x => x.mode === 'station' && x.status === '待采血').length : '—'}</strong><span>待采血</span></div><div class="metric card"><strong>${canBlood() ? state.bloodForms.filter(x => x.mode === 'station' && x.status === '已接收').length : '—'}</strong><span>待寄出</span></div></div>
           ${canPickup() ? `<button class="work-action" data-go="scan-verify"><span class="work-action-icon">扫</span><span><h4>扫描自提核销码</h4><p>核验订单并完成采集盒出库</p></span><span>›</span></button>` : ''}
           ${canBlood() ? `<button class="work-action orange" data-go="blood-form-search"><span class="work-action-icon">单</span><span><h4>接收采血单</h4><p>输入采血单编号，核验并接收采血单</p></span><span>›</span></button><button class="work-action" data-go="pending-ship"><span class="work-action-icon">寄</span><span><h4>登记样本寄出</h4><p>查看已接收采血单并登记寄送信息</p></span><span>›</span></button>` : ''}
           <button class="work-action" data-action="station-invite"><span class="work-action-icon">邀</span><span><h4>合作站邀请码</h4><p>生成邀请二维码，分享给微信好友</p></span><span>›</span></button>
 <div class="section-head"><div><h3>最近操作</h3><p>历史记录永久保留操作账号</p></div></div><div class="card form-card"><div class="info-row"><span>14:32</span><strong>${canPickup() ? '核销订单 A202608240012' : '接收采血单 BC20260824077'}</strong></div><div class="info-row"><span>11:08</span><strong>${canBlood() ? '样本已寄出 BC20260818031' : '核销订单 A202608230081'}</strong></div><div class="info-row"><span>10:26</span><strong>${canBlood() ? '接收采血单 BC20260825011' : '核销订单 A202608220064'}</strong></div></div>
         </div>`;
+      }
+
+      function workOrdersPage() {
+        const tab = state.workOrdersTab;
+        const isVerified = tab === 'verified';
+        const list = isVerified ? state.verifiedOrderRecords : state.receivedBloodRecords;
+        return `<div class="page">
+          <div class="segmented">
+            <button class="${isVerified ? 'active' : ''}" data-action="work-orders-tab" data-value="verified">核销订单</button>
+            <button class="${!isVerified ? 'active' : ''}" data-action="work-orders-tab" data-value="blood">采血单</button>
+          </div>
+          <div class="card form-card">
+            <div class="form-title"><span class="form-num">${isVerified ? '核' : '采'}</span>${isVerified ? '核销订单' : '采血单'}</div>
+            ${list.map(item => `<div class="work-order-row"><strong>${item.id}</strong><span>${isVerified ? '核销时间' : '接收时间'} ${item.time}</span></div>`).join('')}
+          </div>
+        </div>`;
+      }
+
+      function shopServicesText() {
+        return [state.shopInfo.services.health ? '健康服务站' : '', state.shopInfo.services.blood ? '采血服务站' : ''].filter(Boolean).join(' · ');
+      }
+
+      function stationHomePage() {
+        const info = state.shopInfo;
+        const staff = state.shopStaff;
+        const income = state.shopIncome;
+        const change = state.shopChange;
+        const changePending = change.status === 'pending';
+        const changeRejected = change.status === 'rejected';
+        return `<div class="page">
+          <div class="shop-hero">
+            <div class="shop-hero-top">
+              <span class="shop-logo">${info.hasImage ? '站' : '＋'}</span>
+              <div class="shop-hero-copy">
+                <div class="shop-name-row"><h2>${info.name}</h2><span class="role-chip owner">店主</span></div>
+                <p>${info.region}</p>
+              </div>
+            </div>
+            <div class="shop-addr">⌖ ${info.address}</div>
+            <div class="station-meta">${info.services.health ? '<span class="badge green">健康服务站</span>' : ''}${info.services.blood ? '<span class="badge blue">采血服务站</span>' : ''}${(state.shopOpen.health || state.shopOpen.blood) ? '<span class="badge green">营业中</span>' : '<span class="badge gray">已暂停营业</span>'}</div>
+          </div>
+
+          <div class="card form-card">
+            <div class="form-title"><span class="form-num">营</span>暂停营业</div>
+            <div class="shop-switch-row"><div><strong>健康服务</strong><small>${state.shopOpen.health ? '营业中 · 可承接新自提订单' : '已暂停 · 不再接收新自提订单'}</small></div><button class="switch ${state.shopOpen.health ? 'on' : ''}" data-action="toggle-shop-health" aria-label="切换健康服务营业状态"></button></div>
+            ${info.services.blood ? `<div class="shop-switch-row"><div><strong>采血服务</strong><small>${state.shopOpen.blood ? '营业中 · 可接收新采血单' : '已暂停 · 不再接收新采血单'}</small></div><button class="switch ${state.shopOpen.blood ? 'on' : ''}" data-action="toggle-shop-blood" aria-label="切换采血服务营业状态"></button></div>` : ''}
+            <div class="notice green"><strong>暂停营业说明</strong>暂停后不再接收新业务，已有订单与采血单仍可继续处理完成。</div>
+          </div>
+
+          <div class="card form-card">
+            <div class="form-title"><span class="form-num">站</span>站点基本信息<button class="form-hint" data-go="station-info-edit">编辑</button></div>
+            ${changePending ? `<div class="notice green"><strong>信息变更审核中</strong>提交于 ${change.submittedAt}，审核通过后生效。</div>` : ''}
+            ${changeRejected ? `<div class="notice red"><strong>信息变更被驳回</strong>${change.rejectReason}</div>` : ''}
+            <div class="info-row"><span>站点名称</span><strong>${info.name}${changePending && change.hasName ? '<span class="audit-badge">待审核</span>' : ''}</strong></div>
+            <div class="info-row"><span>站点区域</span><strong>${info.region}${changePending && change.hasRegion ? '<span class="audit-badge">待审核</span>' : ''}</strong></div>
+            <div class="info-row"><span>详细地址</span><strong>${info.address}${changePending && change.hasAddress ? '<span class="audit-badge">待审核</span>' : ''}</strong></div>
+            <div class="info-row"><span>开通服务</span><strong>${shopServicesText()}${changePending && change.hasServices ? '<span class="audit-badge">待审核</span>' : ''}</strong></div>
+            <div class="info-row"><span>站点图片</span><strong>${info.hasImage ? '已上传' : '未上传'}</strong></div>
+            <div class="info-row"><span>联系电话</span><strong>${info.phone}</strong></div>
+            <div class="info-row"><span>营业时间</span><strong>健康 ${info.healthHours}${info.services.blood ? ' · 采血 ' + info.bloodHours : ''}</strong></div>
+            ${changeRejected ? `<button class="btn primary full" data-go="station-info-edit">重新编辑变更</button>` : ''}
+          </div>
+
+          <div class="card form-card">
+            <div class="form-title"><span class="form-num">员</span>员工列表<button class="form-hint" data-action="add-shop-staff">＋ 添加员工</button></div>
+            ${staff.length ? staff.map(w => `<div class="shop-staff-item"><span class="person-avatar" style="width:38px;height:38px;border-radius:12px;font-size:12px">${w.name.slice(0,1)}</span><div class="shop-staff-copy"><strong>${w.name}</strong><small>${w.phone}</small><span class="station-meta">${w.health ? '<span class="badge green">健康服务</span>' : ''}${w.blood ? '<span class="badge blue">采血服务</span>' : ''}</span></div><div class="shop-staff-metrics"><div class="shop-staff-metric"><strong>${w.verifiedOrders}</strong><span>核销订单</span></div><div class="shop-staff-metric"><strong>${w.bloodForms}</strong><span>采血单</span></div></div><button class="btn danger" style="padding:6px 10px;font-size:9px" data-action="unbind-shop-staff" data-id="${w.id}">解绑</button></div>`).join('') : '<div class="empty" style="padding:24px"><div class="empty-icon">人</div><h3>暂无员工</h3><p>添加员工后，员工可在小程序工作台处理核销与采血业务。</p></div>'}
+            <div class="notice blue"><strong>员工说明</strong>通过已注册小程序的手机号添加员工，可分别授予健康服务 / 采血服务权限。</div>
+          </div>
+
+          <div class="card form-card">
+            <div class="form-title"><span class="form-num">收</span>本站收益<button class="form-hint" data-action="view-shop-income">查看明细</button></div>
+            <div class="shop-income-total"><span>本月收益（元）</span><strong>${money(income.monthTotal)}</strong></div>
+            <div class="shop-income-grid">
+              <div class="shop-income-item"><span>健康服务</span><strong>${money(income.monthHealth)}</strong><small>商品提成 + 分销佣金</small></div>
+              <div class="shop-income-item"><span>采血服务</span><strong>${money(income.monthBlood)}</strong><small>已寄出 ${income.bloodCount} 单 × ${money(income.bloodUnitPrice)}</small></div>
+            </div>
+            <div class="info-row"><span>累计收益</span><strong>${money(income.grandTotal)}</strong></div>
+          </div>
+
+          <div class="card form-card">
+            <div class="form-title"><span class="form-num">推</span>站点推广码</div>
+            <div class="shop-code-row"><span>推荐码（发展下级站点）</span><strong>${state.shopPromoCode}</strong><button class="copy-dot" data-action="copy-shop-promo" data-value="${state.shopPromoCode}">复</button></div>
+            <div class="divider"></div>
+            <div class="qr-wrap" style="padding:8px 0 0">
+              <div class="qr" data-code="ANPK-THYK-2026"></div>
+              <p class="muted" style="font-size:8px">绑定码（绑定 C 端用户）· 扫码绑定本站</p>
+              <div class="shop-code-row" style="justify-content:center"><span style="flex:0 0 auto">绑定码</span><strong>${state.shopBindingCode}</strong><button class="copy-dot" data-action="copy-shop-promo" data-value="${state.shopBindingCode}">复</button></div>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      function stationIncomePage() {
+        const typeLabel = t => t === 'commission' ? '商品提成' : t === 'distribution' ? '分销佣金' : '采血计费';
+        const typeClass = t => t === 'commission' ? 'green' : t === 'distribution' ? 'blue' : 'orange';
+        return `<div class="page">
+          <div class="card status-card"><div class="status-card-top"><div><h4>本月收益 ${money(state.shopIncome.monthTotal)}</h4><p>累计收益 ${money(state.shopIncome.grandTotal)}</p></div><span class="badge green">收益明细</span></div></div>
+          <div class="card form-card"><div class="form-title"><span class="form-num">明</span>收益明细</div>
+            ${state.shopIncomeRecords.map(r => `<div class="shop-income-record"><span class="badge ${typeClass(r.type)}">${typeLabel(r.type)}</span><div><strong>${r.label}</strong><small>${r.detail} · ${r.time}</small></div><strong class="shop-income-amount">+${money(r.amount)}</strong></div>`).join('')}
+          </div>
+          <div class="notice green"><strong>结算说明</strong>健康服务按商品提成与分销佣金计算；采血服务按已寄出单量 × 单价计算，款项线下结算。</div>
+        </div>`;
+      }
+
+      function resetShopMapPoint() {
+        const marker = $('.shop-map-marker');
+        const caption = $('.shop-map-caption');
+        const addressInput = $('#shopEditAddress');
+        const city = state.shopEditCity;
+        const road = '长兴街道乐意居花苑 12 号';
+        state.shopEditAddress = `${city}${road}`;
+        state.shopEditLng = '113.3236';
+        state.shopEditLat = '23.1321';
+        if (marker) { marker.style.left = '52%'; marker.style.top = '42%'; }
+        if (caption) caption.textContent = state.shopEditAddress;
+        if (addressInput) addressInput.value = state.shopEditAddress;
+      }
+
+      function stationInfoEditPage() {
+        const info = state.shopInfo;
+        const change = state.shopChange;
+        const changePending = change.status === 'pending';
+        const changeRejected = change.status === 'rejected';
+        const editName = changeRejected && change.hasName ? change.newName : info.name;
+        const editProvince = changeRejected && change.hasRegion ? change.newProvince : info.province;
+        const editCity = changeRejected && change.hasRegion ? change.newCity : info.city;
+        const editAddress = changeRejected && change.hasAddress ? change.newAddress : info.address;
+        const editServices = changeRejected && change.hasServices ? change.newServices : info.services;
+        state.shopEditServices = { ...editServices };
+        state.shopEditProvince = editProvince;
+        state.shopEditCity = editCity;
+        state.shopEditAddress = editAddress;
+        state.shopEditLng = changeRejected && change.hasAddress ? change.newLng : (info.lng || '113.3236');
+        state.shopEditLat = changeRejected && change.hasAddress ? change.newLat : (info.lat || '23.1321');
+        const disabled = changePending ? 'disabled' : '';
+        return `<div class="page">
+          <div class="notice"><strong>资料审核说明</strong>站点名称、区域、详细地址、开通服务修改后需平台审核；站点图片、联系电话、营业时间可自行修改并即时生效。</div>
+
+          <div class="card form-card">
+            <div class="form-title"><span class="form-num">1</span>需平台审核的信息<span class="audit-badge" style="margin-left:auto">${changePending ? '审核中' : changeRejected ? '已驳回' : '需审核'}</span></div>
+            ${changePending ? `<div class="notice green"><strong>变更审核中</strong>提交于 ${change.submittedAt}，审核通过后生效。</div>` : ''}
+            ${changeRejected ? `<div class="notice red"><strong>变更被驳回</strong>${change.rejectReason}</div>` : ''}
+            <label class="field"><span>站点名称 *</span><input id="shopEditName" value="${editName}" placeholder="请输入站点名称" ${disabled}></label>
+            <div class="inline-fields">
+              <label class="field"><span>省份 *</span><select id="shopEditProvince" ${disabled}>${Object.keys(regionProvinceCities).map(p => `<option ${p === state.shopEditProvince ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
+              <label class="field"><span>意向城市 *</span><select id="shopEditCity" ${disabled}>${(regionProvinceCities[state.shopEditProvince] || []).map(c => `<option ${c === state.shopEditCity ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+            </div>
+            <label class="field"><span>详细地址 *（点击地图选点）</span></label>
+            <div class="shop-map-picker ${changePending ? 'disabled' : ''}" data-action="${changePending ? '' : 'pick-map-point'}"><div class="shop-map-canvas"><span class="shop-map-river"></span><span class="shop-map-marker">站</span><div class="shop-map-caption">${editAddress}</div></div></div>
+            <label class="field" style="margin-top:8px"><span>已选详细地址</span><input id="shopEditAddress" value="${editAddress}" readonly></label>
+            <label class="field"><span>开通服务 *</span></label>
+            <div class="choice-row">
+              <button class="choice-card ${state.shopEditServices.health ? 'active' : ''}" data-action="toggle-edit-shop-service" data-service="health" ${disabled}><strong>健康服务站</strong><small>承接到站自提订单</small></button>
+              <button class="choice-card ${state.shopEditServices.blood ? 'active' : ''}" data-action="toggle-edit-shop-service" data-service="blood" ${disabled}><strong>采血服务站</strong><small>提供采血服务</small></button>
+            </div>
+            <button class="btn primary full mt-12" data-action="submit-shop-change" ${disabled}>提交</button>
+          </div>
+
+          <div class="card form-card">
+            <div class="form-title"><span class="form-num">2</span>可自行修改的信息<span class="badge green" style="margin-left:auto">即时生效</span></div>
+            <label class="field"><span>站点图片</span><button class="upload-box" data-action="upload-shop-image"><strong>${info.hasImage ? '✓ 已上传 · 点击更换' : '＋ 上传站点图片'}</strong><span>建议 1:1，用于站点展示</span></button></label>
+            <label class="field"><span>联系电话 *</span><input id="shopEditPhone" value="${info.phone}" placeholder="请输入联系电话"></label>
+            <div class="inline-fields">
+              <label class="field"><span>健康服务时间</span><input id="shopEditHealthHours" value="${info.healthHours}"></label>
+              <label class="field"><span>采血服务时间</span><input id="shopEditBloodHours" value="${info.bloodHours}"></label>
+            </div>
+            <button class="btn primary full" data-action="save-shop-info">保存</button>
+          </div>
+        </div>`;
+      }
+
+      function addShopStaffModal() {
+        state.newStaffServices = { health: true, blood: false };
+        modal(`<div class="modal-icon">人</div><h3>添加员工</h3><p>通过已注册小程序的手机号搜索并添加员工。</p>
+          <div class="sms-row"><label class="field"><span>员工手机号</span><input id="shopStaffPhone" value="13922156789" placeholder="请输入 11 位手机号"></label><button class="btn secondary" data-action="search-shop-staff">搜索</button></div>
+          <div id="shopStaffSearchResult"></div>
+          <div class="modal-actions"><button class="btn ghost" data-action="close-modal">关闭</button></div>`);
       }
 
       function scanVerifyPage() {
@@ -1426,7 +1725,8 @@
           'blood-create': bloodCreatePage, 'blood-station-picker': bloodStationPickerPage, 'blood-detail': bloodDetailPage, stations: stationsPage,
           'station-detail': stationDetailPage, 'report-query': reportQueryPage, 'report-list': reportListPage,
           'report-detail': reportDetailPage, profile: profilePage, examinees: examineesPage, coupons: couponsPage, addresses: addressesPage, apply: applyPage,
-          work: workPage, 'scan-verify': scanVerifyPage, 'blood-form-search': bloodFormSearchPage, 'staff-blood-detail': staffBloodDetailPage, 'pending-ship': pendingShipPage
+          work: workPage, 'work-orders': workOrdersPage, 'scan-verify': scanVerifyPage, 'blood-form-search': bloodFormSearchPage, 'staff-blood-detail': staffBloodDetailPage, 'pending-ship': pendingShipPage,
+          'station-home': stationHomePage, 'station-info-edit': stationInfoEditPage, 'station-income': stationIncomePage
         };
         return (pages[state.page] || homePage)();
       }
@@ -1448,8 +1748,23 @@
         $$('.scene-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.jump === state.page));
         $$('.role-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.role === state.role));
         const isApply = state.page === 'apply';
-        $('#simulateLabel').style.display = isApply ? 'block' : 'none';
-        $('#simulatePanel').style.display = isApply ? 'grid' : 'none';
+        const isChange = (state.page === 'station-home' || state.page === 'station-info-edit') && state.shopChange.status === 'pending';
+        const simulateLabel = $('#simulateLabel');
+        const simulatePanel = $('#simulatePanel');
+        if (isApply) {
+          simulateLabel.style.display = 'block';
+          simulateLabel.textContent = '模拟申请审核';
+          simulatePanel.style.display = 'grid';
+          simulatePanel.innerHTML = `<button class="simulate-btn approve" data-action="simulate-approve">审核通过（成为店主）</button><button class="simulate-btn reject" data-action="simulate-reject">审核驳回</button>`;
+        } else if (isChange) {
+          simulateLabel.style.display = 'block';
+          simulateLabel.textContent = '模拟变更审核';
+          simulatePanel.style.display = 'grid';
+          simulatePanel.innerHTML = `<button class="simulate-btn approve" data-action="simulate-change-approve">审核通过（变更生效）</button><button class="simulate-btn reject" data-action="simulate-change-reject">审核驳回</button>`;
+        } else {
+          simulateLabel.style.display = 'none';
+          simulatePanel.style.display = 'none';
+        }
       }
 
       function renderQrCodes() {
@@ -1546,7 +1861,7 @@
           const action = el.dataset.action;
           if (action === 'back') return goBack();
           if (action === 'more') return toast('更多功能为小程序系统菜单');
-          if (action === 'reset') { Object.assign(state, { page:'home',params:{},history:[],role:'user',tab:'home',product:products[0],quantity:1,fulfillment:'delivery',selectedStation:stations[0],cartItems:[{product:products[0],qty:1,unitPrice:products[0].price,isAddOn:false}],addOnSelected:[],coupons:JSON.parse(JSON.stringify(coupons)),selectedCouponId:'',couponFilter:'available',orderFilter:'all',afterSaleFilter:'all',stationFilter:'all',bloodFilter:'all',collectionMode:'station',selectionContext:null,pickupStationSearch:'',bloodStationSearch:'',productSearch:'',createStep:1,bloodSource:'order',selectedEntitlementId:'A202607290126:p1:0',entitlementUsage:{'A202607290126:p1:0':1},smsSent:false,reportVerified:false,cardValidated:false,orders:JSON.parse(JSON.stringify(orders)),afterSales:JSON.parse(JSON.stringify(afterSales)),bloodForms:JSON.parse(JSON.stringify(bloodForms)),examinees:JSON.parse(JSON.stringify(examinees)),selectedExamineeId:'e1',selectedReportExamineeId:'e1',selectedBloodStation:stations[2] }); render(); return toast('演示状态已重置'); }
+          if (action === 'reset') { Object.assign(state, { page:'home',params:{},history:[],role:'user',tab:'home',product:products[0],quantity:1,fulfillment:'delivery',selectedStation:stations[0],cartItems:[{product:products[0],qty:1,unitPrice:products[0].price,isAddOn:false}],addOnSelected:[],coupons:JSON.parse(JSON.stringify(coupons)),selectedCouponId:'',couponFilter:'available',orderFilter:'all',afterSaleFilter:'all',stationFilter:'all',bloodFilter:'all',collectionMode:'station',selectionContext:null,pickupStationSearch:'',bloodStationSearch:'',productSearch:'',createStep:1,bloodSource:'order',selectedEntitlementId:'A202607290126:p1:0',entitlementUsage:{'A202607290126:p1:0':1},smsSent:false,reportVerified:false,cardValidated:false,orders:JSON.parse(JSON.stringify(orders)),afterSales:JSON.parse(JSON.stringify(afterSales)),bloodForms:JSON.parse(JSON.stringify(bloodForms)),examinees:JSON.parse(JSON.stringify(examinees)),selectedExamineeId:'e1',selectedReportExamineeId:'e1',selectedBloodStation:stations[2], applicationStatus:'none', applicationName:'', applicationRejectReason:'', applicationServices:{health:true,blood:true}, applicationAddress:'广州市天河区体育西路 128 号', applicationNote:'已有社区健康服务场地，希望同时申请健康服务与采血服务。', shopOpen:{health:true,blood:false}, shopInfo:{name:'天河悦康社区合作站',region:'广东省 · 广州市 · 天河区',province:'广东省',city:'广州市',address:'天河区长兴街道乐意居花苑 12 号',lng:'113.3236',lat:'23.1321',services:{health:true,blood:true},hasImage:true,phone:'020-8898 2271',healthHours:'09:00–20:00',bloodHours:'09:00–18:00'}, shopEditServices:{health:true,blood:true}, shopEditProvince:'广东省', shopEditCity:'广州市', shopEditAddress:'天河区长兴街道乐意居花苑 12 号', shopEditLng:'113.3236', shopEditLat:'23.1321', shopStaff:[{id:'w1',name:'梁欣怡',phone:'138****9031',health:true,blood:false,verifiedOrders:128,bloodForms:0},{id:'w2',name:'徐文浩',phone:'186****3817',health:true,blood:true,verifiedOrders:236,bloodForms:187},{id:'w3',name:'林晓雯',phone:'139****6789',health:false,blood:true,verifiedOrders:0,bloodForms:232}], newStaffServices:{health:true,blood:false}, shopChange:{status:'none',submittedAt:'',rejectReason:'',newName:'',newProvince:'',newCity:'',newAddress:'',newLng:'',newLat:'',newServices:null,hasName:false,hasRegion:false,hasAddress:false,hasServices:false} }); render(); return toast('演示状态已重置'); }
           if (action === 'buy-now') { state.quantity = 1; state.cartItems = [{ product:state.product, qty:1, unitPrice:state.product.price, isAddOn:false }]; state.addOnSelected = []; state.selectedCouponId = ''; goto('order-confirm'); return addOnModal(); }
           if (action === 'toggle-addon') { state.addOnSelected = state.addOnSelected.includes(el.dataset.id) ? state.addOnSelected.filter(id => id !== el.dataset.id) : [...state.addOnSelected, el.dataset.id]; return addOnModal(); }
           if (action === 'skip-addons') { state.addOnSelected = []; closeModal(); return render(); }
@@ -1620,11 +1935,29 @@
           if (action === 'submit-apply') { const stationName = $('#applyStationName')?.value.trim(); if (!stationName) return toast('请填写商户名称'); const services = { health: state.applicationServices.health, blood: state.applicationServices.blood }; if (!services.health && !services.blood) return toast('请至少选择一项服务'); state.applicationName = stationName; state.applicationAddress = $('#applyStationAddress')?.value.trim() || ''; state.applicationNote = $('#applyNote')?.value.trim() || ''; state.applicationServices = services; state.applicationStatus = 'pending'; render(); return toast('申请已提交，等待平台审核'); }
           if (action === 'toggle-apply-service') { const key = el.dataset.service; if (key === 'health' || key === 'blood') state.applicationServices[key] = !state.applicationServices[key]; return render(); }
           if (action === 'show-service-guide') return serviceGuideModal();
-          if (action === 'simulate-approve') { if (state.applicationStatus !== 'pending') return toast('当前状态不可审核通过'); state.applicationStatus = 'approved'; render(); return toast('已模拟：审核通过'); }
+          if (action === 'simulate-approve') { if (state.applicationStatus !== 'pending') return toast('当前状态不可审核通过'); state.applicationStatus = 'approved'; state.shopInfo.name = state.applicationName || state.shopInfo.name; state.shopInfo.address = state.applicationAddress || state.shopInfo.address; state.shopInfo.services = { health: state.applicationServices.health, blood: state.applicationServices.blood }; toast('审核通过，您已成为店主，工作台与「我的驿站」已开启'); return goto('station-home', {}, false); }
           if (action === 'simulate-reject') { if (state.applicationStatus !== 'pending') return toast('当前状态不可驳回'); state.applicationStatus = 'rejected'; state.applicationRejectReason = '经营资质证明不完整，请补充相关材料后重新提交。'; render(); return toast('已模拟：审核驳回'); }
-          if (action === 'simulate-build') { if (state.applicationStatus !== 'approved') return toast('当前状态不可创建站点'); state.applicationStatus = 'built'; render(); return toast('已模拟：创建站点完成'); }
+          if (action === 'simulate-change-approve') {
+            if (state.shopChange.status !== 'pending') return toast('当前无待审核的信息变更');
+            const c = state.shopChange;
+            if (c.hasName) state.shopInfo.name = c.newName;
+            if (c.hasRegion) { state.shopInfo.province = c.newProvince; state.shopInfo.city = c.newCity; state.shopInfo.region = `${c.newProvince} · ${c.newCity}`; }
+            if (c.hasAddress) { state.shopInfo.address = c.newAddress; state.shopInfo.lng = c.newLng; state.shopInfo.lat = c.newLat; }
+            if (c.hasServices) state.shopInfo.services = { ...c.newServices };
+            state.shopChange.status = 'none';
+            render();
+            return toast('信息变更审核通过，已生效');
+          }
+          if (action === 'simulate-change-reject') {
+            if (state.shopChange.status !== 'pending') return toast('当前无待审核的信息变更');
+            state.shopChange.status = 'rejected';
+            state.shopChange.rejectReason = '提交的站点图片与站点名称不一致，请核对后重新提交。';
+            render();
+            return toast('已模拟：信息变更驳回');
+          }
           if (action === 'apply-again') { state.applicationStatus = 'none'; state.applicationName = ''; state.applicationRejectReason = ''; state.applicationServices = { health: true, blood: true }; render(); return toast('已重置，可重新填写申请'); }
           if (action === 'demo-staff') return setRole('both');
+          if (action === 'work-orders-tab') { state.workOrdersTab = el.dataset.value; return render(); }
           if (action === 'station-invite') return stationInviteModal();
           if (action === 'share-station-invite') return toast('已唤起微信好友分享面板（原型模拟）');
           if (action === 'simulate-scan') return scanResultModal();
@@ -1643,19 +1976,112 @@
           if (action === 'edit-address' || action === 'add-address') return toast('地址编辑表单已唤起（原型模拟）');
           if (action === 'edit-blood') { const form=state.bloodForms.find(item => item.id === el.dataset.id); if (form) state.product=form.product; state.bloodSource='edit'; state.createStep=1; return goto('blood-create'); }
           if (action === 'all-products') { state.productSearch=''; return goto('products'); }
+          if (action === 'toggle-edit-shop-service') { const key = el.dataset.service; state.shopEditServices[key] = !state.shopEditServices[key]; el.classList.toggle('active', state.shopEditServices[key]); return; }
+          if (action === 'pick-map-point') {
+            const picker = $('.shop-map-picker');
+            if (!picker) return;
+            const rect = picker.getBoundingClientRect();
+            const x = Math.max(12, Math.min(rect.width - 12, event.clientX - rect.left));
+            const y = Math.max(12, Math.min(rect.height - 12, event.clientY - rect.top));
+            const marker = $('.shop-map-marker');
+            if (marker) { marker.style.left = x + 'px'; marker.style.top = y + 'px'; }
+            const roads = ['长兴街道乐意居花苑', '花城大道', '黄埔大道西', '体育西路'];
+            const road = roads[Math.min(roads.length - 1, Math.floor(x / rect.width * roads.length))];
+            const no = 12 + Math.floor((y / rect.height) * 200);
+            const address = `${state.shopEditCity}${road} ${no} 号`;
+            state.shopEditAddress = address;
+            state.shopEditLng = (113.3 + (x / rect.width) * 0.05).toFixed(4);
+            state.shopEditLat = (23.1 + (1 - y / rect.height) * 0.05).toFixed(4);
+            const caption = $('.shop-map-caption');
+            if (caption) caption.textContent = address;
+            const addressInput = $('#shopEditAddress');
+            if (addressInput) addressInput.value = address;
+            return;
+          }
+          if (action === 'submit-shop-change') {
+            if (state.shopChange.status === 'pending') return toast('信息变更审核中，请勿重复提交');
+            const name = $('#shopEditName').value.trim();
+            const province = state.shopEditProvince;
+            const city = state.shopEditCity;
+            const address = state.shopEditAddress;
+            if (!name || !province || !city || !address) return toast('请完整填写需审核的信息');
+            if (!state.shopEditServices.health && !state.shopEditServices.blood) return toast('请至少选择一项开通服务');
+            const info = state.shopInfo;
+            const hasName = name !== info.name;
+            const hasRegion = province !== info.province || city !== info.city;
+            const hasAddress = address !== info.address;
+            const hasServices = JSON.stringify(state.shopEditServices) !== JSON.stringify(info.services);
+            if (!hasName && !hasRegion && !hasAddress && !hasServices) return toast('需审核的信息没有变化');
+            state.shopChange = {
+              status: 'pending',
+              submittedAt: '2026-08-26 10:32',
+              rejectReason: '',
+              newName: name, newProvince: province, newCity: city, newAddress: address,
+              newLng: state.shopEditLng, newLat: state.shopEditLat, newServices: { ...state.shopEditServices },
+              hasName, hasRegion, hasAddress, hasServices
+            };
+            toast('信息变更已提交平台审核');
+            return goto('station-home');
+          }
+          if (action === 'save-shop-info') {
+            const phone = $('#shopEditPhone').value.trim();
+            const healthHours = $('#shopEditHealthHours').value.trim();
+            const bloodHours = $('#shopEditBloodHours').value.trim();
+            if (!phone) return toast('请填写联系电话');
+            state.shopInfo.phone = phone;
+            state.shopInfo.healthHours = healthHours;
+            state.shopInfo.bloodHours = bloodHours;
+            return toast('可自行修改的信息已保存');
+          }
+          if (action === 'upload-shop-image') { state.shopInfo.hasImage = true; return toast('站点图片已更新（原型模拟）'); }
+          if (action === 'toggle-shop-health') { state.shopOpen.health = !state.shopOpen.health; render(); return toast(state.shopOpen.health ? '健康服务已恢复营业' : '健康服务已暂停营业'); }
+          if (action === 'toggle-shop-blood') { state.shopOpen.blood = !state.shopOpen.blood; render(); return toast(state.shopOpen.blood ? '采血服务已恢复营业' : '采血服务已暂停营业'); }
+          if (action === 'add-shop-staff') return addShopStaffModal();
+          if (action === 'search-shop-staff') {
+            const phone = $('#shopStaffPhone')?.value.trim();
+            const host = $('#shopStaffSearchResult');
+            if (!host) return;
+            if (!/^1\d{10}$/.test(phone)) { host.innerHTML = '<div class="notice red"><strong>手机号格式不正确</strong>请输入已注册小程序的 11 位手机号。</div>'; return; }
+            host.innerHTML = `<div class="shop-staff-preview"><div class="person-summary"><span class="person-avatar" style="width:40px;height:40px;border-radius:14px">林</span><span><h4>林晓雯</h4><p>${phone.slice(0,3)}****${phone.slice(-4)} · 已注册小程序</p></span></div><div class="choice-row"><button class="choice-card ${state.newStaffServices.health ? 'active' : ''}" data-action="toggle-new-staff-service" data-service="health"><strong>健康服务</strong><small>核销权限</small></button><button class="choice-card ${state.newStaffServices.blood ? 'active' : ''}" data-action="toggle-new-staff-service" data-service="blood"><strong>采血服务</strong><small>采血权限</small></button></div><button class="btn primary full" data-action="confirm-add-shop-staff">确认添加</button></div>`;
+            return;
+          }
+          if (action === 'toggle-new-staff-service') { const key = el.dataset.service; state.newStaffServices[key] = !state.newStaffServices[key]; el.classList.toggle('active', state.newStaffServices[key]); return; }
+          if (action === 'confirm-add-shop-staff') {
+            const phone = $('#shopStaffPhone')?.value.trim() || '13922156789';
+            const masked = phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2');
+            if (!state.newStaffServices.health && !state.newStaffServices.blood) return toast('请至少选择一项服务权限');
+            state.shopStaff.push({ id: 'w' + (state.shopStaff.length + 1), name: '林晓雯', phone: masked, health: state.newStaffServices.health, blood: state.newStaffServices.blood });
+            closeModal(); render();
+            return toast('员工已添加');
+          }
+          if (action === 'unbind-shop-staff') {
+            const w = state.shopStaff.find(x => x.id === el.dataset.id);
+            if (!w) return;
+            return modal(`<div class="modal-icon" style="background:var(--danger)">解</div><h3>解绑员工</h3><p>解绑后 ${w.name} 将立即失去工作台权限，既有操作记录保留。</p><div class="modal-actions"><button class="btn ghost" data-action="close-modal">取消</button><button class="btn danger" data-action="confirm-unbind-shop-staff" data-id="${w.id}">确认解绑</button></div>`);
+          }
+          if (action === 'confirm-unbind-shop-staff') { state.shopStaff = state.shopStaff.filter(x => x.id !== el.dataset.id); closeModal(); render(); return toast('员工已解绑'); }
+          if (action === 'view-shop-income') return goto('station-income');
+          if (action === 'copy-shop-promo') { if (navigator.clipboard) navigator.clipboard.writeText(el.dataset.value).catch(()=>{}); return toast(`已复制 ${el.dataset.value}`); }
           if (action === 'close-modal') return closeModal();
         });
 
         document.addEventListener('change', event => {
           if (event.target.id === 'applyProvince') {
-            const provinceCities = {
-              '广东省': ['广州市', '深圳市', '佛山市', '东莞市'],
-              '浙江省': ['杭州市', '宁波市', '温州市', '嘉兴市'],
-              '江苏省': ['南京市', '苏州市', '无锡市', '常州市'],
-              '四川省': ['成都市', '绵阳市', '德阳市', '乐山市']
-            };
             const citySelect = $('#applyCity');
-            if (citySelect) citySelect.innerHTML = (provinceCities[event.target.value] || []).map(city => `<option>${city}</option>`).join('');
+            if (citySelect) citySelect.innerHTML = (regionProvinceCities[event.target.value] || []).map(city => `<option>${city}</option>`).join('');
+          }
+          if (event.target.id === 'shopEditProvince') {
+            state.shopEditProvince = event.target.value;
+            const citySelect = $('#shopEditCity');
+            if (citySelect) {
+              citySelect.innerHTML = (regionProvinceCities[event.target.value] || []).map(city => `<option>${city}</option>`).join('');
+              state.shopEditCity = citySelect.value;
+            }
+            resetShopMapPoint();
+          }
+          if (event.target.id === 'shopEditCity') {
+            state.shopEditCity = event.target.value;
+            resetShopMapPoint();
           }
         });
 

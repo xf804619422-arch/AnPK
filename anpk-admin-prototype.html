@@ -334,6 +334,7 @@
           <button class="nav-item" data-page="provinces"><span class="nav-icon">省</span><span class="nav-text">省级运营</span></button>
           <button class="nav-item" data-page="cities"><span class="nav-icon">城</span><span class="nav-text">城市合伙人</span></button>
           <button class="nav-item" data-page="applications"><span class="nav-icon">申</span><span class="nav-text">入驻申请</span><span class="nav-count" id="applicationCount">2</span></button>
+          <button class="nav-item" data-page="changes"><span class="nav-icon">变</span><span class="nav-text">变更审核</span><span class="nav-count" id="changeCount">1</span></button>
           <button class="nav-item" data-page="stations"><span class="nav-icon">站</span><span class="nav-text">社区合作站</span></button>
         </div>
         <div class="nav-group">
@@ -416,7 +417,7 @@
       const state = {
         page: 'dashboard', scope: '全国', selectedStation: 'ST202608001', selectedOrder: 'DD20260826001', selectedBlood: 'CX20260818021', selectedRegionProvince:'REG-GD',
         orderQuery: '', stationQuery: '', bloodQuery: '', userQuery: '', userStationFilter: 'all', couponTab:'coupons', couponQuery:'', reportTab:'pending', reportQuery:'', regionQuery:'',
-        listFilters: {operators:'all',applications:'all',stations:'all',orders:'all',cards:'all',blood:'all',users:'all',coupons:'all',userCoupons:'all',regions:'all',logs:'all'},
+        listFilters: {operators:'all',applications:'all',changes:'all',stations:'all',orders:'all',cards:'all',blood:'all',users:'all',coupons:'all',userCoupons:'all',regions:'all',logs:'all'},
         regionProvinces: [
           {id:'REG-GD',name:'广东省',status:'启用',sort:10},
           {id:'REG-ZJ',name:'浙江省',status:'启用',sort:20},
@@ -448,6 +449,18 @@
           {id:'SQ20260825006',name:'悦康邻里服务中心',applicant:'高志平',phone:'135****2336',city:'浙江省 / 杭州市',service:'健康服务',time:'2026-08-25 15:36',status:'审核通过',businessLicense:'已上传',storefrontPhoto:'已上传'},
           {id:'SQ20260823008',name:'南沙湾社区健康服务站',applicant:'许嘉',phone:'186****5521',city:'广东省 / 广州市',service:'健康服务',time:'2026-08-23 14:20',status:'审核驳回',rejectReason:'经营资质证明不完整，请补充医疗机构执业许可后重新提交。',businessLicense:'已上传',storefrontPhoto:'已上传'},
           {id:'SQ20260824012',name:'锦江康养服务站',applicant:'吴倩',phone:'188****0911',city:'四川省 / 成都市',service:'采血服务',time:'2026-08-24 11:08',status:'已建站',businessLicense:null,storefrontPhoto:null}
+        ],
+        changes: [
+          {id:'BG20260826001',station:'天河悦康社区合作站',stationId:'ST202608001',city:'广东省 / 广州市',submittedAt:'2026-08-26 10:32',status:'待审核',items:[
+            {field:'站点名称',before:'天河悦康社区合作站',after:'天河悦康健康服务中心'},
+            {field:'详细地址',before:'天河区长兴街道乐意居花苑 12 号',after:'天河区长兴街道乐意居花苑 28 号'}
+          ]},
+          {id:'BG20260825003',station:'南山海岸社区合作站',stationId:'ST202607019',city:'广东省 / 深圳市',submittedAt:'2026-08-25 15:08',status:'审核通过',items:[
+            {field:'详细地址',before:'南山区海德三道 88 号',after:'南山区海德三道 120 号'}
+          ]},
+          {id:'BG20260824008',station:'西湖文新社区合作站',stationId:'ST202606008',city:'浙江省 / 杭州市',submittedAt:'2026-08-24 09:41',status:'审核驳回',rejectReason:'提交的门头照片与站点名称不一致，请核对后重新提交。',items:[
+            {field:'站点名称',before:'西湖文新社区合作站',after:'文新社区健康服务站'}
+          ]}
         ],
         stations: [
           {id:'ST202608001',name:'天河悦康社区合作站',city:'广东省 / 广州市',address:'天河区长兴街道乐意居花苑 12 号',contact:'黄店长 138****2048',health:true,blood:true,status:'启用',admin:'THYK20260715',workers:6,inventory:328,created:'2026-07-15'},
@@ -703,6 +716,20 @@
         <div class="card table-card"><table><thead><tr><th>申请编号</th><th>拟合作站</th><th>归属地区</th><th>申请服务</th><th>营业执照</th><th>门头照片</th><th>状态</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>${pagination(list.length)}</div>`;
       }
 
+      function changesPage(){
+        const filter=state.listFilters.changes,list=filter==='all'?state.changes:state.changes.filter(item=>item.status===filter);
+        const rows=list.map(x=>`<tr><td><div class="cell-main">${x.id}</div><div class="cell-sub">${x.submittedAt}</div></td><td><div class="cell-main">${esc(x.station)}</div><div class="cell-sub">${esc(x.city)}</div></td><td><div class="cell-main">${x.items.length} 项</div><div class="cell-sub">${esc(x.items.map(i=>i.field).join('、'))}</div></td><td>${badge(x.status)}</td><td><div class="table-actions"><button class="btn small ghost" data-action="view-change" data-id="${x.id}">查看</button>${x.status==='待审核'?`<button class="btn small primary" data-action="review-change" data-id="${x.id}">审核</button>`:''}</div></td></tr>`).join('');
+        return `${pageHead('STATION CHANGE REVIEW','变更审核','合作站提交的站点名称、区域、详细地址、开通服务等变更申请在此审核，审核通过后新信息立即生效并同步各端。',`<button class="btn ghost" data-action="export">导出记录</button>`)}
+        <div class="card toolbar"><div class="filters">${listTab('changes','all','全部变更')}${listTab('changes','待审核','待审核')}${listTab('changes','审核通过','审核通过')}${listTab('changes','审核驳回','审核驳回')}</div><div class="search"><span>⌕</span><input placeholder="搜索合作站、变更编号"></div></div>
+        <div class="card table-card"><table><thead><tr><th>变更申请</th><th>合作站</th><th>变更内容</th><th>状态</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>${pagination(list.length)}</div>`;
+      }
+
+      function reviewChangeModal(id){
+        const x=state.changes.find(v=>v.id===id); if(!x)return;
+        const rows=x.items.map(item=>`<div class="info-row"><span>${esc(item.field)}</span><strong>${esc(item.before)} <span style="color:var(--muted)">→</span> <span style="color:var(--brand)">${esc(item.after)}</span></strong></div>`).join('');
+        showModal('审核信息变更',`<div class="info-row"><span>变更编号</span><strong>${x.id}</strong></div><div class="info-row"><span>合作站</span><strong>${esc(x.station)}</strong></div><div class="info-row"><span>提交时间</span><strong>${x.submittedAt}</strong></div><div style="margin:15px 0 5px;font-size:11px;font-weight:800">变更明细</div><div class="card detail-card" style="box-shadow:none">${rows}</div>${x.status==='审核驳回'?`<div class="notice red" style="margin-top:12px"><strong>驳回原因</strong>${esc(x.rejectReason)}</div>`:''}<label class="field" style="margin-top:14px"><span>驳回原因（驳回时必填）</span><textarea id="changeRejectReason" placeholder="审核驳回时填写，将返回给合作站">${esc(x.rejectReason||'')}</textarea></label><div class="notice green"><strong>审核结果同步</strong>审核通过后新信息立即生效并同步小程序与合作站端；驳回后原因返回合作站，可修改后重新提交。</div>`,`<button class="btn ghost" data-action="close-modal">取消</button><button class="btn danger" data-action="reject-change" data-id="${x.id}">审核驳回</button><button class="btn primary" data-action="approve-change" data-id="${x.id}">审核通过</button>`,true);
+      }
+
       function stationsPage(){
         const q=state.stationQuery.toLowerCase(),filter=state.listFilters.stations; let list=state.stations.filter(x=>(x.id+x.name+x.city).toLowerCase().includes(q));
         if(filter==='both')list=list.filter(item=>item.health&&item.blood);if(filter==='health')list=list.filter(item=>item.health&&!item.blood);if(filter==='blood')list=list.filter(item=>!item.health&&item.blood);
@@ -942,14 +969,14 @@
       }
 
       const renderers={
-        dashboard:dashboardPage, provinces:()=>operatorsPage('province'), cities:()=>operatorsPage('city'), applications:applicationsPage, stations:stationsPage, 'station-detail':stationDetailPage,
+        dashboard:dashboardPage, provinces:()=>operatorsPage('province'), cities:()=>operatorsPage('city'), applications:applicationsPage, changes:changesPage, stations:stationsPage, 'station-detail':stationDetailPage,
         products:productsPage, coupons:couponsPage, 'orders-all':()=>ordersPage('all'), 'orders-delivery':()=>ordersPage('delivery'), 'orders-pickup':()=>ordersPage('pickup'), 'order-detail':orderDetailPage, refunds:refundsPage,
         'card-batches':batchesPage, cards:cardsPage, 'health-settlement':healthSettlementPage, 'blood-settlement':bloodSettlementPage, blood:()=>bloodPage('all'), anomalies:()=>bloodPage('anomaly'), 'blood-detail':bloodDetailPage, reports:reportsPage,
         users:usersPage, regions:regionsPage, settings:settingsPage, admins:adminsPage, roles:rolesPage, logs:logsPage
       };
 
       function activeNav(){ if(state.page==='station-detail')return 'stations'; if(state.page==='order-detail'){const x=state.orders.find(o=>o.id===state.selectedOrder);return x?.type==='快递配送'?'orders-delivery':'orders-pickup';} if(state.page==='blood-detail'){const x=state.bloodForms.find(b=>b.id===state.selectedBlood);return x?.status==='样本异常'?'anomalies':'blood';} return state.page; }
-      function updateNav(){ document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===activeNav())); $('#applicationCount').textContent=state.applications.filter(x=>x.status==='待审核').length; $('#shippingCount').textContent=state.orders.filter(x=>x.status==='待发货').length; $('#refundCount').textContent=state.orders.filter(x=>x.status==='退款申请').length; $('#anomalyCount').textContent=state.bloodForms.filter(x=>x.status==='样本异常').length; }
+      function updateNav(){ document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===activeNav())); $('#applicationCount').textContent=state.applications.filter(x=>x.status==='待审核').length; $('#changeCount').textContent=state.changes.filter(x=>x.status==='待审核').length; $('#shippingCount').textContent=state.orders.filter(x=>x.status==='待发货').length; $('#refundCount').textContent=state.orders.filter(x=>x.status==='退款申请').length; $('#anomalyCount').textContent=state.bloodForms.filter(x=>x.status==='样本异常').length; }
       function render(scroll=true){ pageRoot.innerHTML=(renderers[state.page]||dashboardPage)(); updateNav(); if(scroll)window.scrollTo({top:0,behavior:'smooth'}); }
       function go(page){ state.page=page; render(); }
       function toast(message){ const el=$('#toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2300); }
@@ -1136,6 +1163,10 @@
         if(a==='approve-application'){ const x=state.applications.find(v=>v.id===el.dataset.id); if(!x)return; x.status='审核通过'; delete x.rejectReason; addLog('入驻申请','审核通过',x.name); closeModal(); render(false); return toast('审核已通过，可创建合作站'); }
         if(a==='reject-application'){ const reason=$('#applicationRejectReason').value.trim(); if(!reason)return toast('请填写驳回原因'); const x=state.applications.find(v=>v.id===el.dataset.id); x.status='审核驳回'; x.rejectReason=reason; addLog('入驻申请','审核驳回',`${x.name} · ${reason}`); closeModal(); render(false); return toast('已驳回，原因将返回小程序'); }
         if(a==='convert-application'){ closeModal(); return createStationModal(el.dataset.id); }
+        if(a==='view-change'){ return reviewChangeModal(el.dataset.id); }
+        if(a==='review-change')return reviewChangeModal(el.dataset.id);
+        if(a==='approve-change'){ const x=state.changes.find(v=>v.id===el.dataset.id); if(!x)return; x.status='审核通过'; delete x.rejectReason; addLog('变更审核','审核通过',`${x.station} · ${x.id}`); closeModal(); render(false); return toast('变更审核通过，新信息已生效'); }
+        if(a==='reject-change'){ const reason=$('#changeRejectReason').value.trim(); if(!reason)return toast('请填写驳回原因'); const x=state.changes.find(v=>v.id===el.dataset.id); x.status='审核驳回'; x.rejectReason=reason; addLog('变更审核','审核驳回',`${x.station} · ${reason}`); closeModal(); render(false); return toast('已驳回，原因将返回合作站'); }
         if(a==='open-create-station')return createStationModal();
         if(a==='confirm-create-station'){ const name=$('#stationName').value.trim(),health=$('#serviceHealth').checked,blood=$('#serviceBlood').checked,admin=$('#stationLoginAccount').value.trim(),password=$('#stationLoginPassword').value.trim(),provinceRegion=state.regionProvinces.find(item=>item.id===$('#stationProvince').value),cityRegion=state.regionCities.find(item=>item.id===$('#stationCity').value);if(!name)return toast('请填写站点名称');if(!provinceRegion||!cityRegion||cityRegion.provinceId!==provinceRegion.id)return toast('请选择有效的省市区域');if(!health&&!blood)return toast('至少开通一项服务');if(!admin||!password)return toast('请填写社区合作端登录账号和密码');if(password.length<6)return toast('初始登录密码不能少于 6 位');if(state.stations.some(station=>station.admin===admin))return toast('登录账号已存在，请更换账号');const id='ST'+Date.now().toString().slice(-9);state.stations.unshift({id,name,city:provinceRegion.name+' / '+cityRegion.name,address:$('#stationAddress').value,contact:$('#stationContact').value+' '+$('#stationPhone').value.replace(/(\d{3})\d{4}(\d{4})/,'$1****$2'),health,blood,status:'启用',admin,password,workers:0,inventory:health?0:null,created:'2026-08-26'});const app=state.applications.find(x=>x.id===el.dataset.app);if(app)app.status='已建站';addLog('社区合作站','创建合作站',`${name} · ${provinceRegion.name} / ${cityRegion.name} · 登录账号 ${admin}`);closeModal();state.selectedStation=id;go('station-detail');return toast('合作站与登录账号已创建'); }
         if(a==='view-station'){ state.selectedStation=el.dataset.id; return go('station-detail'); }
