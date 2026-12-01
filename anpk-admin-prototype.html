@@ -766,8 +766,8 @@
             {name:'联创',ratio:20,split:10,weight:10}
           ],
           company:[
-            {name:'联创',ratio:10,years:3,type:'股份期权'},
-            {name:'董事',ratio:5,years:2,type:'股权'}
+            {name:'联创',ratio:10,type:'股份期权'},
+            {name:'董事',ratio:5,type:'股权'}
           ]
         },
         equitySettlements: [
@@ -1477,11 +1477,11 @@
         const grantNames=['会员','健康管家','健康顾问','健康大使','联创'];
         const grantChecks=grantNames.map(name=>`<label class="check-card"><input type="checkbox" data-grant-identity value="${esc(name)}" ${cfg.grantApplicable.includes(name)?'checked':''}><span><strong>${esc(name)}</strong><small>每售出 1 套记 1 股</small></span></label>`).join('')+'<label class="check-card" style="opacity:.62"><input type="checkbox" disabled><span><strong>董事</strong><small>不参与基础赠送与团队奖励</small></span></label>';
         const teamRows=cfg.teamReward.map((item,index)=>`<tr><td class="cell-main">${esc(item.name)}</td><td><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><input class="inline-input" id="team_${index}_split" type="number" min="0" max="100" step="0.1" value="${item.split}"><span class="cell-sub">+</span><input class="inline-input" id="team_${index}_weight" type="number" min="0" max="100" step="0.1" value="${item.weight}"><span class="cell-sub">= ${item.split+item.weight}%</span></div></td><td>全网当月赠股总量</td><td>同角色平分 + 股份贡献值加权</td></tr>`).join('');
-        const companyRows=cfg.company.map((item,index)=>`<tr><td class="cell-main">${esc(item.name)}</td><td>${esc(item.type)}</td><td><input class="inline-input" id="company_${index}_ratio" type="number" min="0" max="100" step="0.1" value="${item.ratio}"></td><td><input class="inline-input" id="company_${index}_years" type="number" min="1" step="1" value="${item.years}"></td><td>按股份贡献值权重登记，到期转实股</td></tr>`).join('');
-        return `${pageHead('EQUITY CONFIG','股权配置','配置基础赠送、团队奖励与公司股权。比例与年限保存后用于月度股权结算与按年公司股权结算。',`<button class="btn primary" data-action="save-equity-config">保存配置</button>`)}
+        const companyRows=cfg.company.map((item,index)=>`<tr><td class="cell-main">${esc(item.name)}</td><td>${esc(item.type)}</td><td><input class="inline-input" id="company_${index}_ratio" type="number" min="0" max="100" step="0.1" value="${item.ratio}"></td><td>按股份贡献值权重登记，仅登记台账</td></tr>`).join('');
+        return `${pageHead('EQUITY CONFIG','股权配置','配置基础赠送、团队奖励与公司股权。比例保存后用于月度股权结算与按年公司股权结算。',`<button class="btn primary" data-action="save-equity-config">保存配置</button>`)}
         <div class="card detail-card"><div class="detail-title"><h3>基础赠送</h3><span class="badge outline">即时记录</span></div><div class="field-grid" style="grid-template-columns:240px minmax(0,1fr)"><label class="field"><span>每售出 1 套赠送股数 *</span><input id="grantPerSet" type="number" min="0" step="1" value="${cfg.grantPerSet}"></label><div style="padding-top:4px"><span style="display:block;margin-bottom:6px;color:var(--muted);font-size:10px;font-weight:800">适用身份 *</span><div class="check-grid">${grantChecks}</div></div></div><div class="notice green"><strong>基础赠送规则</strong>有推荐人的订单，每售出 1 套向推荐人即时记 1 股；订单业绩同时计入推荐人业绩贡献值，赠股数量同时计入股份贡献值。董事不参与基础赠送。</div></div>
         <div class="card table-card section"><div class="panel-title" style="padding:18px 18px 12px"><h3>团队奖励（按月核算，次月 1 日 0:00 结算）</h3><span>基数 = 全网当月销售产品赠送股权总量</span></div><table><thead><tr><th>身份</th><th>比例拆分（平分 % + 加权 %）</th><th>计提基数</th><th>分配方式</th></tr></thead><tbody>${teamRows}</tbody></table></div>
-        <div class="card table-card section"><div class="panel-title" style="padding:18px 18px 12px"><h3>公司股权（按股份贡献值分配，仅登记台账）</h3><span>不参与基础赠送与团队奖励</span></div><table><thead><tr><th>身份</th><th>授予类型</th><th>比例 %</th><th>转实股年限</th><th>说明</th></tr></thead><tbody>${companyRows}</tbody></table></div>`;
+        <div class="card table-card section"><div class="panel-title" style="padding:18px 18px 12px"><h3>公司股权（按股份贡献值分配，仅登记台账）</h3><span>不参与基础赠送与团队奖励</span></div><table><thead><tr><th>身份</th><th>授予类型</th><th>比例 %</th><th>说明</th></tr></thead><tbody>${companyRows}</tbody></table></div>`;
       }
 
       function equitySettlementPage(){
@@ -1879,8 +1879,8 @@
           if(!grantApplicable.length)return toast('请至少选择一个适用基础赠送的身份');
           const team=cfg.teamReward.map((item,index)=>{const split=Number($('#team_'+index+'_split').value),weight=Number($('#team_'+index+'_weight').value);return {name:item.name,split,weight,ratio:split+weight};});
           if(team.some(item=>!Number.isFinite(item.split)||!Number.isFinite(item.weight)||item.split<0||item.weight<0||item.split+item.weight>100))return toast('团队奖励比例需在 0–100 之间且平分与加权合计不超过 100%');
-          const company=cfg.company.map((item,index)=>({name:item.name,type:item.type,ratio:Number($('#company_'+index+'_ratio').value),years:Number($('#company_'+index+'_years').value)}));
-          if(company.some(item=>!Number.isFinite(item.ratio)||item.ratio<0||item.ratio>100||!Number.isInteger(item.years)||item.years<1))return toast('公司股权比例需在 0–100，转实股年限为不小于 1 的整数');
+          const company=cfg.company.map((item,index)=>({name:item.name,type:item.type,ratio:Number($('#company_'+index+'_ratio').value)}));
+          if(company.some(item=>!Number.isFinite(item.ratio)||item.ratio<0||item.ratio>100))return toast('公司股权比例需在 0–100');
           cfg.grantPerSet=grantPerSet;cfg.grantApplicable=grantApplicable;cfg.teamReward=team;cfg.company=company;
           addLog('分销管理','保存股权配置','基础赠送 1 套='+grantPerSet+' 股 · 团队奖励与公司股权已更新');
           render(false);return toast('股权配置已保存');
@@ -2032,7 +2032,7 @@
 - 分销关系子页：展示该分销员的上级链与直推 / 间推下级列表（身份徽章、绑定时间、累计购买），顶部提供「返回分销员列表」。
 - 贡献值子页：按月切换，展示业绩贡献值 / 权重与股份贡献值 / 权重，以及当月现金业绩加权结算金额与团队奖励结算股数；说明按月统计、次月 1 日 0:00 结算发放。
 - 股份台账：三个页签（基础赠送/团队奖励/公司股权，无全部记录），页签下为筛选区——基础赠送支持姓名搜索与时间段搜索；团队奖励按月切换，展示该月各身份结算台账（身份/计提比例/同角色平分/股份贡献值加权/计提合计/结算时间/状态）与该月发放明细；公司股权按年度切换，展示该年各身份结算台账（联创池 10% 期权、董事池 5% 股权，按股份贡献值权重计算占比）与该年登记明细。
-- 股权配置：配置基础赠送（1 套=1 股及适用身份）、团队奖励比例与拆分、公司股权比例与转实股年限。
+- 股权配置：配置基础赠送（1 套=1 股及适用身份）、团队奖励比例与拆分、公司股权比例（授予类型：股份期权/股权）。
 - 股权结算：系统于次月 1 日 0:00 自动结算上月赠股总量（按身份比例拆分为同角色平分与股份贡献值加权），无需人工操作；结算结果进入台账与历史列表。
 - 分润对账：按月核对全网新增业绩、各身份现金池拆分与三类佣金拨出；现金加权按业绩贡献值权重分配并按月结算，出具对账结论。
 - 提现财务审核：待线上审核申请可审核通过或驳回（驳回必填原因）；线下审核通过的申请可登记 T+1 打款并回写状态。
