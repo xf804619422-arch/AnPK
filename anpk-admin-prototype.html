@@ -315,6 +315,53 @@
       .content { padding: 28px 28px 50px; }
       .cols-4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
+    /* ---------- 分销模式：身份徽章 ---------- */
+    .id-badge { min-height: 23px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid transparent; border-radius: 11px; font-size: 9px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+    .id-gray { color: #4f5a58; border-color: #dde4e2; background: #eef1f0; }
+    .id-green { color: #0a7069; border-color: #c7e5df; background: #e7f5f2; }
+    .id-blue { color: #2f6fd0; border-color: #cfdff8; background: #edf4ff; }
+    .id-orange { color: #b96328; border-color: #f5dcc6; background: #fff2e8; }
+    .id-purple { color: #6a43b4; border-color: #ded2f4; background: #f3effc; }
+    .id-black { color: #f3d98b; border-color: #23272b; background: #23272b; }
+    /* ---------- 分销模式：看板条形图 ---------- */
+    .bar-row { display: grid; grid-template-columns: 84px minmax(0,1fr) 66px; align-items: center; gap: 11px; margin-bottom: 10px; font-size: 10px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-row > span:first-child { color: var(--ink); font-weight: 800; }
+    .bar-track { display: block; height: 9px; overflow: hidden; border-radius: 6px; background: #edf2f1; }
+    .bar-row .bar { display: block; width: 100%; height: 100%; min-height: 0; border-radius: 6px; background: linear-gradient(90deg, #0a746c, #61c8b4); transition: width .24s ease; }
+    .bar-row strong { text-align: right; font-size: 10px; }
+    /* ---------- 分销模式：行内数值输入 ---------- */
+    .inline-input { width: 100%; max-width: 116px; height: 32px; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 8px; outline: 0; color: var(--ink); background: #fff; font-size: 11px; }
+    .inline-input:focus { border-color: #6abcae; box-shadow: 0 0 0 3px rgba(10,116,108,.08); }
+    /* ---------- 需求文档抽屉 ---------- */
+    .reqdoc-fab { position: fixed; right: 18px; bottom: 18px; z-index: 260; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(120,134,131,.45); border-radius: 999px; color: #5c6a67; background: rgba(255,255,255,.8); backdrop-filter: blur(6px); font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(18,48,45,.1); }
+    .reqdoc-fab::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a7b4b2; }
+    .reqdoc-fab:hover { color: #123b39; border-color: #8fa3a0; }
+    .reqdoc-fab:focus-visible { outline: 2px solid #0a7069; outline-offset: 2px; }
+    .reqdoc-mask { position: fixed; inset: 0; z-index: 280; background: rgba(11,42,39,.42); }
+    .reqdoc-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 290; width: min(560px,94vw); display: flex; flex-direction: column; background: #fff; box-shadow: -18px 0 50px rgba(8,43,39,.22); transform: translateX(102%); transition: transform .24s ease; }
+    .reqdoc-drawer.open { transform: none; }
+    .reqdoc-drawer[hidden], .reqdoc-mask[hidden] { display: none; }
+    .reqdoc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border-bottom: 1px solid #e4ecea; }
+    .reqdoc-head strong { display: block; font-size: 15px; color: #172321; }
+    .reqdoc-head small { display: block; margin-top: 3px; color: #687674; font-size: 11px; }
+    .reqdoc-close { width: 36px; height: 36px; border: 1px solid #e0e8e6; border-radius: 10px; background: #fff; color: #687674; font-size: 17px; cursor: pointer; }
+    .reqdoc-close:hover { background: #f2f6f5; }
+    .reqdoc-tools { display: flex; gap: 8px; padding: 12px 18px; border-bottom: 1px solid #eef3f2; background: #f7faf9; }
+    .reqdoc-copy { flex: 1; min-height: 38px; border: 1px solid #d8e4e1; border-radius: 10px; background: #fff; color: #0a7069; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .reqdoc-copy:hover { background: #e7f5f2; }
+    .reqdoc-body { flex: 1; overflow: auto; padding: 16px 20px 44px; color: #172321; }
+    .reqdoc-body h2 { margin: 22px 0 10px; padding-top: 16px; border-top: 1px solid #eef3f2; font-size: 15px; }
+    .reqdoc-body h2:first-child { margin-top: 2px; padding-top: 0; border-top: 0; }
+    .reqdoc-body h3 { margin: 14px 0 6px; font-size: 13px; color: #0a7069; }
+    .reqdoc-body p { margin: 6px 0; font-size: 12px; line-height: 1.8; }
+    .reqdoc-body ul { margin: 6px 0; padding-left: 20px; font-size: 12px; line-height: 1.8; }
+    .reqdoc-body table { width: 100%; margin: 10px 0; border-collapse: collapse; font-size: 11.5px; }
+    .reqdoc-body th, .reqdoc-body td { border: 1px solid #d8e4e1; padding: 7px 9px; text-align: left; vertical-align: top; line-height: 1.55; }
+    .reqdoc-body th { background: #eef6f4; font-weight: 700; }
+    .reqdoc-body code { background: #f2f6f5; border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+    .reqdoc-body strong { font-weight: 700; }
+    @media (prefers-reduced-motion: reduce) { .reqdoc-drawer { transition: none; } .bar-row .bar { transition: none; } }
   </style>
 </head>
 <body>
@@ -364,6 +411,19 @@
           <button class="nav-item" data-page="users"><span class="nav-icon">用</span><span class="nav-text">C 端用户</span></button>
         </div>
         <div class="nav-group">
+          <div class="nav-label">分销管理</div>
+          <button class="nav-item" data-page="distribution-dashboard"><span class="nav-icon">分</span><span class="nav-text">分销看板</span></button>
+          <button class="nav-item" data-page="identity"><span class="nav-icon">身</span><span class="nav-text">身份管理</span></button>
+          <button class="nav-item" data-page="promotion-config"><span class="nav-icon">级</span><span class="nav-text">晋级配置</span></button>
+          <button class="nav-item" data-page="commission-config"><span class="nav-icon">提</span><span class="nav-text">提成配置</span></button>
+          <button class="nav-item" data-page="distribution-agents"><span class="nav-icon">销</span><span class="nav-text">分销员管理</span></button>
+          <button class="nav-item" data-page="shares-ledger"><span class="nav-icon">股</span><span class="nav-text">股份台账</span></button>
+          <button class="nav-item" data-page="equity-config"><span class="nav-icon">配</span><span class="nav-text">股权配置</span></button>
+          <button class="nav-item" data-page="equity-settlement"><span class="nav-icon">算</span><span class="nav-text">股权结算</span></button>
+          <button class="nav-item" data-page="distribution-reconcile"><span class="nav-icon">对</span><span class="nav-text">分润对账</span></button>
+          <button class="nav-item" data-page="withdraw-audit"><span class="nav-icon">财</span><span class="nav-text">提现财务审核</span><span class="nav-count" id="withdrawCount">1</span></button>
+        </div>
+        <div class="nav-group">
           <div class="nav-label">系统管理</div>
           <button class="nav-item" data-page="regions"><span class="nav-icon">区</span><span class="nav-text">行政区划</span></button>
           <button class="nav-item" data-page="settings"><span class="nav-icon">参</span><span class="nav-text">业务参数</span></button>
@@ -408,6 +468,20 @@
     </div>
   </section>
 
+  <button class="reqdoc-fab" id="reqDocFab" aria-haspopup="dialog" aria-expanded="false">需求文档</button>
+  <div class="reqdoc-mask" id="reqDocMask" hidden></div>
+  <aside class="reqdoc-drawer" id="reqDocDrawer" role="dialog" aria-modal="true" aria-label="分销模式需求文档" hidden>
+    <div class="reqdoc-head">
+      <div><strong>分销模式 · 需求文档</strong><small>依据已确认的规则编写 · 可复制 Markdown / 富文本</small></div>
+      <button class="reqdoc-close" id="reqDocClose" aria-label="关闭">×</button>
+    </div>
+    <div class="reqdoc-tools">
+      <button class="reqdoc-copy" id="reqDocCopyMd">复制 Markdown</button>
+      <button class="reqdoc-copy" id="reqDocCopyHtml">复制富文本</button>
+    </div>
+    <div class="reqdoc-body" id="reqDocBody"></div>
+  </aside>
+
   <script>
     (() => {
       const $ = (s, root = document) => root.querySelector(s);
@@ -416,7 +490,7 @@
       let toastTimer;
       const state = {
         page: 'dashboard', scope: '全国', selectedStation: 'ST202608001', selectedOrder: 'DD20260826001', selectedBlood: 'CX20260818021', selectedRegionProvince:'REG-GD',
-        orderQuery: '', stationQuery: '', bloodQuery: '', userQuery: '', userStationFilter: 'all', couponTab:'coupons', couponQuery:'', reportTab:'pending', reportQuery:'', regionQuery:'',
+        orderQuery: '', stationQuery: '', bloodQuery: '', userQuery: '', userStationFilter: 'all', userIdentityFilter:'all', shareFilter:'基础赠送', shareMonth:'2026-08', shareYear:'2026', shareUserName:'', shareDateFrom:'', shareDateTo:'', withdrawalFilter:'all', agentSearch:'', selectedAgentId:'U102208', agentIdentityFilter:'all', agentContributionMonth:'2026-08', agentEarningsTab:'cash', reconcileMonth:'2026-08', equityMonth:'2026-08', couponTab:'coupons', couponQuery:'', reportTab:'pending', reportQuery:'', regionQuery:'',
         listFilters: {operators:'all',applications:'all',changes:'all',stations:'all',orders:'all',cards:'all',blood:'all',users:'all',coupons:'all',userCoupons:'all',regions:'all',logs:'all'},
         regionProvinces: [
           {id:'REG-GD',name:'广东省',status:'启用',sort:10},
@@ -543,10 +617,36 @@
           {id:'BG20260819003',blood:'CX20260819003',person:'郭航',product:'心脑血管深度检测套餐',status:'已完成',version:1,fileName:'BG20260819003-健康报告.pdf',uploader:'报告运营账号',time:'2026-08-22 11:08'}
         ],
         users: [
-          {id:'U102861',name:'张晨',phone:'138****7812',city:'广东省 / 广州市',orders:4,blood:3,worker:'否',stationId:'ST202608001',joined:'2026-05-18'},
-          {id:'U102714',name:'梁芳',phone:'136****1149',city:'广东省 / 广州市',orders:2,blood:1,worker:'工作人员 · 天河悦康社区合作站',stationId:'ST202608001',joined:'2026-05-02'},
-          {id:'U101982',name:'高静',phone:'135****2018',city:'广东省 / 深圳市',orders:3,blood:2,worker:'否',stationId:'ST202607019',joined:'2026-03-19'},
-          {id:'U101568',name:'周文涛',phone:'137****1678',city:'浙江省 / 杭州市',orders:1,blood:2,worker:'工作人员 · 西湖文新社区合作站',stationId:null,joined:'2026-02-11'}
+          {id:'U102861',name:'张晨',phone:'138****7812',city:'广东省 / 广州市',orders:4,blood:3,worker:'否',stationId:'ST202608001',joined:'2026-05-18',identity:'健康管家',inviter:'陈雨桐',bindTime:'2026-05-18 10:26',contribution:86400,directCount:1,indirectCount:2,totalSales:28500,validMembers:1,salesSets:6,beans:2860,shares:86,shareContribution:86,monthly:[
+            {month:'2026-09',performance:92400,performanceWeight:10.24,shareContribution:92,shareWeight:0.36,cash:1860,teamShares:8,status:'统计中'},
+            {month:'2026-08',performance:86400,performanceWeight:10.00,shareContribution:86,shareWeight:0.35,cash:1720,teamShares:7,status:'已发放'},
+            {month:'2026-07',performance:76800,performanceWeight:9.62,shareContribution:78,shareWeight:0.33,cash:1560,teamShares:6,status:'已发放'}
+          ]},
+          {id:'U102714',name:'梁芳',phone:'136****1149',city:'广东省 / 广州市',orders:2,blood:1,worker:'工作人员 · 天河悦康社区合作站',stationId:'ST202608001',joined:'2026-05-02',identity:'会员',inviter:'陈雨桐',bindTime:'2026-05-02 09:18',contribution:21500,directCount:1,indirectCount:0,totalSales:8600,validMembers:0,salesSets:2,beans:860,shares:24,shareContribution:24,monthly:[
+            {month:'2026-09',performance:23600,performanceWeight:6.68,shareContribution:26,shareWeight:0.29,cash:420,teamShares:2,status:'统计中'},
+            {month:'2026-08',performance:21500,performanceWeight:6.55,shareContribution:24,shareWeight:0.28,cash:380,teamShares:1,status:'已发放'},
+            {month:'2026-07',performance:19200,performanceWeight:6.30,shareContribution:22,shareWeight:0.26,cash:340,teamShares:1,status:'已发放'}
+          ]},
+          {id:'U101982',name:'高静',phone:'135****2018',city:'广东省 / 深圳市',orders:3,blood:2,worker:'否',stationId:'ST202607019',joined:'2026-03-19',identity:'健康管家',inviter:'张晨',bindTime:'2026-03-19 15:42',contribution:52800,directCount:2,indirectCount:3,totalSales:19600,validMembers:1,salesSets:4,beans:1580,shares:58,shareContribution:58,monthly:[
+            {month:'2026-09',performance:56200,performanceWeight:6.24,shareContribution:62,shareWeight:0.25,cash:1120,teamShares:5,status:'统计中'},
+            {month:'2026-08',performance:52800,performanceWeight:6.11,shareContribution:58,shareWeight:0.24,cash:1060,teamShares:4,status:'已发放'},
+            {month:'2026-07',performance:47600,performanceWeight:5.96,shareContribution:52,shareWeight:0.22,cash:960,teamShares:4,status:'已发放'}
+          ]},
+          {id:'U101568',name:'周文涛',phone:'137****1678',city:'浙江省 / 杭州市',orders:1,blood:2,worker:'工作人员 · 西湖文新社区合作站',stationId:null,joined:'2026-02-11',identity:'会员',inviter:null,bindTime:'2026-02-11 11:06',contribution:0,directCount:0,indirectCount:0,totalSales:3100,validMembers:0,salesSets:1,beans:120,shares:6,shareContribution:6,monthly:[
+            {month:'2026-09',performance:0,performanceWeight:0.00,shareContribution:6,shareWeight:0.07,cash:0,teamShares:0,status:'统计中'},
+            {month:'2026-08',performance:0,performanceWeight:0.00,shareContribution:6,shareWeight:0.07,cash:0,teamShares:0,status:'已发放'},
+            {month:'2026-07',performance:0,performanceWeight:0.00,shareContribution:6,shareWeight:0.07,cash:0,teamShares:0,status:'已发放'}
+          ]},
+          {id:'U102208',name:'陈雨桐',phone:'138****6208',city:'广东省 / 广州市',orders:14,blood:9,worker:'否',stationId:'ST202608001',joined:'2026-03-12',identity:'健康顾问',inviter:'许文静',bindTime:'2026-03-12 09:32',contribution:126800,directCount:12,indirectCount:74,totalSales:452300,validMembers:72,salesSets:126,beans:12860,shares:1286,shareContribution:1218,monthly:[
+            {month:'2026-09',performance:138600,performanceWeight:5.92,shareContribution:1320,shareWeight:2.58,cash:6820,teamShares:46,status:'统计中'},
+            {month:'2026-08',performance:126800,performanceWeight:5.85,shareContribution:1218,shareWeight:2.51,cash:4126.4,teamShares:68,status:'已发放'},
+            {month:'2026-07',performance:112400,performanceWeight:5.61,shareContribution:1086,shareWeight:2.40,cash:3498.9,teamShares:60,status:'已发放'}
+          ]},
+          {id:'U100512',name:'许文静',phone:'139****3177',city:'浙江省 / 杭州市',orders:26,blood:18,worker:'否',stationId:null,joined:'2025-11-08',identity:'联创',inviter:null,bindTime:'2025-11-08 14:20',contribution:2864000,directCount:36,indirectCount:450,totalSales:3862000,validMembers:486,salesSets:820,beans:68400,shares:18000,shareContribution:2860,monthly:[
+            {month:'2026-09',performance:3026000,performanceWeight:22.54,shareContribution:3040,shareWeight:2.31,cash:18640,teamShares:118,status:'统计中'},
+            {month:'2026-08',performance:2864000,performanceWeight:22.27,shareContribution:2860,shareWeight:2.22,cash:16800,teamShares:106,status:'已发放'},
+            {month:'2026-07',performance:2618000,performanceWeight:21.83,shareContribution:2640,shareWeight:2.15,cash:15200,teamShares:96,status:'已发放'}
+          ]}
         ],
         admins: [
           {id:'AD001',name:'总部超级管理员',role:'超级管理员',scope:'全国',account:'admin@anpuke.com',status:'启用',last:'2026-08-26 09:20'},
@@ -568,6 +668,182 @@
           {time:'2026-08-26 08:43',operator:'报告运营账号',module:'检测报告',action:'替换报告',detail:'BG20260823009 · v2'},
           {time:'2026-08-25 17:38',operator:'总部超级管理员',module:'合作站账号',action:'重置密码',detail:'南山海岸社区合作站'}
         ],
+        identities: [
+          {id:'member',name:'会员',tagColor:'gray',tagHex:'#9aa5a2',tier:1,acquire:'注册完成（新用户扫老用户推广二维码登录注册即绑定上级）',rights:'直推拉新 10% · 顾客复购 10% · 基础赠送 1 套=1 股；间推不享受',status:'启用'},
+          {id:'steward',name:'健康管家',tagColor:'green',tagHex:'#0a7069',tier:2,acquire:'会员自购任意套餐后晋级',rights:'直推拉新 25%（高于顾问及以上，有意设计）· 间推 5% · 顾客复购 20% · 基础赠送 1 套=1 股',status:'启用'},
+          {id:'advisor',name:'健康顾问',tagColor:'blue',tagHex:'#2f6fd0',tier:3,acquire:'业绩三条件同时达标，或直接认购',rights:'直推 20% · 间推 5% · 复购 20% · 现金业绩加权 10%（4% 平分 + 6% 加权）· 团队股权奖励 10%（4% + 6%）',status:'启用'},
+          {id:'ambassador',name:'健康大使',tagColor:'orange',tagHex:'#e0782f',tier:4,acquire:'业绩三条件同时达标，或直接认购',rights:'直推 20% · 间推 5% · 复购 20% · 现金业绩加权 8%（3% 平分 + 5% 加权）· 团队股权奖励 20%（10% + 10%）',status:'启用'},
+          {id:'founder',name:'联创',tagColor:'purple',tagHex:'#7a4fc4',tier:5,acquire:'业绩三条件同时达标，或直接认购',rights:'直推 20% · 间推 5% · 复购 20% · 现金加权 8%（3% + 5%）· 团队股权 20%（10% + 10%）· 公司股权 10% 股份期权（3 年转实股）',status:'启用'},
+          {id:'director',name:'董事',tagColor:'black',tagHex:'#23272b',tier:6,acquire:'公司核心身份，仅直接认购，不可业绩晋级',rights:'直推 20% · 间推 5% · 复购 20% · 现金加权 5%（1% 平分 + 4% 加权）· 公司股权 5%（2 年转实股）；不参与基础赠送与团队奖励',status:'启用'}
+        ],
+        promotionConfig: {
+          advisor:{name:'健康顾问',tier:3,direct:5,validMembers:60,salesSets:100,metrics:true,subscribable:true},
+          ambassador:{name:'健康大使',tier:4,direct:3,validMembers:200,salesSets:300,metrics:true,subscribable:true},
+          founder:{name:'联创',tier:5,direct:5,validMembers:1500,salesSets:2000,metrics:true,subscribable:true},
+          director:{name:'董事',tier:6,direct:0,validMembers:0,salesSets:0,metrics:false,subscribable:true}
+        },
+        commissionConfig: {
+          rows:[
+            {key:'member',name:'会员',direct:10,indirect:0,repurchase:10,split:0,weight:0},
+            {key:'steward',name:'健康管家',direct:25,indirect:5,repurchase:20,split:0,weight:0},
+            {key:'advisor',name:'健康顾问',direct:20,indirect:5,repurchase:20,split:4,weight:6},
+            {key:'ambassador',name:'健康大使',direct:20,indirect:5,repurchase:20,split:10,weight:10},
+            {key:'founder',name:'联创',direct:20,indirect:5,repurchase:20,split:10,weight:10},
+            {key:'director',name:'董事',direct:20,indirect:5,repurchase:20,split:1,weight:4}
+          ]
+        },
+        shareLedger: [
+          {id:'SL20260826001',user:'陈雨桐',phone:'138****6208',type:'基础赠送',shares:1,source:'订单 A20260826001 · 张晨',time:'2026-08-26 09:32',status:'已登记',note:'有推荐人的订单每售出 1 套向推荐人记 1 股'},
+          {id:'SL20260824002',user:'陈雨桐',phone:'138****6208',type:'基础赠送',shares:2,source:'订单 A20260824019 · 刘瑜',time:'2026-08-24 13:09',status:'已登记',note:'订单内 2 套套餐，按套数记 2 股'},
+          {id:'SL20260823003',user:'张晨',phone:'138****7812',type:'基础赠送',shares:1,source:'订单 A20260823011 · 彭岳',time:'2026-08-23 10:02',status:'已登记',note:'推荐人身份健康管家，基础赠送按套数记录'},
+          {id:'SL20260822004',user:'许文静',phone:'139****3177',type:'基础赠送',shares:2,source:'订单 A20260822013 · 宋雅琴',time:'2026-08-22 14:35',status:'已登记',note:'推荐人身份联创，基础赠送按套数记录'},
+          {id:'SL20260831005',user:'陈雨桐',phone:'138****6208',type:'团队奖励',shares:42,source:'2026-08 团队奖励 · 4% 同角色平分',time:'2026-09-01 00:00',status:'已结算',note:'健康顾问团队奖励 10% = 4% 平分 + 6% 加权；次月 1 日 0:00 自动结算发放'},
+          {id:'SL20260831006',user:'陈雨桐',phone:'138****6208',type:'团队奖励',shares:26,source:'2026-08 团队奖励 · 6% 股份贡献值加权',time:'2026-09-01 00:00',status:'已结算',note:'本人股份贡献值权重 2.51%，按股份贡献值权重分配加权部分；次月 1 日 0:00 自动结算发放'},
+          {id:'SL20260801007',user:'陈雨桐',phone:'138****6208',type:'团队奖励',shares:38,source:'2026-07 团队奖励 · 4% 同角色平分',time:'2026-08-01 00:00',status:'已结算',note:'健康顾问团队奖励 10% = 4% 平分 + 6% 加权；次月 1 日 0:00 自动结算发放'},
+          {id:'SL20260801008',user:'陈雨桐',phone:'138****6208',type:'团队奖励',shares:22,source:'2026-07 团队奖励 · 6% 股份贡献值加权',time:'2026-08-01 00:00',status:'已结算',note:'本人股份贡献值权重 2.40%，按股份贡献值权重分配加权部分；次月 1 日 0:00 自动结算发放'},
+          {id:'SL20260701009',user:'陈雨桐',phone:'138****6208',type:'团队奖励',shares:34,source:'2026-06 团队奖励 · 4% 同角色平分',time:'2026-07-01 00:00',status:'已结算',note:'健康顾问团队奖励 10% = 4% 平分 + 6% 加权；次月 1 日 0:00 自动结算发放'},
+          {id:'SL20260701010',user:'陈雨桐',phone:'138****6208',type:'团队奖励',shares:19,source:'2026-06 团队奖励 · 6% 股份贡献值加权',time:'2026-07-01 00:00',status:'已结算',note:'本人股份贡献值权重 2.25%，按股份贡献值权重分配加权部分；次月 1 日 0:00 自动结算发放'},
+          {id:'SL20261231007',user:'许文静',phone:'139****3177',type:'公司股权',shares:18000,year:'2026',source:'联创池 10% 股份期权 · 占比 1.80%',time:'2026-12-31',status:'已结算',note:'联创 10% 股份期权，3 年转实股；按年度股份贡献值权重计算占比，仅登记台账'},
+          {id:'SL20261231008',user:'沈浩然',phone:'137****2206',type:'公司股权',shares:12000,year:'2026',source:'联创池 10% 股份期权 · 占比 1.20%',time:'2026-12-31',status:'已结算',note:'联创 10% 股份期权，3 年转实股；按年度股份贡献值权重计算占比，仅登记台账'},
+          {id:'SL20261231009',user:'郭明远',phone:'186****6152',type:'公司股权',shares:6000,year:'2026',source:'董事池 5% 股权 · 占比 0.60%',time:'2026-12-31',status:'已结算',note:'董事 5% 股权，2 年转实股；按年度股份贡献值权重计算占比，仅登记台账'},
+          {id:'SL20251231010',user:'许文静',phone:'139****3177',type:'公司股权',shares:16400,year:'2025',source:'联创池 10% 股份期权 · 占比 1.64%',time:'2025-12-31',status:'已结算',note:'联创 10% 股份期权，3 年转实股；按年度股份贡献值权重计算占比，仅登记台账'},
+          {id:'SL20251231011',user:'沈浩然',phone:'137****2206',type:'公司股权',shares:11200,year:'2025',source:'联创池 10% 股份期权 · 占比 1.12%',time:'2025-12-31',status:'已结算',note:'联创 10% 股份期权，3 年转实股；按年度股份贡献值权重计算占比，仅登记台账'},
+          {id:'SL20251231012',user:'郭明远',phone:'186****6152',type:'公司股权',shares:5200,year:'2025',source:'董事池 5% 股权 · 占比 0.52%',time:'2025-12-31',status:'已结算',note:'董事 5% 股权，2 年转实股；按年度股份贡献值权重计算占比，仅登记台账'}
+        ],
+        teamSettlementMonthly: [
+          { month:'2026-08', totalShares:5860, time:'2026-09-01 00:00', status:'已结算', rows:[
+            {name:'健康顾问', ratio:'10%（4% + 6%）', splitShares:234, weightShares:352},
+            {name:'健康大使', ratio:'20%（10% + 10%）', splitShares:586, weightShares:586},
+            {name:'联创', ratio:'20%（10% + 10%）', splitShares:586, weightShares:586}
+          ]},
+          { month:'2026-07', totalShares:5120, time:'2026-08-01 00:00', status:'已结算', rows:[
+            {name:'健康顾问', ratio:'10%（4% + 6%）', splitShares:205, weightShares:307},
+            {name:'健康大使', ratio:'20%（10% + 10%）', splitShares:512, weightShares:512},
+            {name:'联创', ratio:'20%（10% + 10%）', splitShares:512, weightShares:512}
+          ]},
+          { month:'2026-06', totalShares:4860, time:'2026-07-01 00:00', status:'已结算', rows:[
+            {name:'健康顾问', ratio:'10%（4% + 6%）', splitShares:194, weightShares:292},
+            {name:'健康大使', ratio:'20%（10% + 10%）', splitShares:486, weightShares:486},
+            {name:'联创', ratio:'20%（10% + 10%）', splitShares:486, weightShares:486}
+          ]}
+        ],
+        companySettlementYearly: [
+          { year:'2026', time:'2026-12-31', status:'已结算', rows:[
+            {name:'联创', pool:'10% 股份期权 · 3 年转实股', rule:'按年度股份贡献值权重计算占比', shares:30000},
+            {name:'董事', pool:'5% 股权 · 2 年转实股', rule:'按年度股份贡献值权重计算占比', shares:6000}
+          ]},
+          { year:'2025', time:'2025-12-31', status:'已结算', rows:[
+            {name:'联创', pool:'10% 股份期权 · 3 年转实股', rule:'按年度股份贡献值权重计算占比', shares:27600},
+            {name:'董事', pool:'5% 股权 · 2 年转实股', rule:'按年度股份贡献值权重计算占比', shares:5200}
+          ]}
+        ],
+        agentCashLedger: [
+          {userId:'U102208',type:'业绩加权',detail:'2026-08 全网业绩池 · 4% 平分 + 6% 业绩贡献值加权',amount:4126.4,time:'2026-09-01 00:00',mode:'按月结算'},
+          {userId:'U102208',type:'业绩加权',detail:'2026-07 全网业绩池 · 4% 平分 + 6% 业绩贡献值加权',amount:3498.9,time:'2026-08-01 00:00',mode:'按月结算'},
+          {userId:'U102208',type:'直推拉新',detail:'订单 A20260826001 · 张晨',amount:229.4,time:'2026-08-26 09:32',mode:'实时到账'},
+          {userId:'U102208',type:'直推拉新',detail:'订单 A20260824019 · 刘瑜',amount:259.8,time:'2026-08-24 13:09',mode:'实时到账'},
+          {userId:'U102208',type:'顾客复购',detail:'订单 A20260823011 · 彭岳',amount:1596,time:'2026-08-23 10:02',mode:'实时到账'},
+          {userId:'U102208',type:'间推',detail:'订单 A20260825028 · 刘瑜（由张晨推荐）',amount:349.5,time:'2026-08-25 15:21',mode:'实时到账'},
+          {userId:'U102861',type:'直推拉新',detail:'订单 A20260823011 · 彭岳',amount:229.4,time:'2026-08-23 10:02',mode:'实时到账'},
+          {userId:'U102861',type:'间推',detail:'订单 A20260825028 · 刘瑜（由张晨推荐）',amount:34.95,time:'2026-08-25 15:21',mode:'实时到账'},
+          {userId:'U102861',type:'顾客复购',detail:'订单 A20260821056 · 高静',amount:89.9,time:'2026-08-21 16:08',mode:'实时到账'},
+          {userId:'U100512',type:'业绩加权',detail:'2026-08 全网业绩池 · 3% 平分 + 5% 业绩贡献值加权',amount:12680,time:'2026-09-01 00:00',mode:'按月结算'},
+          {userId:'U100512',type:'直推拉新',detail:'订单 A20260822013 · 宋雅琴',amount:259.8,time:'2026-08-22 14:35',mode:'实时到账'}
+        ],
+        identityLogs: [
+          {userId:'U102208',from:'健康管家',to:'健康顾问',way:'业绩三条件达标',time:'2026-06-30 00:00',note:'直推 5 健康管家 / 有效会员 60 / 累计销量 100 套'},
+          {userId:'U102208',from:'会员',to:'健康管家',way:'自购套餐晋级',time:'2026-03-14 11:26',note:'购买基础健康检测套餐'},
+          {userId:'U102861',from:'会员',to:'健康管家',way:'自购套餐晋级',time:'2026-05-20 10:12',note:'购买心脑血管健康评估套餐'},
+          {userId:'U100512',from:'健康大使',to:'联创',way:'身份认购',time:'2026-07-31 18:00',note:'线下签订认购协议，财务已确认'},
+          {userId:'U100512',from:'健康顾问',to:'健康大使',way:'业绩三条件达标',time:'2026-04-30 00:00',note:'直推 3 健康顾问 / 有效会员 200 / 累计销量 300 套'}
+        ],
+        equityConfig: {
+          grantPerSet:1,
+          grantApplicable:['会员','健康管家','健康顾问','健康大使','联创'],
+          teamReward:[
+            {name:'健康顾问',ratio:10,split:4,weight:6},
+            {name:'健康大使',ratio:20,split:10,weight:10},
+            {name:'联创',ratio:20,split:10,weight:10}
+          ],
+          company:[
+            {name:'联创',ratio:10,years:3,type:'股份期权'},
+            {name:'董事',ratio:5,years:2,type:'股权'}
+          ]
+        },
+        equitySettlements: [
+          {id:'ES202608',month:'2026-08',totalShares:5860,operator:'总部超级管理员',time:'2026-09-01 00:00',status:'已结算',rows:[
+            {name:'健康顾问',ratio:10,split:4,weight:6,splitShares:234,weightShares:352},
+            {name:'健康大使',ratio:20,split:10,weight:10,splitShares:586,weightShares:586},
+            {name:'联创',ratio:20,split:10,weight:10,splitShares:586,weightShares:586}
+          ]},
+          {id:'ES202607',month:'2026-07',totalShares:5120,operator:'总部超级管理员',time:'2026-08-01 00:00',status:'已结算',rows:[
+            {name:'健康顾问',ratio:10,split:4,weight:6,splitShares:205,weightShares:307},
+            {name:'健康大使',ratio:20,split:10,weight:10,splitShares:512,weightShares:512},
+            {name:'联创',ratio:20,split:10,weight:10,splitShares:512,weightShares:512}
+          ]},
+          {id:'ES202606',month:'2026-06',totalShares:4860,operator:'总部超级管理员',time:'2026-07-01 00:00',status:'已结算',rows:[
+            {name:'健康顾问',ratio:10,split:4,weight:6,splitShares:194,weightShares:292},
+            {name:'健康大使',ratio:20,split:10,weight:10,splitShares:486,weightShares:486},
+            {name:'联创',ratio:20,split:10,weight:10,splitShares:486,weightShares:486}
+          ]}
+        ],
+        reconciliations: [
+          {id:'RC202608',month:'2026-08',sales:3268000,direct:148600,indirect:36200,repurchase:88520,payout:1286400,status:'对账平',time:'2026-09-01 10:00',pools:[
+            {name:'健康顾问',ratio:10,amount:326800,split:130720,weight:196080},
+            {name:'健康大使',ratio:8,amount:261440,split:130720,weight:130720},
+            {name:'联创',ratio:8,amount:261440,split:130720,weight:130720},
+            {name:'董事',ratio:5,amount:163400,split:32680,weight:130720}
+          ],note:'现金池按同身份平分与业绩贡献值加权拆分，与订单逐笔计提一致'},
+          {id:'RC202607',month:'2026-07',sales:2946000,direct:136800,indirect:32600,repurchase:79400,payout:1162060,status:'对账平',time:'2026-08-01 10:00',pools:[
+            {name:'健康顾问',ratio:10,amount:294600,split:117840,weight:176760},
+            {name:'健康大使',ratio:8,amount:235680,split:117840,weight:117840},
+            {name:'联创',ratio:8,amount:235680,split:117840,weight:117840},
+            {name:'董事',ratio:5,amount:147300,split:29460,weight:117840}
+          ],note:'现金池按同身份平分与业绩贡献值加权拆分，与订单逐笔计提一致'}
+        ],
+        withdrawals: [
+          {id:'W20260826001',user:'陈雨桐',phone:'138****6208',amount:2000,beans:2000,bank:'招商银行 尾号 2881',tax:200,status:'待线上财务审核',time:'2026-08-26 10:12',note:'',paidAt:''},
+          {id:'W20260824003',user:'许文静',phone:'139****3177',amount:5800,beans:5800,bank:'工商银行 尾号 6620',tax:580,status:'线下财务审核中',time:'2026-08-24 16:38',note:'',paidAt:''},
+          {id:'W20260818002',user:'张晨',phone:'138****7812',amount:1200,beans:1200,bank:'建设银行 尾号 4415',tax:120,status:'已打款',time:'2026-08-18 09:26',note:'',paidAt:'2026-08-19 10:02'}
+        ],
+        distributionStats: {
+          users:4826, promoted:37, payout:1286400, shares:5860,
+          identities:[
+            {name:'会员',count:3208,color:'gray'},
+            {name:'健康管家',count:1246,color:'green'},
+            {name:'健康顾问',count:318,color:'blue'},
+            {name:'健康大使',count:47,color:'orange'},
+            {name:'联创',count:6,color:'purple'},
+            {name:'董事',count:1,color:'black'}
+          ],
+          roleTotals:{'会员':328000,'健康管家':864000,'健康顾问':2168400,'健康大使':4860000,'联创':12860000,'董事':28600000},
+          roleShareTotals:{'会员':8600,'健康管家':24600,'健康顾问':48600,'健康大使':128000,'联创':128600,'董事':86000},
+          progress:[
+            {name:'陈雨桐',identity:'健康顾问',target:'健康大使',metric:'有效会员',done:72,total:200,unit:'人'},
+            {name:'张晨',identity:'健康管家',target:'健康顾问',metric:'直推健康管家',done:1,total:5,unit:'人'},
+            {name:'梁芳',identity:'会员',target:'健康管家',metric:'自购套餐',done:0,total:1,unit:'套'}
+          ],
+          contributionTop:[
+            {name:'许文静',identity:'联创',contribution:2864000},
+            {name:'陈雨桐',identity:'健康顾问',contribution:126800},
+            {name:'张晨',identity:'健康管家',contribution:86400},
+            {name:'高静',identity:'健康管家',contribution:52800},
+            {name:'梁芳',identity:'会员',contribution:21500}
+          ],
+          shareContributionTop:[
+            {name:'许文静',identity:'联创',shareContribution:2860},
+            {name:'陈雨桐',identity:'健康顾问',shareContribution:1218},
+            {name:'张晨',identity:'健康管家',shareContribution:86},
+            {name:'高静',identity:'健康管家',shareContribution:58},
+            {name:'梁芳',identity:'会员',shareContribution:24}
+          ],
+          payoutTrend:[
+            {label:'第 1 周',amount:268400},
+            {label:'第 2 周',amount:312600},
+            {label:'第 3 周',amount:348200},
+            {label:'第 4 周',amount:357200}
+          ]
+        },
         settings: {
           payTimeout:30,
           supportPhone:'400-810-6628',
@@ -593,15 +869,20 @@
           reportQueryTip:'检测报告按受检人身份查询，请准备受检人姓名、手机号、身份证号，并完成短信验证码校验。',
           offHoursTip:'当前不在站点营业时间内，您仍可下单，请在站点营业时间内到店领取。',
           applyGuide:'成为健康服务站\n【你需要做什么】承接周边用户的到站自提订单，提供健康产品咨询与介绍，协助用户完成下单、自提及售后对接，成为周边用户的健康服务入口。\n【能得到什么】拓宽现有门店/驿站业务范围，新增引流入口；订单服务收益 + 推广奖励，多劳多得；官方品牌授权、宣传物料与运营指导支持；无需设备采购、无需压货、无需投入。\n【适合谁】有固定经营场地（门店、驿站、药店、社区服务点等），认可大健康服务方向，愿意深耕周边社区客群。\n\n成为采血服务点\n【你需要做什么】为已完成下单的用户提供规范采血服务，协助样本采集、暂存与寄送流转，按统一流程操作。\n【能得到什么】按次结算的采血服务收益，客源由平台持续对接；官方统一操作培训与服务规范指引；灵活合作，不影响现有主营业务。\n【适合谁】具备正规采血操作条件的场所与人员（如诊所、门诊部、社区卫生服务站、体检机构等），由具备相应资质的人员按规范操作。',
-          applyServicePhone:'400-800-6688'
+          applyServicePhone:'400-800-6688',
+          beanRate:1,
+          withdrawMin:100,
+          taxRate:10
         }
       };
 
       const esc = value => String(value ?? '').replace(/[&<>'"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]));
       const money = n => '¥' + Number(n).toLocaleString('zh-CN');
       const now = () => new Date().toLocaleString('zh-CN', {hour12:false}).replaceAll('/','-');
-      const badgeClass = status => ({'启用':'green','上架':'green','进行中':'green','已建站':'green','已完成':'green','报告完成':'green','已核销':'green','已使用':'purple','已发货':'blue','已寄出':'blue','未开始':'blue','待出报告':'purple','待核销':'orange','待发货':'orange','待审核':'orange','审核通过':'blue','审核驳回':'red','待接收':'orange','退款申请':'red','样本异常':'red','停用':'red','已过期':'red','已作废':'red','未使用':'outline'}[status] || '');
+      const badgeClass = status => ({'启用':'green','上架':'green','进行中':'green','已建站':'green','已完成':'green','报告完成':'green','已核销':'green','已使用':'purple','已发货':'blue','已寄出':'blue','未开始':'blue','待出报告':'purple','待核销':'orange','待发货':'orange','待审核':'orange','审核通过':'blue','审核驳回':'red','待接收':'orange','退款申请':'red','样本异常':'red','停用':'red','已过期':'red','已作废':'red','未使用':'outline','待线上财务审核':'orange','线下财务审核中':'blue','已打款':'green','已驳回':'red','已结算':'green','对账平':'green','对账不平':'red','已登记':'blue','已发放':'green','统计中':'orange','直推拉新':'green','间推':'blue','顾客复购':'orange','业绩加权':'purple','自购套餐晋级':'green','业绩三条件达标':'blue','身份认购':'purple'}[status] || '');
       const badge = status => `<span class="badge ${badgeClass(status)}">${esc(status)}</span>`;
+      const identityMeta = name => state.identities.find(item=>item.name===name) || null;
+      const idBadge = name => { const meta=identityMeta(name); if(!meta)return '<span class="id-badge id-gray">未认证</span>'; return `<span class="id-badge id-${meta.tagColor==='none'?'gray':meta.tagColor}">${esc(meta.name)}</span>`; };
       const orderItems = order => Array.isArray(order.items)&&order.items.length?order.items:[{name:order.product,kind:'main',qty:order.qty,unitPrice:order.qty?order.originalAmount/order.qty:order.originalAmount}];
       const orderTotalQty = order => orderItems(order).reduce((total,item)=>total+Number(item.qty||0),0);
       const orderItemsSummary = order => `<div class="order-item-list">${orderItems(order).map(item=>`<div class="order-item-line"><span class="order-item-name">${esc(item.name)}</span><span class="badge ${item.kind==='upsell'?'blue':'outline'}">${item.kind==='upsell'?'加购':'主商品'}</span><small>× ${item.qty}</small></div>`).join('')}</div>`;
@@ -636,6 +917,18 @@
         ]},
         {id:'users',label:'用户管理',menus:[
           {id:'users',label:'C 端用户',buttons:[['view','查看'],['export','导出'],['bind','绑定/解绑站点']]}
+        ]},
+        {id:'distribution',label:'分销管理',menus:[
+          {id:'distribution-dashboard',label:'分销看板',buttons:[['view','查看'],['export','导出']]},
+          {id:'identity',label:'身份管理',buttons:[['view','查看'],['edit','编辑'],['toggle','启用/停用']]},
+          {id:'promotion-config',label:'晋级配置',buttons:[['view','查看'],['save','保存配置']]},
+          {id:'commission-config',label:'提成配置',buttons:[['view','查看'],['save','保存配置'],['export','导出比例表']]},
+          {id:'distribution-agents',label:'分销员管理',buttons:[['view','查看'],['relations','查看分销关系'],['contribution','查看贡献值'],['earnings','查看业绩'],['subscribe','身份认购'],['export','导出']]},
+          {id:'shares-ledger',label:'股份台账',buttons:[['view','查看'],['export','导出台账']]},
+          {id:'equity-config',label:'股权配置',buttons:[['view','查看'],['save','保存配置']]},
+          {id:'equity-settlement',label:'股权结算',buttons:[['view','查看'],['export','导出']]},
+          {id:'distribution-reconcile',label:'分润对账',buttons:[['view','查看'],['query','查询对账'],['export','导出']]},
+          {id:'withdraw-audit',label:'提现财务审核',buttons:[['view','查看'],['audit','线上财务审核'],['reject','驳回'],['pay','登记打款'],['export','导出']]}
         ]},
         {id:'system',label:'系统管理',menus:[
           {id:'regions',label:'行政区划',buttons:[['view','查看'],['createProvince','新增省份'],['createCity','新增城市'],['edit','编辑'],['toggle','启用/停用']]},
@@ -890,13 +1183,17 @@
       }
 
       function usersPage(){
-        const q=state.userQuery.toLowerCase(),typeFilter=state.listFilters.users;let list=state.users.filter(x=>(x.id+x.name+x.phone+x.city+stationName(x.stationId)).toLowerCase().includes(q));
-        if(typeFilter==='staff')list=list.filter(x=>x.worker!=='否');if(typeFilter==='normal')list=list.filter(x=>x.worker==='否');if(state.userStationFilter==='none')list=list.filter(x=>!x.stationId);else if(state.userStationFilter!=='all')list=list.filter(x=>x.stationId===state.userStationFilter);
+        const q=state.userQuery.toLowerCase(),typeFilter=state.listFilters.users,identityFilter=state.userIdentityFilter;
+        let list=state.users.filter(x=>(x.id+x.name+x.phone+x.city+stationName(x.stationId)+(x.identity||'')+(x.inviter||'')).toLowerCase().includes(q));
+        if(typeFilter==='staff')list=list.filter(x=>x.worker!=='否');if(typeFilter==='normal')list=list.filter(x=>x.worker==='否');
+        if(identityFilter!=='all')list=list.filter(x=>x.identity===identityFilter);
+        if(state.userStationFilter==='none')list=list.filter(x=>!x.stationId);else if(state.userStationFilter!=='all')list=list.filter(x=>x.stationId===state.userStationFilter);
         const stationOptions=state.stations.filter(station=>station.health).map(station=>`<option value="${station.id}" ${state.userStationFilter===station.id?'selected':''}>${esc(station.name)}</option>`).join('');
-        const rows=list.map(x=>`<tr><td><div class="cell-main">${x.name}</div><div class="cell-sub">${x.id} · ${x.phone}</div></td><td>${x.city}</td><td>${x.stationId?`<span class="badge green">${esc(stationName(x.stationId))}</span>`:'—'}</td><td>${x.orders} 笔</td><td>${x.blood} 张</td><td>${x.worker==='否'?'<span class="badge">普通用户</span>':`<span class="badge blue">${esc(x.worker)}</span>`}</td><td>${x.joined}</td><td><button class="btn small ghost" data-action="view-user" data-id="${x.id}">查看详情</button></td></tr>`).join('');
-        return `${pageHead('C-END USERS','C 端用户','查看用户的区域归属、订单、采血权益和站点工作人员身份。下单用户与实际受检人可能不是同一个人。',`<button class="btn ghost" data-action="export">导出用户</button>`)}
-        <div class="card toolbar"><div class="filters">${listTab('users','all','全部用户')}${listTab('users','staff','站点工作人员')}${listTab('users','normal','普通用户')}</div><div class="filters"><label class="scope">绑定站点 <select id="userStationFilter"><option value="all">全部站点</option><option value="none" ${state.userStationFilter==='none'?'selected':''}>未绑定站点</option>${stationOptions}</select></label><div class="search"><span>⌕</span><input id="userSearch" value="${esc(state.userQuery)}" placeholder="姓名、手机号、用户编号"></div></div></div>
-        <div class="card table-card" id="userTable"><table><thead><tr><th>用户</th><th>所属城市</th><th>绑定站点</th><th>订单</th><th>采血单</th><th>身份</th><th>注册时间</th><th>操作</th></tr></thead><tbody>${rows||`<tr><td colspan="8">${empty('没有匹配用户','请更换用户类型、绑定站点或搜索关键词')}</td></tr>`}</tbody></table>${pagination(list.length)}</div>`;
+        const identityOptions=state.identities.map(item=>`<option value="${esc(item.name)}" ${identityFilter===item.name?'selected':''}>${esc(item.name)}</option>`).join('');
+        const rows=list.map(x=>`<tr><td><div class="cell-main">${esc(x.name)}</div><div class="cell-sub">${x.id} · ${x.phone}</div></td><td>${esc(x.city)}</td><td>${x.stationId?`<span class="badge green">${esc(stationName(x.stationId))}</span>`:'—'}</td><td>${idBadge(x.identity)}</td><td>${x.inviter?esc(x.inviter):'—'}</td><td><strong>${money(x.contribution||0)}</strong><div class="cell-sub">有效会员 ${x.validMembers||0} 人</div></td><td>${x.orders} 笔</td><td>${x.blood} 张</td><td>${x.worker==='否'?'<span class="badge">普通用户</span>':`<span class="badge blue">${esc(x.worker)}</span>`}</td><td>${x.joined}</td><td><button class="btn small ghost" data-action="view-user" data-id="${x.id}">查看详情</button></td></tr>`).join('');
+        return `${pageHead('C-END USERS','C 端用户','查看用户的区域归属、订单、采血权益、站点工作人员身份，以及分销身份、推荐人与业绩贡献值；支持按身份筛选。',`<button class="btn ghost" data-action="export">导出用户</button>`)}
+        <div class="card toolbar"><div class="filters">${listTab('users','all','全部用户')}${listTab('users','staff','站点工作人员')}${listTab('users','normal','普通用户')}<label class="scope" style="margin-left:4px">分销身份 <select id="userIdentityFilter"><option value="all">全部身份</option>${identityOptions}</select></label></div><div class="filters"><label class="scope">绑定站点 <select id="userStationFilter"><option value="all">全部站点</option><option value="none" ${state.userStationFilter==='none'?'selected':''}>未绑定站点</option>${stationOptions}</select></label><div class="search"><span>⌕</span><input id="userSearch" value="${esc(state.userQuery)}" placeholder="姓名、手机号、编号、推荐人"></div></div></div>
+        <div class="card table-card" id="userTable" style="overflow-x:auto"><table style="min-width:1080px"><thead><tr><th>用户</th><th>所属城市</th><th>绑定站点</th><th>分销身份</th><th>推荐人</th><th>业绩贡献值</th><th>订单</th><th>采血单</th><th>身份</th><th>注册时间</th><th>操作</th></tr></thead><tbody>${rows||`<tr><td colspan="11">${empty('没有匹配用户','请更换用户类型、分销身份、绑定站点或搜索关键词')}</td></tr>`}</tbody></table>${pagination(list.length)}</div>`;
       }
 
       function regionsPage(){
@@ -925,6 +1222,7 @@
           <div class="card detail-card settings-wide"><div class="detail-title"><h3>用户寄送地址</h3><div class="table-actions"><span class="badge outline">小程序自行采血流程</span><button class="btn small primary" data-action="save-settings-module" data-module="shipping">保存</button></div></div><div class="field-grid"><label class="field"><span>寄送地址 *</span><input id="userShippingAddress" value="${esc(state.settings.userShippingAddress)}"></label><label class="field"><span>联系电话 *</span><input id="userShippingPhone" value="${esc(state.settings.userShippingPhone)}"></label></div><div class="notice blue"><strong>小程序展示位置</strong>用户选择自行采血后，在寄送指引和登记样本寄出页面分别展示寄送地址与联系电话。</div></div>
           <div class="card detail-card settings-wide"><div class="detail-title"><h3>退货地址</h3><div class="table-actions"><span class="badge outline">订单售后流程</span><button class="btn small primary" data-action="save-settings-module" data-module="returns">保存</button></div></div><div class="field-grid"><label class="field"><span>退货地址 *</span><input id="returnAddress" value="${esc(state.settings.returnAddress)}"></label><label class="field"><span>联系电话 *</span><input id="returnPhone" value="${esc(state.settings.returnPhone)}"></label></div><div class="notice blue"><strong>售后使用方式</strong>客服确认用户需要寄回商品后，在小程序售后详情和退货指引中分别展示退货地址与联系电话。</div></div>
           <div class="card detail-card settings-wide"><div class="detail-title"><h3>站点结算配置</h3><div class="table-actions"><span class="badge outline">影响结算统计</span><button class="btn small primary" data-action="save-settings-module" data-module="settlement">保存</button></div></div><div class="grid cols-3"><label class="field"><span>采血服务站采血单单价（元/单）*</span><input id="bloodUnitPrice" type="number" min="0" step="0.01" value="${state.settings.bloodUnitPrice}"></label><label class="field"><span>健康服务站直推佣金比例（%）*</span><input id="healthDirectRate" type="number" min="0" max="100" step="0.01" value="${state.settings.healthDirectRate}"></label><label class="field"><span>健康服务站间推佣金比例（%）*</span><input id="healthIndirectRate" type="number" min="0" max="100" step="0.01" value="${state.settings.healthIndirectRate}"></label></div><div class="notice green"><strong>结算计算规则</strong>采血收益只统计已寄出采血单；直推和间推佣金按使用优惠券后的订单实付金额计算。健康服务站的商品固定提成金额在“套餐商品”中单独配置，不受优惠券影响。</div></div>
+          <div class="card detail-card settings-wide"><div class="detail-title"><h3>健康豆与提现配置</h3><div class="table-actions"><span class="badge outline">保存后即时生效</span><button class="btn small primary" data-action="save-bean-settings">保存</button></div></div><div class="grid cols-3"><label class="field"><span>健康豆汇率（1 豆 = ? 元）*</span><input id="beanRate" type="number" min="0.01" step="0.01" value="${state.settings.beanRate}"></label><label class="field"><span>最低提现额度（豆）*</span><input id="withdrawMin" type="number" min="0" step="1" value="${state.settings.withdrawMin}"></label><label class="field"><span>提现税费比例（%）*</span><input id="taxRate" type="number" min="0" max="100" step="0.1" value="${state.settings.taxRate}"></label></div><div class="notice green"><strong>提现与入账规则</strong>健康豆是现金分润载体，汇率、最低提现额度与税费比例均以后台配置为准。直推拉新 / 间推 / 顾客复购佣金在订单支付后实时入账；现金业绩加权与股权团队奖励均按月结算，次月 1 日 0:00 结算发放上月；用户提交提现后进入「提现财务审核」，代扣税费后 T+1 打款。无其他市场支持费用。</div></div>
           <div class="card detail-card settings-wide"><div class="detail-title"><h3>腾讯云短信配置</h3><div class="table-actions"><span class="badge ${state.settings.smsEnabled?'green':'red'}">${state.settings.smsEnabled?'服务已启用':'服务已停用'}</span><button class="switch ${state.settings.smsEnabled?'on':''}" data-action="toggle-sms-service" aria-label="切换短信服务"></button><button class="btn small primary" data-action="save-settings-module" data-module="sms">保存</button></div></div>
             <div class="field-grid"><label class="field"><span>SecretId *</span><input id="smsSecretId" type="password" autocomplete="new-password" value="${esc(state.settings.smsSecretId)}"></label><label class="field"><span>SecretKey *</span><input id="smsSecretKey" type="password" autocomplete="new-password" value="${esc(state.settings.smsSecretKey)}"></label></div>
             <div class="field-grid"><label class="field"><span>短信 SDK AppID *</span><input id="smsSdkAppId" value="${esc(state.settings.smsSdkAppId)}"></label><label class="field"><span>短信签名内容 *</span><input id="smsSign" value="${esc(state.settings.smsSign)}"></label></div>
@@ -968,15 +1266,277 @@
         <div class="card table-card"><table><thead><tr><th>操作时间</th><th>操作账号</th><th>业务模块</th><th>操作动作</th><th>操作内容</th></tr></thead><tbody>${rows}</tbody></table>${pagination(list.length)}</div>`;
       }
 
+      /* ================= 分销管理 ================= */
+      function equityPreviewRows(totalShares){
+        return state.equityConfig.teamReward.map(item=>{
+          const split=Number(item.split)||0,weight=Number(item.weight)||0;
+          return {name:item.name,ratio:split+weight,split,weight,splitShares:Math.round(totalShares*split/100),weightShares:Math.round(totalShares*weight/100)};
+        });
+      }
+
+      function distributionDashboardPage(){
+        const s=state.distributionStats,maxCount=Math.max(...s.identities.map(item=>item.count));
+        const bars=s.identities.map(item=>`<div class="bar-row"><span>${esc(item.name)}</span><span class="bar-track"><span class="bar" style="width:${Math.max(4,Math.round(item.count/maxCount*100))}%"></span></span><strong>${item.count.toLocaleString('zh-CN')}</strong></div>`).join('');
+        const progressRows=s.progress.slice().sort((a,b)=>(b.done/b.total)-(a.done/a.total)).map(item=>{const percent=Math.min(100,Math.round(item.done/item.total*100));return `<div class="task"><span class="task-dot ${percent>=80?'blue':''}"></span><span class="task-copy"><strong>${esc(item.name)} · 晋级${esc(item.target)}</strong><small>${esc(item.metric)} ${item.done}/${item.total} ${esc(item.unit)} · 当前${esc(item.identity)}</small></span><b>${percent}%</b></div>`;}).join('');
+        const topRows=s.contributionTop.map((item,index)=>{const roleTotal=s.roleTotals[item.identity]||0;return `<tr><td><span class="badge ${index===0?'orange':'outline'}">${index+1}</span></td><td><div class="cell-main">${esc(item.name)}</div><div class="cell-sub">${esc(item.identity)}</div></td><td><strong>${money(item.contribution)}</strong></td><td>${roleTotal?(item.contribution/roleTotal*100).toFixed(2):'0.00'}%</td></tr>`;}).join('');
+        const shareRows=s.shareContributionTop.map((item,index)=>{const roleTotal=s.roleShareTotals[item.identity]||0;return `<tr><td><span class="badge ${index===0?'purple':'outline'}">${index+1}</span></td><td><div class="cell-main">${esc(item.name)}</div><div class="cell-sub">${esc(item.identity)}</div></td><td><strong>${item.shareContribution.toLocaleString('zh-CN')}</strong> 股</td><td>${roleTotal?(item.shareContribution/roleTotal*100).toFixed(2):'0.00'}%</td></tr>`;}).join('');
+        const maxTrend=Math.max(...s.payoutTrend.map(item=>item.amount));
+        const trend=`<div class="chart">${s.payoutTrend.map(item=>`<div class="bar-col"><div class="bar" style="height:${Math.max(18,Math.round(item.amount/maxTrend*150))}px"></div><span>${esc(item.label)}</span></div>`).join('')}</div>`;
+        return `${pageHead('DISTRIBUTION OVERVIEW','分销看板','汇总分销用户、晋级人数、分润拨出与赠股总量，并展示身份分布、晋级进度，以及业绩贡献值 / 股份贡献值两个口径的 Top 榜单。',`<button class="btn ghost" data-action="export">导出统计</button><button class="btn primary" data-page="distribution-reconcile">查看分润对账</button>`)}
+        <div class="grid cols-4">
+          <div class="card metric"><div class="metric-top"><span>注册分销用户数</span><span class="metric-icon">分</span></div><strong>${s.users.toLocaleString('zh-CN')}</strong><small>会员及以上身份用户</small></div>
+          <div class="card metric orange"><div class="metric-top"><span>本月晋级人数</span><span class="metric-icon">晋</span></div><strong>${s.promoted}</strong><small>业绩达标自动晋级 + 认购置级</small></div>
+          <div class="card metric blue"><div class="metric-top"><span>本月分润拨出</span><span class="metric-icon">润</span></div><strong>${money(s.payout)}</strong><small>现金池 + 直推 / 间推 / 复购</small></div>
+          <div class="card metric purple"><div class="metric-top"><span>全网当月赠股</span><span class="metric-icon">股</span></div><strong>${s.shares.toLocaleString('zh-CN')} 股</strong><small>基础赠送 + 团队奖励</small></div>
+        </div>
+        <section class="split section">
+          <div class="card panel"><div class="panel-title"><h3>身份分布</h3><span>6 档身份人数</span></div>${bars}</div>
+          <div class="card panel"><div class="panel-title"><h3>晋级进度 Top</h3><span>按完成度排序</span></div><div class="task-list">${progressRows}</div></div>
+        </section>
+        <section class="split section">
+          <div class="card panel"><div class="panel-title"><h3>本月分润计提趋势</h3><span>按周累计</span></div>${trend}<div class="notice green" style="margin-top:14px"><strong>当月计提合计</strong>${money(s.payout)}，与「分润对账」台账合计一致；现金业绩加权按月结算、次月 1 日 0:00 发放。</div></div>
+          <div class="card table-card"><div class="panel-title" style="padding:18px 18px 12px"><h3>业绩贡献值 Top 5</h3><span>按业绩金额 · 同级截断</span></div><table><thead><tr><th>排名</th><th>分销员</th><th>业绩贡献值</th><th>业绩权重</th></tr></thead><tbody>${topRows}</tbody></table></div>
+        </section>
+        <section class="grid cols-2 section">
+          <div class="card table-card"><div class="panel-title" style="padding:18px 18px 12px"><h3>股份贡献值 Top 5</h3><span>1 套=1 股 · 同级截断</span></div><table><thead><tr><th>排名</th><th>分销员</th><th>股份贡献值</th><th>股份权重</th></tr></thead><tbody>${shareRows}</tbody></table></div>
+          <div class="card panel"><div class="panel-title"><h3>贡献值双轨口径</h3><span>按自然月统计</span></div><p style="margin:0;color:var(--muted);font-size:11px;line-height:1.8">业绩贡献值按下线销售业绩金额计算，用于现金业绩加权的加权部分；股份贡献值按下线订单赠送股份数量计算（1 套 = 1 股），用于团队奖励的加权部分。两者均按自然月统计，下线晋升至与本人同身份后该分支不再计入。</p><div class="notice green" style="margin-top:12px"><strong>结算时间</strong>现金业绩加权与股权团队奖励均按月结算，次月 1 日 0:00 结算发放上月。</div></div>
+        </section>`;
+      }
+
+      function identityPage(){
+        const rows=state.identities.map(item=>`<tr><td>${idBadge(item.name)}</td><td><div style="max-width:300px;line-height:1.6">${esc(item.acquire)}</div></td><td><div style="max-width:460px;line-height:1.6">${esc(item.rights)}</div></td></tr>`).join('');
+        return `${pageHead('IDENTITY SYSTEM','身份管理','维护 6 档身份的正式名称、获得方式与权益说明。身份与提成比例、小程序前端展示联动。',`<button class="btn ghost" data-action="export">导出身份表</button>`)}
+        <div class="notice blue" style="margin-bottom:14px"><strong>身份与权益强关联</strong>身份名称与标签底色会同步到小程序「我的」页身份徽章、推广中心身份卡与后台用户列表；提成比例在「提成配置」中按身份维护，身份变更即时生效、不回溯重算。</div>
+        <div class="card table-card"><table><thead><tr><th>身份名</th><th>获得方式</th><th>可享权益</th></tr></thead><tbody>${rows}</tbody></table>${pagination(state.identities.length)}</div>`;
+      }
+
+      function promotionConfigPage(){
+        const tiers=Object.values(state.promotionConfig).sort((a,b)=>a.tier-b.tier);
+        const rows=tiers.map(item=>`<tr><td><div class="cell-main">${esc(item.name)}</div><div class="cell-sub">展示级 L${item.tier}</div></td><td>${item.metrics?`<input class="inline-input" id="promo_${item.tier}_direct" type="number" min="0" step="1" value="${item.direct}">`:'<span class="cell-sub">不可业绩晋级</span>'}</td><td>${item.metrics?`<input class="inline-input" id="promo_${item.tier}_valid" type="number" min="0" step="1" value="${item.validMembers}">`:'—'}</td><td>${item.metrics?`<input class="inline-input" id="promo_${item.tier}_sets" type="number" min="0" step="1" value="${item.salesSets}">`:'—'}</td><td>${item.metrics?badge('业绩 + 认购'):badge('仅认购')}</td></tr>`).join('');
+        return `${pageHead('PROMOTION RULES','晋级配置','按身份维护晋升所需的直推人数、有效会员、累计销量三项条件。业绩三条件同时达标自动置级，认购由运营在「分销员管理」中登记身份认购置级。',`<button class="btn primary" data-action="save-promotion-config">保存配置</button>`)}
+        <div class="notice green" style="margin-bottom:14px"><strong>双轨晋级规则</strong>业绩三条件需同时达标（AND）才自动晋级；身份认购走后台登记，任一路径达成即置级。晋级后永久保留、不降级、无保级考核。董事仅支持认购，不参与业绩晋级。</div>
+        <div class="card table-card"><table><thead><tr><th>身份</th><th>直推人数（人）</th><th>有效会员（人）</th><th>累计销量（套）</th><th>晋级路径</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="notice" style="margin-top:14px"><strong>口径说明</strong>「有效会员」指健康管家及以上身份，统计范围为本人全部下线团队（含间推）；「累计销量」按下线订单成交套数统计。小程序端不展示认购入口与认购金额。</div>`;
+      }
+
+      function commissionConfigPage(){
+        const rows=state.commissionConfig.rows.map(row=>`<tr><td><div class="cell-main">${esc(row.name)}</div>${row.key==='member'?'<div class="cell-sub">间推不享受</div>':row.key==='steward'?'<div class="cell-sub">直推比例高于顾问及以上（有意设计）</div>':'<div class="cell-sub">按订单实付金额计提</div>'}</td><td><input class="inline-input" id="cmb_${row.key}_direct" type="number" min="0" max="100" step="0.1" value="${row.direct}"></td><td><input class="inline-input" id="cmb_${row.key}_indirect" type="number" min="0" max="100" step="0.1" value="${row.indirect}" ${row.key==='member'?'disabled':''}></td><td><input class="inline-input" id="cmb_${row.key}_repurchase" type="number" min="0" max="100" step="0.1" value="${row.repurchase}"></td><td><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><input class="inline-input" id="cmb_${row.key}_split" type="number" min="0" max="100" step="0.1" value="${row.split}" ${row.split===0?'disabled':''}><span class="cell-sub">+</span><input class="inline-input" id="cmb_${row.key}_weight" type="number" min="0" max="100" step="0.1" value="${row.weight}" ${row.weight===0?'disabled':''}><span class="cell-sub">= ${row.split+row.weight}%</span></div><div class="cell-sub">同角色平分 + 业绩贡献值加权</div></td></tr>`).join('');
+        return `${pageHead('COMMISSION MATRIX','提成配置','统一维护所有套餐通用的身份提成比例组：直推拉新、间推、顾客复购与现金业绩加权。全部套餐固定适用同一组比例，不按套餐单独配置；比例按订单发生时的身份取值，不回溯重算。',`<button class="btn primary" data-action="save-commission-config">保存配置</button>`)}
+        <div class="card toolbar"><div class="filters"><span class="cell-sub">全部套餐统一适用以下比例组 · 无需按套餐单独配置</span></div></div>
+        <div class="card table-card"><table><thead><tr><th>身份</th><th>直推拉新 %</th><th>间推 %</th><th>顾客复购 %</th><th>现金业绩加权（平分 % + 加权 %）</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="notice" style="margin-top:14px"><strong>配置说明</strong>会员间推不享受；健康管家直推 25% 高于顾问及以上 20% 为已确认设计；董事不参与基础赠送与团队奖励。业绩加权基数 = 全网新增业绩，先按同身份平分，再按业绩贡献值权重分配，按月统计、次月 1 日 0:00 结算发放上月。身份晋级后新订单按新身份比例计提（与晋级配置联动），保存仅影响之后产生的新订单、不回溯重算。</div>`;
+      }
+
+      function agentById(){
+        return state.users.find(x=>x.id===state.selectedAgentId)||state.users.find(x=>{const meta=identityMeta(x.identity);return meta&&meta.tier>0;})||state.users[0];
+      }
+      function settlementTimeFor(month){
+        const parts=String(month||'').split('-'),year=Number(parts[0]),mon=Number(parts[1]);
+        if(!Number.isInteger(year)||!Number.isInteger(mon)||mon<1||mon>12)return '—';
+        const date=new Date(year,mon,1);
+        return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-01 00:00`;
+      }
+      function distributionAgentsPage(){
+        const q=state.agentSearch.trim().toLowerCase(),filter=state.agentIdentityFilter;
+        let list=state.users.filter(x=>{const meta=identityMeta(x.identity);return Boolean(meta&&meta.tier>0);});
+        if(q)list=list.filter(x=>(x.name+x.id+x.phone+(x.inviter||'')).toLowerCase().includes(q));
+        if(filter!=='all')list=list.filter(x=>x.identity===filter);
+        const identityOptions=state.identities.filter(item=>item.tier>0).map(item=>`<option value="${esc(item.name)}" ${filter===item.name?'selected':''}>${esc(item.name)}</option>`).join('');
+        const rows=list.map(x=>{
+          return `<tr><td><div class="cell-main">${esc(x.name)}</div><div class="cell-sub">${x.id} · ${x.phone}</div></td><td>${idBadge(x.identity)}</td><td>${x.directCount||0} 人</td><td>${x.indirectCount||0} 人</td><td>${money(x.totalSales||0)}</td><td>${(x.shares||0).toLocaleString('zh-CN')} 股</td><td><div class="table-actions"><button class="btn small ghost" data-action="view-agent-relations" data-id="${x.id}">分销关系</button><button class="btn small ghost" data-action="view-agent-contribution" data-id="${x.id}">贡献值</button><button class="btn small ghost" data-action="view-agent-earnings" data-id="${x.id}">查看业绩</button><button class="btn small ghost" data-action="open-subscribe" data-id="${x.id}">身份认购</button></div></td></tr>`;
+        }).join('');
+        return `${pageHead('DISTRIBUTION AGENTS','分销员管理','列表范围覆盖全部会员及以上用户，可按身份筛选与搜索；每行可进入「分销关系」「贡献值」「查看业绩」子页，并可登记身份认购。',`<button class="btn ghost" data-action="export">导出分销员</button>`)}
+        <div class="card toolbar"><div class="filters"><label class="scope">分销身份 <select id="agentIdentityFilter"><option value="all">全部身份</option>${identityOptions}</select></label></div><div class="search"><span>⌕</span><input id="agentSearch" value="${esc(state.agentSearch)}" placeholder="姓名、编号、手机号、推荐人"></div></div>
+        <div class="card table-card" id="agentTable" style="overflow-x:auto"><table style="min-width:1020px"><thead><tr><th>分销员</th><th>分销身份</th><th>直推数</th><th>间推数</th><th>累计业绩</th><th>累计股份</th><th>操作</th></tr></thead><tbody>${rows||`<tr><td colspan="7">${empty('没有匹配分销员','请更换身份筛选或搜索关键词')}</td></tr>`}</tbody></table>${pagination(list.length)}</div>`;
+      }
+
+      function agentRelationsPage(){
+        const current=agentById();
+        if(!current)return empty('暂无分销员','没有可查看的分销关系');
+        const chain=[]; const guard=new Set(); let cursor=current;
+        while(cursor&&cursor.inviter&&!guard.has(cursor.name)){guard.add(cursor.name);const parent=state.users.find(x=>x.name===cursor.inviter);chain.push({name:cursor.inviter,identity:parent?.identity||'会员'});cursor=parent;}
+        const direct=state.users.filter(x=>x.inviter===current.name),indirect=direct.flatMap(parent=>state.users.filter(x=>x.inviter===parent.name));
+        const memberRow=(x,level)=>`<tr><td><div class="cell-main">${esc(x.name)}</div><div class="cell-sub">${x.id} · ${x.phone}</div></td><td>${badge(level)}</td><td>${idBadge(x.identity)}</td><td>${esc(x.bindTime||x.joined)}</td><td>${x.salesSets||0} 套</td><td>${money(x.contribution)}</td><td><button class="btn small link" data-action="view-agent-relations" data-id="${x.id}">查看</button></td></tr>`;
+        const memberRows=[...direct.map(x=>memberRow(x,'直推')),...indirect.map(x=>memberRow(x,'间推'))].join('');
+        const chainHtml=chain.length?chain.map((item,index)=>`<div class="info-row"><span>第 ${index+1} 级上级</span><strong>${esc(item.name)} <span class="badge outline">${esc(item.identity)}</span></strong></div>`).join(''):'<div class="info-row"><span>上级链</span><strong>无推荐人（自然注册）</strong></div>';
+        return `${pageHead('AGENT RELATIONS',esc(current.name)+' · 分销关系','查看该分销员的上级推荐链与直推 / 间推下级，用于核对绑定关系、团队构成与累计购买。',`<button class="btn ghost" data-page="distribution-agents">← 返回分销员列表</button><button class="btn ghost" data-action="export">导出下级明细</button>`)}
+        <div class="card detail-card"><div class="detail-title"><div><h3>${esc(current.name)}</h3><div class="cell-sub" style="margin-top:5px">${current.id} · ${current.phone} · 绑定时间 ${esc(current.bindTime||'—')}</div></div>${idBadge(current.identity)}</div><div class="grid cols-4" style="margin-top:14px"><div><div class="cell-sub">直推人数</div><strong style="font-size:20px">${current.directCount||direct.length}</strong></div><div><div class="cell-sub">间推人数</div><strong style="font-size:20px">${indirect.length}</strong></div><div><div class="cell-sub">有效会员</div><strong style="font-size:20px">${current.validMembers||0}</strong></div><div><div class="cell-sub">累计销量</div><strong style="font-size:20px">${current.salesSets||0} 套</strong></div></div><div class="table-actions" style="margin-top:14px"><button class="btn small secondary" data-action="view-agent-contribution" data-id="${current.id}">查看该分销员贡献值</button></div></div>
+        <section class="split section">
+          <div class="card panel"><div class="panel-title"><h3>上级链</h3><span>推荐人 → 推荐人</span></div>${chainHtml}<div class="info-row"><span>推荐人</span><strong>${current.inviter?esc(current.inviter):'—'}</strong></div><div class="notice blue" style="margin-top:12px"><strong>绑定规则</strong>新用户扫推广二维码登录注册时自动绑定上级，绑定后不可更换；已注册未绑定用户可在首次购买前补绑。列表仅展示原型内置的示例用户，完整下级以接口数据为准。</div></div>
+          <div class="card panel"><div class="panel-title"><h3>关系口径</h3><span>直推 / 间推</span></div><p style="margin:0;color:var(--muted);font-size:11px;line-height:1.8">直推为本人直接邀请并绑定的下线；间推为直推下线再邀请的下线。贡献值统计范围为本人全部下线团队（含间推），下线晋升至与本人同身份后该分支不再计入本人。</p><div class="notice green" style="margin-top:12px"><strong>当前团队</strong>直推 ${direct.length} 人 · 间推 ${indirect.length} 人（示例数据）</div></div>
+        </section>
+        <div class="card table-card section" style="overflow-x:auto"><table style="min-width:900px"><thead><tr><th>下级用户</th><th>层级</th><th>分销身份</th><th>绑定时间</th><th>累计购买</th><th>业绩贡献值</th><th>操作</th></tr></thead><tbody>${memberRows||`<tr><td colspan="7">${empty('暂无下级','该分销员还没有直推或间推下线')}</td></tr>`}</tbody></table>${pagination(direct.length+indirect.length)}</div>`;
+      }
+
+      function agentContributionPage(){
+        const current=agentById();
+        if(!current)return empty('暂无分销员','没有可查看的贡献值');
+        const months=['2026-09','2026-08','2026-07'];
+        if(!months.includes(state.agentContributionMonth))state.agentContributionMonth='2026-08';
+        const monthly=(current.monthly||[]).slice().sort((a,b)=>b.month.localeCompare(a.month));
+        const record=monthly.find(x=>x.month===state.agentContributionMonth)||{month:state.agentContributionMonth,performance:0,performanceWeight:0,shareContribution:0,shareWeight:0,cash:0,teamShares:0,status:'统计中'};
+        const statusBadge=record.status==='已发放'?badge('已发放'):'<span class="badge orange">统计中</span>';
+        const historyRows=monthly.map(item=>`<tr><td><div class="cell-main">${item.month}</div><div class="cell-sub">${settlementTimeFor(item.month)} 结算</div></td><td><strong>${money(item.performance)}</strong></td><td>${Number(item.performanceWeight).toFixed(2)}%</td><td><strong>${Number(item.shareContribution||0).toLocaleString('zh-CN')}</strong> 股</td><td>${Number(item.shareWeight).toFixed(2)}%</td><td>${money(item.cash)}</td><td>${Number(item.teamShares||0).toLocaleString('zh-CN')} 股</td><td>${badge(item.status)}</td></tr>`).join('');
+        return `${pageHead('AGENT CONTRIBUTION',esc(current.name)+' · 贡献值','展示该分销员按月统计的业绩贡献值 / 权重与股份贡献值 / 权重，以及当月现金业绩加权结算金额与团队奖励结算股数。两项均于次月 1 日 0:00 结算发放上月。',`<button class="btn ghost" data-page="distribution-agents">← 返回分销员列表</button><button class="btn ghost" data-action="export">导出贡献值明细</button>`)}
+        <div class="card detail-card"><div class="detail-title"><div><h3>${esc(current.name)}</h3><div class="cell-sub" style="margin-top:5px">${current.id} · ${current.phone} · 推荐人 ${current.inviter?esc(current.inviter):'—'}</div></div>${idBadge(current.identity)}</div><div class="filters" style="margin-top:14px;align-items:center"><label class="scope">统计月份 <select id="agentContributionMonth">${months.map(month=>`<option value="${month}" ${month===state.agentContributionMonth?'selected':''}>${month}</option>`).join('')}</select></label><span class="cell-sub" style="margin-left:10px">按自然月统计 · 次月 1 日 0:00 结算发放</span></div></div>
+        <div class="grid cols-4 section">
+          <div class="card metric"><div class="metric-top"><span>业绩贡献值</span><span class="metric-icon">绩</span></div><strong>${money(record.performance)}</strong><small>按业绩金额统计</small></div>
+          <div class="card metric blue"><div class="metric-top"><span>业绩权重</span><span class="metric-icon">权</span></div><strong>${Number(record.performanceWeight).toFixed(2)}%</strong><small>用于现金业绩加权</small></div>
+          <div class="card metric orange"><div class="metric-top"><span>股份贡献值</span><span class="metric-icon">股</span></div><strong>${Number(record.shareContribution||0).toLocaleString('zh-CN')} 股</strong><small>1 套 = 1 股</small></div>
+          <div class="card metric purple"><div class="metric-top"><span>股份权重</span><span class="metric-icon">权</span></div><strong>${Number(record.shareWeight).toFixed(2)}%</strong><small>用于团队奖励加权</small></div>
+        </div>
+        <section class="split section">
+          <div class="card detail-card"><div class="detail-title"><h3>当月结算明细</h3>${statusBadge}</div><div class="info-row"><span>现金业绩加权结算金额</span><strong>${money(record.cash)}</strong></div><div class="info-row"><span>团队奖励结算股数</span><strong>${Number(record.teamShares||0).toLocaleString('zh-CN')} 股</strong></div><div class="info-row"><span>结算状态</span><strong>${record.status==='已发放'?'已发放':'统计中，待结算'}</strong></div><div class="info-row"><span>结算时间</span><strong>${settlementTimeFor(record.month)}</strong></div><div class="notice green" style="margin-top:12px"><strong>发放规则</strong>现金业绩加权与团队奖励均按月结算，次月 1 日 0:00 自动发放上月，无需申请或审批。</div></div>
+          <div class="card panel"><div class="panel-title"><h3>双轨贡献值口径</h3><span>同级截断</span></div><p style="margin:0;color:var(--muted);font-size:11px;line-height:1.8">业绩贡献值 = 本人全部下线销售业绩合计（金额）；股份贡献值 = 本人全部下线订单赠股合计（1 套 = 1 股）。两者均按自然月统计，下线晋升至与本人同身份后该分支不再计入本人。</p><div class="notice blue" style="margin-top:12px"><strong>权重口径</strong>业绩权重 = 本人业绩贡献值 ÷ 同角色业绩贡献值合计；股份权重 = 本人股份贡献值 ÷ 同角色股份贡献值合计。分别用于现金业绩加权与团队奖励的加权部分。</div></div>
+        </section>
+        <div class="card table-card section" style="overflow-x:auto"><div class="panel-title" style="padding:18px 18px 12px"><h3>月度贡献值记录</h3><span>近 3 个月</span></div><table style="min-width:980px"><thead><tr><th>统计月份</th><th>业绩贡献值</th><th>业绩权重</th><th>股份贡献值</th><th>股份权重</th><th>现金业绩加权</th><th>团队奖励股数</th><th>状态</th></tr></thead><tbody>${historyRows||`<tr><td colspan="8">${empty('暂无贡献值记录','该分销员还没有月度贡献值数据')}</td></tr>`}</tbody></table>${pagination(monthly.length)}</div>`;
+      }
+
+      function agentEarningsPage(){
+        const agent=state.users.find(x=>x.id===state.selectedAgentId)||state.users[0];
+        const tab=state.agentEarningsTab;
+        const cashRecords=state.agentCashLedger.filter(x=>x.userId===agent.id);
+        const equityRecords=state.shareLedger.filter(x=>x.user===agent.name);
+        const promotions=state.identityLogs.filter(x=>x.userId===agent.id);
+        const tabs=[['cash','业绩收益'],['equity','股权收益'],['promotion','晋升记录']].map(([v,l])=>`<button class="filter ${tab===v?'active':''}" data-action="agent-earnings-tab" data-value="${v}">${l}</button>`).join('');
+        let body='';
+        if(tab==='cash'){
+          const rows=cashRecords.map(x=>`<tr><td>${x.time}</td><td>${badge(x.type)}</td><td>${esc(x.detail)}</td><td>${esc(x.mode)}</td><td><strong style="color:var(--brand)">+${money(x.amount)}</strong></td></tr>`).join('');
+          body=`<div class="card table-card"><table><thead><tr><th>时间</th><th>收益类型</th><th>关联订单 / 结算批次</th><th>结算方式</th><th>金额</th></tr></thead><tbody>${rows||`<tr><td colspan="5">${empty('暂无业绩收益明细','该分销员还没有现金分润记录')}</td></tr>`}</tbody></table>${pagination(cashRecords.length)}</div>`;
+        }else if(tab==='equity'){
+          const rows=equityRecords.map(x=>`<tr><td><div class="cell-main">${x.id}</div><div class="cell-sub">${x.time}</div></td><td>${badge(x.type)}</td><td><strong style="color:var(--brand)">+${x.shares.toLocaleString('zh-CN')}</strong> 股</td><td>${esc(x.source)}</td><td>${badge(x.status)}</td></tr>`).join('');
+          body=`<div class="card table-card"><table><thead><tr><th>记录编号 / 时间</th><th>股权类型</th><th>股数</th><th>来源</th><th>状态</th></tr></thead><tbody>${rows||`<tr><td colspan="5">${empty('暂无股权收益明细','该分销员还没有股份记录')}</td></tr>`}</tbody></table>${pagination(equityRecords.length)}</div>`;
+        }else{
+          const rows=promotions.map(x=>`<tr><td>${x.time}</td><td>${idBadge(x.from)}</td><td>${idBadge(x.to)}</td><td>${badge(x.way)}</td><td>${esc(x.note)}</td></tr>`).join('');
+          body=`<div class="card table-card"><table><thead><tr><th>时间</th><th>原身份</th><th>新身份</th><th>晋升方式</th><th>备注</th></tr></thead><tbody>${rows||`<tr><td colspan="5">${empty('暂无晋升记录','该分销员还没有身份变更记录')}</td></tr>`}</tbody></table>${pagination(promotions.length)}</div>`;
+        }
+        return `${pageHead('AGENT EARNINGS',esc(agent.name)+' · 业绩与收益','查看该分销员的现金分润与股权收益明细，以及历史晋升记录。',`<button class="btn ghost" data-page="distribution-agents">← 返回分销员列表</button>`)}
+        <div class="card detail-card"><div class="detail-title"><h3>${esc(agent.name)}</h3>${idBadge(agent.identity)}</div><div class="field-grid"><div><div class="info-row"><span>直推 / 间推</span><strong>${agent.directCount||0} 人 / ${agent.indirectCount||0} 人</strong></div><div class="info-row"><span>累计业绩</span><strong>${money(agent.totalSales||0)}</strong></div></div><div><div class="info-row"><span>累计股份</span><strong>${(agent.shares||0).toLocaleString('zh-CN')} 股</strong></div><div class="info-row"><span>健康豆余额</span><strong>${money(agent.beans||0)}</strong></div></div></div></div>
+        <div class="card toolbar"><div class="filters">${tabs}</div><div class="cell-sub">${tab==='cash'?`业绩收益 ${cashRecords.length} 条`:tab==='equity'?`股权收益 ${equityRecords.length} 条`:`晋升记录 ${promotions.length} 条`}</div></div>
+        ${body}`;
+      }
+
+      function sharesLedgerPage(){
+        const filter=state.shareFilter;
+        const teamMonths=[...new Set(state.shareLedger.filter(x=>x.type==='团队奖励').map(x=>x.source.split(' ')[0]))].sort().reverse();
+        if(!teamMonths.includes(state.shareMonth))state.shareMonth=teamMonths[0]||'2026-08';
+        const companyYears=[...new Set(state.shareLedger.filter(x=>x.type==='公司股权').map(x=>x.year).filter(Boolean))].sort().reverse();
+        if(!companyYears.includes(state.shareYear))state.shareYear=companyYears[0]||'2026';
+        let list=state.shareLedger.filter(x=>x.type===filter);
+        if(filter==='基础赠送'){
+          if(state.shareUserName)list=list.filter(x=>x.user.includes(state.shareUserName));
+          if(state.shareDateFrom)list=list.filter(x=>x.time.slice(0,10)>=state.shareDateFrom);
+          if(state.shareDateTo)list=list.filter(x=>x.time.slice(0,10)<=state.shareDateTo);
+        }else if(filter==='团队奖励'){
+          list=list.filter(x=>x.source.startsWith(state.shareMonth+' '));
+        }else if(filter==='公司股权'){
+          list=list.filter(x=>x.year===state.shareYear);
+        }
+        const totals=['基础赠送','团队奖励','公司股权'].map(type=>`${type} ${state.shareLedger.filter(x=>x.type===type).reduce((sum,x)=>sum+x.shares,0).toLocaleString('zh-CN')} 股`).join(' · ');
+        const tabs=[['基础赠送','基础赠送'],['团队奖励','团队奖励'],['公司股权','公司股权']].map(([v,l])=>`<button class="filter ${filter===v?'active':''}" data-action="filter-share-type" data-type="${v}">${l}</button>`).join('');
+        let filterArea='';
+        if(filter==='基础赠送'){
+          filterArea=`<div class="card toolbar section"><div class="filters"><label class="scope">姓名搜索 <input id="shareUserName" value="${esc(state.shareUserName)}" placeholder="输入姓名或手机号"></label><label class="scope">开始日期 <input id="shareDateFrom" type="date" value="${state.shareDateFrom}"></label><label class="scope">结束日期 <input id="shareDateTo" type="date" value="${state.shareDateTo}"></label><button class="btn small ghost" data-action="clear-share-filters">重置</button></div></div>`;
+        }else if(filter==='团队奖励'){
+          filterArea=`<div class="card toolbar section"><div class="filters"><label class="scope">结算月份 <select id="shareMonthSel">${teamMonths.map(m=>`<option value="${m}" ${state.shareMonth===m?'selected':''}>${m}</option>`).join('')}</select></label></div><div class="cell-sub">团队奖励按月结算 · 次月 1 日 0:00 发放上月</div></div>`;
+        }else{
+          filterArea=`<div class="card toolbar section"><div class="filters"><label class="scope">结算年度 <select id="shareYearSel">${companyYears.map(y=>`<option value="${y}" ${state.shareYear===y?'selected':''}>${y}</option>`).join('')}</select></label></div><div class="cell-sub">公司股权按年结算 · 每年根据股份贡献值权重计算占比</div></div>`;
+        }
+        let settleHtml='';
+        if(filter==='团队奖励'){
+          const settle=state.teamSettlementMonthly.find(x=>x.month===state.shareMonth);
+          if(settle){
+            const settleRows=settle.rows.map(r=>`<tr><td class="cell-main">${esc(r.name)}</td><td>${esc(r.ratio)}</td><td><strong>${r.splitShares.toLocaleString('zh-CN')}</strong> 股<div class="cell-sub">同角色平分</div></td><td><strong>${r.weightShares.toLocaleString('zh-CN')}</strong> 股<div class="cell-sub">股份贡献值加权</div></td><td><strong style="color:var(--brand)">${(r.splitShares+r.weightShares).toLocaleString('zh-CN')}</strong> 股</td><td>${settle.time}</td><td>${badge(settle.status)}</td></tr>`).join('');
+            const settleTotal=settle.rows.reduce((s,r)=>s+r.splitShares+r.weightShares,0);
+            settleHtml=`<div class="card table-card section"><div class="panel-title" style="padding:18px 18px 12px"><h3>${state.shareMonth} 团队奖励结算台账</h3><span>计提基数 = 全网当月赠股总量 ${settle.totalShares.toLocaleString('zh-CN')} 股 · 各身份计提合计 ${settleTotal.toLocaleString('zh-CN')} 股</span></div><table><thead><tr><th>身份</th><th>计提比例</th><th>同角色平分</th><th>股份贡献值加权</th><th>计提合计</th><th>结算时间</th><th>状态</th></tr></thead><tbody>${settleRows}</tbody></table><div class="notice green" style="margin:13px 15px"><strong>结算规则</strong>基数 = 全网当月销售产品赠送股权总量；健康顾问 10%（4% 平分 + 6% 加权）、健康大使 20%（10% + 10%）、联创 20%（10% + 10%）。系统于次月 1 日 0:00 自动结算发放上月。</div></div>`;
+          }
+        }else if(filter==='公司股权'){
+          const settle=state.companySettlementYearly.find(x=>x.year===state.shareYear);
+          if(settle){
+            const settleRows=settle.rows.map(r=>`<tr><td class="cell-main">${esc(r.name)}</td><td>${esc(r.pool)}</td><td>${esc(r.rule)}</td><td><strong style="color:var(--brand)">${r.shares.toLocaleString('zh-CN')}</strong> 股</td><td>${settle.time}</td><td>${badge(settle.status)}</td></tr>`).join('');
+            settleHtml=`<div class="card table-card section"><div class="panel-title" style="padding:18px 18px 12px"><h3>${state.shareYear} 公司股权结算台账</h3><span>按年度结算 · 每年根据股份贡献值权重重新计算本人占比</span></div><table><thead><tr><th>身份</th><th>授予池</th><th>占比计算规则</th><th>该年登记股数合计</th><th>结算时间</th><th>状态</th></tr></thead><tbody>${settleRows}</tbody></table><div class="notice green" style="margin:13px 15px"><strong>结算规则</strong>公司股权按年结算：联创池 10% 股份期权（3 年转实股）、董事池 5% 股权（2 年转实股），每年年末根据股份贡献值权重规则重新计算本人占比并登记台账；不参与基础赠送与团队奖励。</div></div>`;
+          }
+        }
+        const detailTitle=filter==='团队奖励'?`${state.shareMonth} 发放明细`:filter==='公司股权'?`${state.shareYear} 登记明细`:`基础赠送给股明细`;
+        const rows=list.map(x=>`<tr><td><div class="cell-main">${x.id}</div><div class="cell-sub">${esc(x.user)} · ${x.phone}</div></td><td>${badge(x.type)}</td><td><strong style="color:var(--brand)">+${x.shares.toLocaleString('zh-CN')}</strong> 股</td><td>${esc(x.source)}</td><td>${x.time}</td><td>${badge(x.status)}</td><td><button class="btn small ghost" data-action="view-share-record" data-id="${x.id}">详情</button></td></tr>`).join('');
+        const emptyText=filter==='团队奖励'?`${state.shareMonth} 暂无发放明细，可切换其他结算月份`:filter==='公司股权'?`${state.shareYear} 暂无登记明细，可切换其他结算年度`:filter==='基础赠送'?'暂无符合筛选条件的基础赠送记录':'暂无股份记录';
+        return `${pageHead('SHARE LEDGER','股份台账','登记基础赠送、团队奖励与公司股权三类股份记录。团队奖励按月、公司股权按年结算展示，可在筛选区切换；基础赠送支持姓名与时间段搜索。',`<button class="btn ghost" data-action="export">导出台账</button>`)}
+        <div class="card toolbar"><div class="filters">${tabs}</div><div class="cell-sub">${totals}</div></div>
+        ${filterArea}
+        ${settleHtml}
+        <div class="card table-card section" style="overflow-x:auto" id="shareDetailTable"><div class="panel-title" style="padding:18px 18px 12px"><h3>${detailTitle}</h3><span>共 ${list.length} 条</span></div><table style="min-width:1020px"><thead><tr><th>记录编号 / 用户</th><th>类型</th><th>股数</th><th>来源订单或结算批次</th><th>登记时间</th><th>状态</th><th>操作</th></tr></thead><tbody>${rows||`<tr><td colspan="7">${empty('暂无股份记录',emptyText)}</td></tr>`}</tbody></table>${pagination(list.length)}</div>`;
+      }
+
+      function shareRecordModal(id){
+        const x=state.shareLedger.find(item=>item.id===id); if(!x)return toast('未找到该股份记录');
+        showModal('股份记录详情',`<div class="info-row"><span>记录编号</span><strong>${x.id}</strong></div><div class="info-row"><span>持股用户</span><strong>${esc(x.user)} · ${x.phone}</strong></div><div class="info-row"><span>股份类型</span><strong>${badge(x.type)}</strong></div><div class="info-row"><span>登记股数</span><strong style="color:var(--brand);font-size:16px">+${x.shares.toLocaleString('zh-CN')} 股</strong></div><div class="info-row"><span>来源</span><strong>${esc(x.source)}</strong></div><div class="info-row"><span>登记时间</span><strong>${x.time}</strong></div><div class="info-row"><span>状态</span><strong>${badge(x.status)}</strong></div><div class="notice blue" style="margin-top:12px"><strong>规则说明</strong>${esc(x.note)}</div>`,`<button class="btn ghost" data-action="close-modal">关闭</button>`);
+      }
+
+      function equityConfigPage(){
+        const cfg=state.equityConfig;
+        const grantNames=['会员','健康管家','健康顾问','健康大使','联创'];
+        const grantChecks=grantNames.map(name=>`<label class="check-card"><input type="checkbox" data-grant-identity value="${esc(name)}" ${cfg.grantApplicable.includes(name)?'checked':''}><span><strong>${esc(name)}</strong><small>每售出 1 套记 1 股</small></span></label>`).join('')+'<label class="check-card" style="opacity:.62"><input type="checkbox" disabled><span><strong>董事</strong><small>不参与基础赠送与团队奖励</small></span></label>';
+        const teamRows=cfg.teamReward.map((item,index)=>`<tr><td class="cell-main">${esc(item.name)}</td><td><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><input class="inline-input" id="team_${index}_split" type="number" min="0" max="100" step="0.1" value="${item.split}"><span class="cell-sub">+</span><input class="inline-input" id="team_${index}_weight" type="number" min="0" max="100" step="0.1" value="${item.weight}"><span class="cell-sub">= ${item.split+item.weight}%</span></div></td><td>全网当月赠股总量</td><td>同角色平分 + 股份贡献值加权</td></tr>`).join('');
+        const companyRows=cfg.company.map((item,index)=>`<tr><td class="cell-main">${esc(item.name)}</td><td>${esc(item.type)}</td><td><input class="inline-input" id="company_${index}_ratio" type="number" min="0" max="100" step="0.1" value="${item.ratio}"></td><td><input class="inline-input" id="company_${index}_years" type="number" min="1" step="1" value="${item.years}"></td><td>按股份贡献值权重登记，到期转实股</td></tr>`).join('');
+        return `${pageHead('EQUITY CONFIG','股权配置','配置基础赠送、团队奖励与公司股权。比例与年限保存后用于月度股权结算与按年公司股权结算。',`<button class="btn primary" data-action="save-equity-config">保存配置</button>`)}
+        <div class="card detail-card"><div class="detail-title"><h3>基础赠送</h3><span class="badge outline">即时记录</span></div><div class="field-grid" style="grid-template-columns:240px minmax(0,1fr)"><label class="field"><span>每售出 1 套赠送股数 *</span><input id="grantPerSet" type="number" min="0" step="1" value="${cfg.grantPerSet}"></label><div style="padding-top:4px"><span style="display:block;margin-bottom:6px;color:var(--muted);font-size:10px;font-weight:800">适用身份 *</span><div class="check-grid">${grantChecks}</div></div></div><div class="notice green"><strong>基础赠送规则</strong>有推荐人的订单，每售出 1 套向推荐人即时记 1 股；订单业绩同时计入推荐人业绩贡献值，赠股数量同时计入股份贡献值。董事不参与基础赠送。</div></div>
+        <div class="card table-card section"><div class="panel-title" style="padding:18px 18px 12px"><h3>团队奖励（按月核算，次月 1 日 0:00 结算）</h3><span>基数 = 全网当月销售产品赠送股权总量</span></div><table><thead><tr><th>身份</th><th>比例拆分（平分 % + 加权 %）</th><th>计提基数</th><th>分配方式</th></tr></thead><tbody>${teamRows}</tbody></table></div>
+        <div class="card table-card section"><div class="panel-title" style="padding:18px 18px 12px"><h3>公司股权（按股份贡献值分配，仅登记台账）</h3><span>不参与基础赠送与团队奖励</span></div><table><thead><tr><th>身份</th><th>授予类型</th><th>比例 %</th><th>转实股年限</th><th>说明</th></tr></thead><tbody>${companyRows}</tbody></table></div>`;
+      }
+
+      function equitySettlementPage(){
+        const months=[{month:'2026-09',totalShares:6180},{month:'2026-08',totalShares:5860},{month:'2026-07',totalShares:5120},{month:'2026-06',totalShares:4860}];
+        if(!months.some(item=>item.month===state.equityMonth))state.equityMonth=months[0].month;
+        const current=months.find(item=>item.month===state.equityMonth),settled=state.equitySettlements.find(item=>item.month===state.equityMonth);
+        const totalShares=settled?settled.totalShares:current.totalShares,rows=settled?settled.rows:equityPreviewRows(totalShares);
+        const rowHtml=rows.map(item=>`<tr><td class="cell-main">${esc(item.name)}</td><td>${totalShares.toLocaleString('zh-CN')} 股</td><td>${item.ratio}%</td><td>${item.splitShares.toLocaleString('zh-CN')} 股<div class="cell-sub">${item.split}% 同角色平分</div></td><td>${item.weightShares.toLocaleString('zh-CN')} 股<div class="cell-sub">${item.weight}% 股份贡献值加权</div></td><td><strong>${(item.splitShares+item.weightShares).toLocaleString('zh-CN')} 股</strong></td></tr>`).join('');
+        const history=state.equitySettlements.map(item=>`<tr><td><div class="cell-main">${item.month}</div><div class="cell-sub">${item.id}</div></td><td>${item.totalShares.toLocaleString('zh-CN')} 股</td><td>${item.rows.map(row=>`${row.name} ${(row.splitShares+row.weightShares).toLocaleString('zh-CN')}`).join(' · ')}</td><td>${esc(item.operator)}</td><td>${item.time}</td><td>${badge(item.status)}</td></tr>`).join('');
+        return `${pageHead('EQUITY SETTLEMENT','股权结算','按月份核算全网当月赠股总量，按身份比例拆分为同角色平分与股份贡献值加权两部分。系统于次月 1 日 0:00 自动结算上月并发放，无需人工操作。结算结果进入股份台账与历史列表。',settled?`<span class="badge green">本月已结算</span>`:`<span class="badge orange">待系统自动结算</span>`)}
+        <div class="card toolbar"><div class="filters"><label class="scope">结算月份 <select id="equityMonth">${months.map(item=>`<option value="${item.month}" ${item.month===state.equityMonth?'selected':''}>${item.month}</option>`).join('')}</select></label></div><div class="cell-sub">${settled?`结算记录 ${settled.id} · ${settled.time}`:'系统将于次月 1 日 0:00 自动结算该月，无需人工操作'}</div></div>
+        <div class="grid cols-4"><div class="card metric"><div class="metric-top"><span>全网当月赠股</span><span class="metric-icon">股</span></div><strong>${totalShares.toLocaleString('zh-CN')} 股</strong><small>基础赠送 + 团队奖励基数</small></div><div class="card metric blue"><div class="metric-top"><span>参与计提身份</span><span class="metric-icon">身</span></div><strong>${state.equityConfig.teamReward.length}</strong><small>健康顾问 / 健康大使 / 联创</small></div><div class="card metric orange"><div class="metric-top"><span>团队奖励计提</span><span class="metric-icon">提</span></div><strong>${rows.reduce((sum,item)=>sum+item.splitShares+item.weightShares,0).toLocaleString('zh-CN')} 股</strong><small>按比例拆分后合计</small></div><div class="card metric purple"><div class="metric-top"><span>董事团队奖励</span><span class="metric-icon">董</span></div><strong>不参与</strong><small>董事仅登记公司股权</small></div></div>
+        <div class="card table-card section"><table><thead><tr><th>身份</th><th>计提基数</th><th>比例</th><th>同角色平分</th><th>股份贡献值加权</th><th>计提合计</th></tr></thead><tbody>${rowHtml}</tbody></table><div class="notice green" style="margin:13px 15px"><strong>结算规则</strong>团队奖励基数 = 全网当月销售产品赠送股权总量；健康顾问 10%（4% 平分 + 6% 加权）、健康大使 20%（10% + 10%）、联创 20%（10% + 10%），加权部分按<strong>股份贡献值权重</strong>分配。系统于次月 1 日 0:00 自动结算发放上月奖励，结算后结果写入股份台账。</div></div>
+        <div class="card table-card section"><div class="panel-title" style="padding:18px 18px 12px"><h3>历史结算记录</h3><span>按月份倒序</span></div><table><thead><tr><th>结算月份</th><th>全网赠股</th><th>各身份计提</th><th>操作账号</th><th>结算时间</th><th>状态</th></tr></thead><tbody>${history||`<tr><td colspan="6">${empty('暂无结算记录','系统于次月 1 日 0:00 自动结算上月赠股')}</td></tr>`}</tbody></table>${pagination(state.equitySettlements.length)}</div>`;
+      }
+
+      function distributionReconcilePage(){
+        const months=['2026-08','2026-07'];
+        if(!months.includes(state.reconcileMonth))state.reconcileMonth=months[0];
+        const record=state.reconciliations.find(item=>item.month===state.reconcileMonth)||state.reconciliations[0];
+        const poolTotal=record.pools.reduce((sum,item)=>sum+item.amount,0),calc=poolTotal+record.direct+record.indirect+record.repurchase,balanced=calc===record.payout;
+        const poolRows=record.pools.map(item=>`<tr><td class="cell-main">${esc(item.name)}</td><td>${item.ratio}%</td><td><strong>${money(item.amount)}</strong></td><td>${money(item.split)}<div class="cell-sub">同角色平分</div></td><td>${money(item.weight)}<div class="cell-sub">业绩贡献值加权</div></td></tr>`).join('');
+        return `${pageHead('PROFIT RECONCILE','分润对账','按月核对全网新增业绩、各身份现金池拆分与直推 / 间推 / 复购拨出，出具对账结论。直推 / 间推 / 复购订单支付后实时到账，现金业绩加权按月结算（次月 1 日 0:00 发放上月），本页按月汇总对账。',`<button class="btn ghost" data-action="export">导出对账单</button>`)}
+        <div class="card toolbar"><div class="filters"><label class="scope">对账月份 <select id="reconcileMonth">${months.map(month=>`<option value="${month}" ${month===state.reconcileMonth?'selected':''}>${month}</option>`).join('')}</select></label><button class="btn small primary" data-action="query-reconcile">查询</button></div><div class="cell-sub">对账时间 ${record.time} · ${record.id}</div></div>
+        <div class="grid cols-4"><div class="card metric"><div class="metric-top"><span>全网新增业绩</span><span class="metric-icon">绩</span></div><strong>${money(record.sales)}</strong><small>按订单实付金额（不含运费）</small></div><div class="card metric blue"><div class="metric-top"><span>现金池合计</span><span class="metric-icon">池</span></div><strong>${money(poolTotal)}</strong><small>按身份现金加权比例计提</small></div><div class="card metric orange"><div class="metric-top"><span>佣金类拨出</span><span class="metric-icon">佣</span></div><strong>${money(record.direct+record.indirect+record.repurchase)}</strong><small>直推 + 间推 + 复购</small></div><div class="card metric purple"><div class="metric-top"><span>拨出合计</span><span class="metric-icon">合</span></div><strong>${money(record.payout)}</strong><small>${badge(record.status)}</small></div></div>
+        <div class="card table-card section"><table><thead><tr><th>身份</th><th>现金加权比例</th><th>现金池金额</th><th>同角色平分</th><th>业绩贡献值加权</th></tr></thead><tbody>${poolRows}</tbody></table><div class="notice blue" style="margin:13px 15px"><strong>加权口径</strong>同角色平分部分按该身份人数均分，加权部分按本人<strong>业绩贡献值权重</strong>分配；现金业绩加权按月统计，次月 1 日 0:00 结算发放上月。</div></div>
+        <div class="card detail-card section"><div class="detail-title"><h3>对账结论</h3>${badge(balanced?'对账平':'对账不平')}</div><div class="info-row"><span>直推拉新拨出</span><strong>${money(record.direct)}</strong></div><div class="info-row"><span>间推拨出</span><strong>${money(record.indirect)}</strong></div><div class="info-row"><span>顾客复购拨出</span><strong>${money(record.repurchase)}</strong></div><div class="info-row"><span>系统台账合计</span><strong>${money(calc)}</strong></div><div class="info-row"><span>分润台账拨出</span><strong>${money(record.payout)}</strong></div><div class="info-row"><span>差额</span><strong style="color:${balanced?'var(--brand)':'var(--red)'}">${money(calc-record.payout)}</strong></div><div class="notice ${balanced?'green':'red'}" style="margin-top:12px"><strong>${balanced?'对账平':'对账不平'}</strong>${esc(record.note)}。现金分润按订单实付金额（不含运费）计提，身份不叠加、按订单发生时身份计算。</div></div>`;
+      }
+
+      function withdrawAuditPage(){
+        const filter=state.withdrawalFilter,list=filter==='all'?state.withdrawals:state.withdrawals.filter(x=>x.status===filter);
+        const pending=state.withdrawals.filter(x=>x.status==='待线上财务审核').length,offline=state.withdrawals.filter(x=>x.status==='线下财务审核中').length;
+        const paid=state.withdrawals.filter(x=>x.status==='已打款'),paidAmount=paid.reduce((sum,x)=>sum+x.amount,0),taxTotal=paid.reduce((sum,x)=>sum+x.tax,0);
+        const actions=x=>{
+          if(x.status==='待线上财务审核')return `<button class="btn small primary" data-action="approve-withdrawal" data-id="${x.id}">审核通过</button><button class="btn small danger" data-action="reject-withdrawal" data-id="${x.id}">驳回</button>`;
+          if(x.status==='线下财务审核中')return `<button class="btn small primary" data-action="mark-withdrawal-paid" data-id="${x.id}">登记打款</button>`;
+          return '<span class="cell-sub">流程结束</span>';
+        };
+        const rows=list.map(x=>`<tr><td><div class="cell-main">${x.id}</div><div class="cell-sub">${x.time}</div></td><td><div class="cell-main">${esc(x.user)}</div><div class="cell-sub">${x.phone}</div></td><td><strong>${money(x.amount)}</strong></td><td>${x.beans.toLocaleString('zh-CN')} 豆</td><td>${esc(x.bank)}</td><td>${money(x.tax)}<div class="cell-sub">税费 ${state.settings.taxRate}%</div></td><td>${badge(x.status)}${x.note?`<div class="cell-sub">${esc(x.note)}</div>`:''}${x.paidAt?`<div class="cell-sub">${x.paidAt}</div>`:''}</td><td><div class="table-actions">${actions(x)}</div></td></tr>`).join('');
+        return `${pageHead('WITHDRAW AUDIT','提现财务审核','用户提现申请先经线上财务审核，通过后核对银行卡与实名信息，完成线下审核、代扣税费并于 T+1 打款。驳回须填写原因并回写小程序。',`<button class="btn ghost" data-action="export">导出提现单</button>`)}
+        <div class="grid cols-4"><div class="card metric orange"><div class="metric-top"><span>待线上财务审核</span><span class="metric-icon">待</span></div><strong>${pending}</strong><small>需在当日完成初审</small></div><div class="card metric blue"><div class="metric-top"><span>线下财务审核中</span><span class="metric-icon">审</span></div><strong>${offline}</strong><small>核对银行卡与实名信息</small></div><div class="card metric"><div class="metric-top"><span>本月已打款</span><span class="metric-icon">付</span></div><strong>${money(paidAmount)}</strong><small>T+1 到账</small></div><div class="card metric purple"><div class="metric-top"><span>已代扣税费</span><span class="metric-icon">税</span></div><strong>${money(taxTotal)}</strong><small>按后台配置 ${state.settings.taxRate}% 代扣</small></div></div>
+        <div class="card toolbar section"><div class="filters"><button class="filter ${filter==='all'?'active':''}" data-action="filter-withdrawal" data-status="all">全部申请</button><button class="filter ${filter==='待线上财务审核'?'active':''}" data-action="filter-withdrawal" data-status="待线上财务审核">待线上财务审核</button><button class="filter ${filter==='线下财务审核中'?'active':''}" data-action="filter-withdrawal" data-status="线下财务审核中">线下财务审核中</button><button class="filter ${filter==='已打款'?'active':''}" data-action="filter-withdrawal" data-status="已打款">已打款</button><button class="filter ${filter==='已驳回'?'active':''}" data-action="filter-withdrawal" data-status="已驳回">已驳回</button></div><div class="cell-sub">汇率 1 豆 = ${state.settings.beanRate} 元 · 最低提现 ${state.settings.withdrawMin} 豆</div></div>
+        <div class="card table-card" style="overflow-x:auto"><table style="min-width:1000px"><thead><tr><th>申请单号</th><th>用户</th><th>提现金额</th><th>健康豆扣减</th><th>银行卡</th><th>税费</th><th>状态</th><th>操作</th></tr></thead><tbody>${rows||`<tr><td colspan="8">${empty('暂无提现申请','当前筛选条件下没有提现记录')}</td></tr>`}</tbody></table>${pagination(list.length)}</div>`;
+      }
+
       const renderers={
         dashboard:dashboardPage, provinces:()=>operatorsPage('province'), cities:()=>operatorsPage('city'), applications:applicationsPage, changes:changesPage, stations:stationsPage, 'station-detail':stationDetailPage,
         products:productsPage, coupons:couponsPage, 'orders-all':()=>ordersPage('all'), 'orders-delivery':()=>ordersPage('delivery'), 'orders-pickup':()=>ordersPage('pickup'), 'order-detail':orderDetailPage, refunds:refundsPage,
         'card-batches':batchesPage, cards:cardsPage, 'health-settlement':healthSettlementPage, 'blood-settlement':bloodSettlementPage, blood:()=>bloodPage('all'), anomalies:()=>bloodPage('anomaly'), 'blood-detail':bloodDetailPage, reports:reportsPage,
-        users:usersPage, regions:regionsPage, settings:settingsPage, admins:adminsPage, roles:rolesPage, logs:logsPage
+        users:usersPage, regions:regionsPage, settings:settingsPage, admins:adminsPage, roles:rolesPage, logs:logsPage,
+        'distribution-dashboard':distributionDashboardPage, identity:identityPage, 'promotion-config':promotionConfigPage, 'commission-config':commissionConfigPage, 'distribution-agents':distributionAgentsPage, 'agent-relations':agentRelationsPage, 'agent-contribution':agentContributionPage, 'agent-earnings':agentEarningsPage, 'shares-ledger':sharesLedgerPage, 'equity-config':equityConfigPage, 'equity-settlement':equitySettlementPage, 'distribution-reconcile':distributionReconcilePage, 'withdraw-audit':withdrawAuditPage
       };
 
-      function activeNav(){ if(state.page==='station-detail')return 'stations'; if(state.page==='order-detail'){const x=state.orders.find(o=>o.id===state.selectedOrder);return x?.type==='快递配送'?'orders-delivery':'orders-pickup';} if(state.page==='blood-detail'){const x=state.bloodForms.find(b=>b.id===state.selectedBlood);return x?.status==='样本异常'?'anomalies':'blood';} return state.page; }
-      function updateNav(){ document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===activeNav())); $('#applicationCount').textContent=state.applications.filter(x=>x.status==='待审核').length; $('#changeCount').textContent=state.changes.filter(x=>x.status==='待审核').length; $('#shippingCount').textContent=state.orders.filter(x=>x.status==='待发货').length; $('#refundCount').textContent=state.orders.filter(x=>x.status==='退款申请').length; $('#anomalyCount').textContent=state.bloodForms.filter(x=>x.status==='样本异常').length; }
+      function activeNav(){ if(state.page==='station-detail')return 'stations'; if(state.page==='agent-relations'||state.page==='agent-contribution'||state.page==='agent-earnings')return 'distribution-agents'; if(state.page==='order-detail'){const x=state.orders.find(o=>o.id===state.selectedOrder);return x?.type==='快递配送'?'orders-delivery':'orders-pickup';} if(state.page==='blood-detail'){const x=state.bloodForms.find(b=>b.id===state.selectedBlood);return x?.status==='样本异常'?'anomalies':'blood';} return state.page; }
+      function updateNav(){ document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===activeNav())); $('#applicationCount').textContent=state.applications.filter(x=>x.status==='待审核').length; $('#changeCount').textContent=state.changes.filter(x=>x.status==='待审核').length; $('#shippingCount').textContent=state.orders.filter(x=>x.status==='待发货').length; $('#refundCount').textContent=state.orders.filter(x=>x.status==='退款申请').length; $('#anomalyCount').textContent=state.bloodForms.filter(x=>x.status==='样本异常').length; $('#withdrawCount').textContent=state.withdrawals.filter(x=>x.status==='待线上财务审核').length; }
       function render(scroll=true){ pageRoot.innerHTML=(renderers[state.page]||dashboardPage)(); updateNav(); if(scroll)window.scrollTo({top:0,behavior:'smooth'}); }
       function go(page){ state.page=page; render(); }
       function toast(message){ const el=$('#toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2300); }
@@ -1059,9 +1619,19 @@
       }
 
       function userDetailModal(id){
-        const x=state.users.find(user=>user.id===id),healthStations=state.stations.filter(station=>station.health&&station.status==='启用');
+        const x=state.users.find(user=>user.id===id);
+        if(!x)return toast('未找到该用户');
+        const healthStations=state.stations.filter(station=>station.health&&station.status==='启用');
         const options=healthStations.map(station=>`<option value="${station.id}" ${x.stationId===station.id?'selected':''}>${esc(station.name)} · ${esc(station.city)}</option>`).join('');
-        showModal('用户详情',`<div class="info-row"><span>用户</span><strong>${esc(x.name)} · ${x.phone}</strong></div><div class="info-row"><span>所属城市</span><strong>${x.city}</strong></div><div class="info-row"><span>累计订单</span><strong>${x.orders} 笔</strong></div><div class="info-row"><span>创建采血单</span><strong>${x.blood} 张</strong></div><div class="info-row"><span>工作人员身份</span><strong>${esc(x.worker)}</strong></div><div class="info-row"><span>当前绑定站点</span><strong>${x.stationId?esc(stationName(x.stationId)):'—'}</strong></div><label class="field" style="margin-top:14px"><span>绑定健康服务站点 *</span><select id="userBindingStation"><option value="">请选择健康服务站点</option>${options}</select></label>`,`<button class="btn ghost" data-action="close-modal">关闭</button>${x.stationId?`<button class="btn danger" data-action="unbind-user-station" data-id="${x.id}">解绑当前合作站</button>`:''}<button class="btn primary" data-action="bind-user-station" data-id="${x.id}">${x.stationId?'保存绑定站点':'绑定站点'}</button>`,true);
+        showModal('用户详情',`<div class="info-row"><span>用户</span><strong>${esc(x.name)} · ${x.phone}</strong></div><div class="info-row"><span>所属城市</span><strong>${esc(x.city)}</strong></div><div class="info-row"><span>累计订单</span><strong>${x.orders} 笔</strong></div><div class="info-row"><span>创建采血单</span><strong>${x.blood} 张</strong></div><div class="info-row"><span>工作人员身份</span><strong>${esc(x.worker)}</strong></div><div class="detail-title" style="margin-top:18px"><h3>分销信息</h3>${idBadge(x.identity)}</div><div class="info-row"><span>推荐人 / 绑定时间</span><strong>${x.inviter?esc(x.inviter):'—'} · ${esc(x.bindTime||'—')}</strong></div><div class="info-row"><span>业绩贡献值 / 有效会员</span><strong>${money(x.contribution||0)} / ${x.validMembers||0} 人</strong></div><div class="info-row"><span>股份贡献值 / 累计销量</span><strong>${(x.shareContribution||0).toLocaleString('zh-CN')} 股 / ${x.salesSets||0} 套</strong></div><div class="info-row"><span>健康豆余额 / 持股数</span><strong>${money(x.beans||0)} / ${(x.shares||0).toLocaleString('zh-CN')} 股</strong></div><div class="notice blue" style="margin-top:12px"><strong>身份来源</strong>注册即会员，自购任意套餐晋级健康管家；业绩三条件同时达标自动晋级；健康顾问及以上可由运营在「分销员管理」中登记身份认购并置级，置级后即时生效且不降级。</div><div class="detail-title" style="margin-top:18px"><h3>站点绑定</h3></div><label class="field"><span>绑定健康服务站点 *</span><select id="userBindingStation"><option value="">请选择健康服务站点</option>${options}</select></label>`,`<button class="btn ghost" data-action="close-modal">关闭</button>${x.stationId?`<button class="btn danger" data-action="unbind-user-station" data-id="${x.id}">解绑当前合作站</button>`:''}<button class="btn primary" data-action="bind-user-station" data-id="${x.id}">${x.stationId?'保存绑定站点':'绑定站点'}</button>`,true);
+      }
+
+      function subscribeModal(id){
+        const x=state.users.find(user=>user.id===id);
+        if(!x)return toast('未找到该分销员');
+        const targets=Object.values(state.promotionConfig).filter(item=>item.subscribable).sort((a,b)=>a.tier-b.tier);
+        const options=targets.map(item=>`<option value="${esc(item.name)}" ${x.identity===item.name?'selected':''}>${esc(item.name)}</option>`).join('');
+        showModal('身份认购登记',`<div class="notice green" style="margin-bottom:14px"><strong>认购即置级</strong>登记成功后该分销员直接置为所选身份，身份权益、提成比例与股权权益即时生效，永久保留、不降级。</div><div class="info-row"><span>分销员</span><strong>${esc(x.name)} · ${x.phone}</strong></div><div class="info-row"><span>当前身份</span><strong>${idBadge(x.identity)}</strong></div><label class="field" style="margin-top:14px"><span>目标身份 *</span><select id="subscribeTarget">${options}</select></label><div class="field"><span>认购凭证（产品组合清单 / 认购协议）</span><label class="upload-box" for="subscribeProof"><input class="upload-input" id="subscribeProof" type="file" accept="image/png,image/jpeg,application/pdf"><span id="subscribeProofState"><span class="upload-mark">凭</span><strong>点击上传认购凭证</strong><small>支持图片或 PDF，仅作原型模拟，不实际存储</small></span></label></div><label class="field"><span>登记备注</span><textarea id="subscribeNote">线下签订认购协议，财务已确认</textarea></label><div class="notice"><strong>仅支持四档目标身份</strong>健康顾问 / 健康大使 / 联创 / 董事；健康管家由会员自购套餐自动晋级，不在此登记。</div>`,`<button class="btn ghost" data-action="close-modal">取消</button><button class="btn primary" data-action="confirm-subscribe" data-id="${x.id}">确认登记并置级</button>`,true);
       }
 
       function inventoryEditModal(id){
@@ -1268,6 +1838,106 @@
         if(a==='open-create-admin'){ const enabledRoles=state.roles.filter(role=>role.status==='启用'),defaultRole=enabledRoles.find(role=>role.code==='ORDER_SERVICE')||enabledRoles[0],roleOptions=enabledRoles.map(role=>`<option value="${esc(role.name)}" ${role.id===defaultRole.id?'selected':''}>${esc(role.name)} · ${esc(role.scope)}</option>`).join('');return showModal('创建后台账号',`<label class="field"><span>账号名称 *</span><input id="adminName" value="客服运营"></label><div class="field-grid"><label class="field"><span>角色 *</span><select id="adminRole">${roleOptions}</select></label><label class="field"><span>数据范围 *</span><select id="adminScope">${adminScopeOptions(defaultRole.name)}</select><small id="adminScopeHint" style="display:block;margin-top:6px;color:var(--muted);font-size:9px;line-height:1.5">${adminScopeHint(defaultRole.name)}</small></label></div><label class="field"><span>登录账号 *</span><input id="adminAccount" value="service@anpuke.com"></label><div class="notice blue"><strong>数据权限由角色与区域共同确定</strong>切换角色后，数据范围会按该角色的全国、省级或城市级权限自动更新；省市选项来自“行政区划管理”的启用区域。</div>`,`<button class="btn ghost" data-action="close-modal">取消</button><button class="btn primary" data-action="confirm-create-admin">创建账号</button>`); }
         if(a==='confirm-create-admin'){ const name=$('#adminName').value.trim(),account=$('#adminAccount').value.trim(),role=$('#adminRole').value,scope=$('#adminScope').value;if(!name||!account||!scope)return toast('请填写完整账号信息和数据范围');state.admins.push({id:'AD'+Date.now().toString().slice(-4),name,role,scope,account,status:'启用',last:'尚未登录'});addLog('后台账号','创建账号',`${name} · ${scope}`);closeModal();render(false);return toast('后台账号已创建'); }
         if(a==='toggle-admin'){ const x=state.admins.find(v=>v.id===el.dataset.id); x.status=x.status==='启用'?'停用':'启用'; render(false); return toast(`账号已${x.status}`); }
+        /* ---------- 分销管理 ---------- */
+        if(a==='save-promotion-config'){
+          const tiers=Object.values(state.promotionConfig);
+          for(const item of tiers){
+            if(item.metrics){
+              const direct=Number($('#promo_'+item.tier+'_direct').value),valid=Number($('#promo_'+item.tier+'_valid').value),sets=Number($('#promo_'+item.tier+'_sets').value);
+              if(![direct,valid,sets].every(value=>Number.isInteger(value)&&value>=0))return toast(item.name+'：三项业绩条件必须为不小于 0 的整数');
+            }
+          }
+          tiers.forEach(item=>{
+            if(item.metrics){item.direct=Number($('#promo_'+item.tier+'_direct').value);item.validMembers=Number($('#promo_'+item.tier+'_valid').value);item.salesSets=Number($('#promo_'+item.tier+'_sets').value);}
+          });
+          addLog('分销管理','保存晋级配置',tiers.map(item=>item.name).join(' / '));
+          render(false);return toast('晋级配置已保存并即时生效');
+        }
+        if(a==='save-commission-config'){
+          const cfg=state.commissionConfig,rows=[];
+          for(const row of cfg.rows){
+            const direct=Number($('#cmb_'+row.key+'_direct').value),indirect=row.key==='member'?0:Number($('#cmb_'+row.key+'_indirect').value),repurchase=Number($('#cmb_'+row.key+'_repurchase').value),split=Number($('#cmb_'+row.key+'_split').value)||0,weight=Number($('#cmb_'+row.key+'_weight').value)||0;
+            if([direct,indirect,repurchase,split,weight].some(value=>!Number.isFinite(value)||value<0||value>100))return toast('比例需在 0–100 之间');
+            if(split+weight>100)return toast(row.name+'：平分与加权合计不能超过 100%');
+            rows.push({key:row.key,name:row.name,direct,indirect,repurchase,split,weight});
+          }
+          cfg.rows=rows;
+          addLog('分销管理','保存提成配置','全部套餐统一比例 · 6 档身份');
+          render(false);return toast('提成配置已保存，全部套餐统一生效');
+        }
+        if(a==='view-agent-relations'){ state.selectedAgentId=el.dataset.id; return go('agent-relations'); }
+        if(a==='view-agent-contribution'){ state.selectedAgentId=el.dataset.id; return go('agent-contribution'); }
+        if(a==='view-agent-earnings'){ state.selectedAgentId=el.dataset.id; state.agentEarningsTab='cash'; return go('agent-earnings'); }
+        if(a==='agent-earnings-tab'){ state.agentEarningsTab=el.dataset.value; render(false); return; }
+        if(a==='filter-share-type'){ state.shareFilter=el.dataset.type;render(false);return; }
+        if(a==='clear-share-filters'){ state.shareUserName='';state.shareDateFrom='';state.shareDateTo='';render(false);return; }
+        if(a==='view-share-record')return shareRecordModal(el.dataset.id);
+        if(a==='save-equity-config'){
+          const cfg=state.equityConfig,grantPerSet=Number($('#grantPerSet').value),grantApplicable=[...document.querySelectorAll('[data-grant-identity]:checked')].map(input=>input.value);
+          if(!Number.isInteger(grantPerSet)||grantPerSet<0)return toast('基础赠送股数必须为不小于 0 的整数');
+          if(!grantApplicable.length)return toast('请至少选择一个适用基础赠送的身份');
+          const team=cfg.teamReward.map((item,index)=>{const split=Number($('#team_'+index+'_split').value),weight=Number($('#team_'+index+'_weight').value);return {name:item.name,split,weight,ratio:split+weight};});
+          if(team.some(item=>!Number.isFinite(item.split)||!Number.isFinite(item.weight)||item.split<0||item.weight<0||item.split+item.weight>100))return toast('团队奖励比例需在 0–100 之间且平分与加权合计不超过 100%');
+          const company=cfg.company.map((item,index)=>({name:item.name,type:item.type,ratio:Number($('#company_'+index+'_ratio').value),years:Number($('#company_'+index+'_years').value)}));
+          if(company.some(item=>!Number.isFinite(item.ratio)||item.ratio<0||item.ratio>100||!Number.isInteger(item.years)||item.years<1))return toast('公司股权比例需在 0–100，转实股年限为不小于 1 的整数');
+          cfg.grantPerSet=grantPerSet;cfg.grantApplicable=grantApplicable;cfg.teamReward=team;cfg.company=company;
+          addLog('分销管理','保存股权配置','基础赠送 1 套='+grantPerSet+' 股 · 团队奖励与公司股权已更新');
+          render(false);return toast('股权配置已保存');
+        }
+        if(a==='query-reconcile'){ const month=$('#reconcileMonth').value; if(!month)return toast('请选择对账月份'); state.reconcileMonth=month; render(false); return toast('已查询 '+month+' 分润对账'); }
+        if(a==='filter-withdrawal'){ state.withdrawalFilter=el.dataset.status;render(false);return; }
+        if(a==='approve-withdrawal'){
+          const item=state.withdrawals.find(x=>x.id===el.dataset.id);
+          if(!item||item.status!=='待线上财务审核')return toast('该申请状态已变更');
+          item.status='线下财务审核中';item.note='线上财务审核通过，待核对银行卡与实名信息';
+          addLog('分销管理','提现线上审核通过',item.id+' · '+item.user+' · '+money(item.amount));
+          render(false);return toast('线上财务审核已通过，转入线下财务审核');
+        }
+        if(a==='reject-withdrawal'){
+          const item=state.withdrawals.find(x=>x.id===el.dataset.id);
+          if(!item||item.status!=='待线上财务审核')return toast('该申请状态已变更');
+          return showModal('驳回提现申请',`<div class="notice red" style="margin-bottom:14px"><strong>驳回后回写小程序</strong>用户将在提现进度页看到驳回原因，可修改后重新发起。</div><div class="info-row"><span>申请单号</span><strong>${item.id}</strong></div><div class="info-row"><span>用户</span><strong>${esc(item.user)} · ${item.phone}</strong></div><div class="info-row"><span>提现金额</span><strong>${money(item.amount)}</strong></div><label class="field" style="margin-top:14px"><span>驳回原因 *</span><textarea id="withdrawalRejectReason" placeholder="请填写驳回原因"></textarea></label>`,`<button class="btn ghost" data-action="close-modal">取消</button><button class="btn danger" data-action="confirm-reject-withdrawal" data-id="${item.id}">确认驳回</button>`);
+        }
+        if(a==='confirm-reject-withdrawal'){
+          const reason=($('#withdrawalRejectReason')?.value||'').trim(),item=state.withdrawals.find(x=>x.id===el.dataset.id);
+          if(!item)return toast('未找到该提现申请');
+          if(!reason)return toast('请填写驳回原因');
+          item.status='已驳回';item.note=reason;
+          addLog('分销管理','驳回提现申请',item.id+' · '+reason);
+          closeModal();render(false);return toast('已驳回，原因已回写小程序');
+        }
+        if(a==='mark-withdrawal-paid'){
+          const item=state.withdrawals.find(x=>x.id===el.dataset.id);
+          if(!item||item.status!=='线下财务审核中')return toast('该申请状态已变更');
+          item.status='已打款';item.paidAt=now();item.note='线下审核通过，税费已代扣，T+1 打款';
+          addLog('分销管理','提现登记打款',item.id+' · '+money(item.amount));
+          render(false);return toast('已登记打款，T+1 到账并回写小程序');
+        }
+        if(a==='open-subscribe')return subscribeModal(el.dataset.id);
+        if(a==='confirm-subscribe'){
+          const user=state.users.find(x=>x.id===el.dataset.id),targetName=$('#subscribeTarget').value,cfg=Object.values(state.promotionConfig).find(item=>item.name===targetName),note=($('#subscribeNote')?.value||'').trim(),proof=$('#subscribeProof')?.files[0];
+          if(!user)return toast('未找到该分销员');
+          if(!cfg)return toast('请选择目标身份');
+          const previous=user.identity;
+          user.identity=targetName;
+          const oldEntry=state.distributionStats.identities.find(item=>item.name===previous),newEntry=state.distributionStats.identities.find(item=>item.name===targetName);
+          if(oldEntry)oldEntry.count=Math.max(0,oldEntry.count-1);
+          if(newEntry)newEntry.count+=1;
+          let detail=user.name+' · '+previous+' → '+targetName;
+          if(proof)detail+=' · 凭证 '+proof.name;
+          if(note)detail+=' · '+note;
+          addLog('分销管理','身份认购登记',detail);
+          closeModal();render(false);return toast('已登记身份认购，身份已置级');
+        }
+        if(a==='save-bean-settings'){
+          const beanRate=Number($('#beanRate').value),withdrawMin=Number($('#withdrawMin').value),taxRate=Number($('#taxRate').value);
+          if(!Number.isFinite(beanRate)||beanRate<=0)return toast('健康豆汇率必须大于 0');
+          if(!Number.isInteger(withdrawMin)||withdrawMin<0)return toast('最低提现额度必须为不小于 0 的整数');
+          if(!Number.isFinite(taxRate)||taxRate<0||taxRate>100)return toast('税费比例需在 0–100 之间');
+          state.settings.beanRate=beanRate;state.settings.withdrawMin=withdrawMin;state.settings.taxRate=taxRate;
+          addLog('分销管理','保存健康豆配置','汇率 1:'+beanRate+' · 最低 '+withdrawMin+' 豆 · 税费 '+taxRate+'%');
+          render(false);return toast('健康豆与提现配置已保存并即时生效');
+        }
       });
 
       document.addEventListener('change', event => {
@@ -1288,6 +1958,16 @@
         if(event.target.id==='cardImportFile'&&event.target.files[0]){const file=event.target.files[0],host=$('#importFileState');host.innerHTML=`<span class="upload-mark">✓</span><strong>${esc(file.name)}</strong><small>文件已选择，点击“确认导入”后自动校验并生成批次号</small>`;}
         if(event.target.id==='reportPdfFile'&&event.target.files[0]){const file=event.target.files[0],host=$('#reportPdfState'),valid=/\.pdf$/i.test(file.name)&&file.size<=20*1024*1024;host.innerHTML=`<span class="upload-mark">${valid?'✓':'!'}</span><strong>${esc(file.name)}</strong><small>${valid?`PDF 已选择 · ${(file.size/1024/1024).toFixed(2)} MB`:'文件格式不正确或超过 20 MB，请重新选择'}</small>`;}
         if(event.target.id==='batchReportZipFile'&&event.target.files[0]){const file=event.target.files[0],host=$('#batchReportZipState'),valid=/\.zip$/i.test(file.name);host.innerHTML=`<span class="upload-mark">${valid?'✓':'!'}</span><strong>${esc(file.name)}</strong><small>${valid?'ZIP 压缩包已选择，系统将按 PDF 文件名逐一匹配':'文件格式不正确，请选择 ZIP 压缩包'}</small>`;}
+        if(event.target.id==='userIdentityFilter'){state.userIdentityFilter=event.target.value;render(false);}
+        if(event.target.id==='agentIdentityFilter'){state.agentIdentityFilter=event.target.value;render(false);}
+        if(event.target.id==='agentContributionMonth'){state.agentContributionMonth=event.target.value;render(false);}
+        if(event.target.id==='equityMonth'){state.equityMonth=event.target.value;render(false);}
+        if(event.target.id==='shareMonthSel'){state.shareMonth=event.target.value;render(false);}
+        if(event.target.id==='shareYearSel'){state.shareYear=event.target.value;render(false);}
+        if(event.target.id==='shareDateFrom'){state.shareDateFrom=event.target.value;render(false);}
+        if(event.target.id==='shareDateTo'){state.shareDateTo=event.target.value;render(false);}
+        if(event.target.id==='reconcileMonth'){state.reconcileMonth=event.target.value;render(false);}
+        if(event.target.id==='subscribeProof'&&event.target.files[0]){const file=event.target.files[0],host=$('#subscribeProofState');if(host)host.innerHTML=`<span class="upload-mark">✓</span><strong>${esc(file.name)}</strong><small>凭证已选择（原型模拟，不实际上传）</small>`;}
       });
       document.addEventListener('input', event => {
         if(event.target.id==='couponUserSearch'){const query=event.target.value.trim().toLowerCase();document.querySelectorAll('[data-coupon-user-row]').forEach(row=>row.hidden=!row.dataset.search.includes(query));}
@@ -1296,11 +1976,140 @@
         if(event.target.id==='orderSearch'){state.orderQuery=event.target.value; const kind=state.page==='orders-delivery'?'delivery':state.page==='orders-pickup'?'pickup':'all',temp=document.createElement('div');temp.innerHTML=ordersPage(kind);$('#orderTable').outerHTML=temp.querySelector('#orderTable').outerHTML;}
         if(event.target.id==='bloodSearch'){state.bloodQuery=event.target.value; const temp=document.createElement('div');temp.innerHTML=bloodPage(state.page==='anomalies'?'anomaly':'all');$('#bloodTable').outerHTML=temp.querySelector('#bloodTable').outerHTML;}
         if(event.target.id==='userSearch'){state.userQuery=event.target.value; const temp=document.createElement('div');temp.innerHTML=usersPage();$('#userTable').outerHTML=temp.querySelector('#userTable').outerHTML;}
+        if(event.target.id==='agentSearch'){state.agentSearch=event.target.value; const temp=document.createElement('div');temp.innerHTML=distributionAgentsPage();$('#agentTable').outerHTML=temp.querySelector('#agentTable').outerHTML;}
         if(event.target.id==='reportSearch'){state.reportQuery=event.target.value;const temp=document.createElement('div');temp.innerHTML=reportsPage();$('#reportTable').outerHTML=temp.querySelector('#reportTable').outerHTML;}
         if(event.target.id==='regionSearch'){state.regionQuery=event.target.value;const temp=document.createElement('div');temp.innerHTML=regionsPage();$('#regionCityTable').outerHTML=temp.querySelector('#regionCityTable').outerHTML;}
+        if(event.target.id==='shareUserName'){state.shareUserName=event.target.value;const temp=document.createElement('div');temp.innerHTML=sharesLedgerPage();$('#shareDetailTable').outerHTML=temp.querySelector('#shareDetailTable').outerHTML;}
       });
       modalLayer.addEventListener('click',e=>{if(e.target===modalLayer)closeModal();});
       document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+      /* ---------- 需求文档抽屉 ---------- */
+      const REQ_DOC_MD = `# 安派科管理后台 · 分销模式需求文档
+
+## 一、页面概述
+
+**页面名称**：分销看板、身份管理、晋级配置、提成配置、分销员管理（含分销关系、贡献值、查看业绩三个子页与身份认购）、股份台账、股权配置、股权结算、分润对账、提现财务审核（含 C 端用户身份列、业务参数健康豆配置）
+
+**核心目标**：在管理后台集中配置与运营 C 端分销体系。维护 6 档身份与标签、业绩三条件、全部套餐统一的身份提成比例组；按月统计业绩贡献值 / 权重与股份贡献值 / 权重两套口径，分别用于现金业绩加权与团队奖励分配；登记三类股权并按月结算、按年核算分红；对现金分润对账并完成提现的线上财务审核。现金业绩加权与股权团队奖励均按月结算，次月 1 日 0:00 结算发放上月。平台价值：把复杂的分销规则收敛为可配置、可查询、可对账的运营能力。
+
+## 二、字段清单
+
+| 字段 | 类型 | 必填/可选 | 校验规则 | 默认值 | 示例 | 数据来源 |
+|---|---|---|---|---|---|---|
+| 身份名称 / 标签底色 | 文本 / 色值 | 必填 | 正式名与色板一致，不可重复 | — | 健康顾问 / #2f6fd0 | 身份管理维护 |
+| 晋级三条件 | 数值×3 | 必填 | ≥0 整数，按身份配置 | 直推 5/有效会员 60/销量 100 | 健康顾问条件 | 晋级配置维护 |
+| 提成比例组 | 百分比矩阵 | 必填 | 0–100，全部套餐固定适用 | 默认组 | 直推 20% / 间推 5% / 复购 20% | 提成配置维护 |
+| 业绩贡献值 / 业绩权重 | 金额 / 百分比 | 系统计算 | ≥0；权重 0–100% | — | ¥126,800 / 5.85% | 下线销售业绩合计（同级截断），按自然月统计 |
+| 股份贡献值 / 股份权重 | 股数 / 百分比 | 系统计算 | ≥0；1 套=1 股；权重 0–100% | — | 1,218 股 / 2.51% | 下线订单赠股合计（同级截断），按自然月统计 |
+| 股份台账记录 | 记录 | 系统生成 | 类型：基础赠送/团队奖励/公司股权 | — | 基础赠送 +1 股 | 订单成交、月度结算、股权登记 |
+| 股权配置项 | 比例/年限 | 必填 | 比例 0–100，年限正整数 | 1 套=1 股 | 联创 10% 期权 3 年转实股 | 股权配置维护 |
+| 月度结算记录 | 结算记录 | 系统生成 | 现金加权与团队奖励均按月，次月 1 日 0:00 结算发放 | — | 2026-08 结算 | 结算任务自动生成 |
+| 提现申请 | 记录 | 用户发起 | 状态六步流转，驳回必填原因 | — | W20260826001 | 小程序提现页提交 |
+| 健康豆汇率/门槛/税费 | 数值 | 必填 | 汇率>0，比例 0–100 | 1 / 100 / 10% | — | 业务参数维护 |
+
+## 三、数据来源（业务层面）
+
+- 身份与标签：运营在身份管理维护，与权益、提成比例关联，变更即时生效并同步小程序。
+- 晋级条件与认购区间：运营在晋级配置维护；业绩达标由系统自动置级，认购由运营在用户详情登记置级。
+- 提成比例组：运营在提成配置按「身份」维护，全部套餐固定适用同一组比例；订单计提时按订单发生时的身份取值，不回溯。
+- 业绩贡献值与业绩权重：系统按下线销售业绩金额合计计算，同身份下线截断；按自然月统计，用于现金业绩加权的加权部分。
+- 股份贡献值与股份权重：系统按下线订单赠股数量合计计算（1 套 = 1 股），同身份下线截断；按自然月统计，用于团队奖励的加权部分。
+- 股份台账：基础赠送由订单成交即时记录；团队奖励由系统在次月 1 日 0:00 自动结算生成；公司股权由运营按股份贡献值权重分配登记。
+- 股权结算：系统于次月 1 日 0:00 自动结算上月全网赠股总量与各身份比例（平分 + 股份贡献值加权），无需人工操作。
+- 现金结算：直推 / 间推 / 顾客复购佣金订单支付后实时到账；现金业绩加权按月统计，次月 1 日 0:00 结算发放上月。
+- 提现申请：用户在小程序提现页提交，后台完成线上财务审核，线下财务审核与打款结果回写状态。
+
+## 四、功能与交互逻辑
+
+- 分销看板：汇总分销用户数、晋级人数、分润拨出、赠股总量与身份分布；业绩贡献值 Top 5 与股份贡献值 Top 5 分两个口径展示。
+- 身份管理：维护 6 档身份（不含游客）的正式名、获得方式与权益说明，列表仅展示身份名/获得方式/可享权益三列；获得方式中的认购仅写「或直接认购」不带金额区间；身份与提成比例、前端展示联动。
+- 晋级配置：按身份配置三条件（直推人数/有效会员/累计销量）与晋级路径；保存后自动判定规则即时生效。
+- 提成配置：统一维护所有套餐通用的身份比例组（直推/间推/复购/业绩加权拆分），不按套餐单独配置；现金加权按月统计、次月 1 日 0:00 发放上月。
+- 分销员管理：列表范围覆盖全部会员及以上用户，支持按身份筛选与搜索；列展示分销员、分销身份、直推数、间推数、累计业绩、累计股份；每行提供「分销关系」「贡献值」「查看业绩」「身份认购」四个统一样式按钮（身份认购不含认购金额区间）。
+- 查看业绩：按「业绩收益 / 股权收益 / 晋升记录」三个页签查看——业绩收益为直推拉新/间推/复购/业绩加权的现金明细（实时到账与按月结算标注），股权收益为基础赠送/团队奖励/公司股权台账，晋升记录为该分销员历史身份变更（原身份→新身份、晋升方式、备注）。
+- 分销关系子页：展示该分销员的上级链与直推 / 间推下级列表（身份徽章、绑定时间、累计购买），顶部提供「返回分销员列表」。
+- 贡献值子页：按月切换，展示业绩贡献值 / 权重与股份贡献值 / 权重，以及当月现金业绩加权结算金额与团队奖励结算股数；说明按月统计、次月 1 日 0:00 结算发放。
+- 股份台账：三个页签（基础赠送/团队奖励/公司股权，无全部记录），页签下为筛选区——基础赠送支持姓名搜索与时间段搜索；团队奖励按月切换，展示该月各身份结算台账（身份/计提比例/同角色平分/股份贡献值加权/计提合计/结算时间/状态）与该月发放明细；公司股权按年度切换，展示该年各身份结算台账（联创池 10% 期权、董事池 5% 股权，按股份贡献值权重计算占比）与该年登记明细。
+- 股权配置：配置基础赠送（1 套=1 股及适用身份）、团队奖励比例与拆分、公司股权比例与转实股年限。
+- 股权结算：系统于次月 1 日 0:00 自动结算上月赠股总量（按身份比例拆分为同角色平分与股份贡献值加权），无需人工操作；结算结果进入台账与历史列表。
+- 分润对账：按月核对全网新增业绩、各身份现金池拆分与三类佣金拨出；现金加权按业绩贡献值权重分配并按月结算，出具对账结论。
+- 提现财务审核：待线上审核申请可审核通过或驳回（驳回必填原因）；线下审核通过的申请可登记 T+1 打款并回写状态。
+- C 端用户：列表展示分销身份、推荐人与业绩贡献值，支持按身份筛选；详情仅查看分销信息与站点绑定，不提供认购操作（身份认购已移至「分销员管理」）。
+- 业务参数：健康豆汇率、最低提现额度、税费比例可配置，保存即时生效；现金业绩加权与股权团队奖励均按月结算，次月 1 日 0:00 发放上月。
+
+## 五、页面流转
+
+- 分销看板 → 各分销模块（导航直达）；分销员管理 → 身份认购登记 → 身份置级。
+- 分销员管理 → 分销关系 / 贡献值子页 → 返回分销员列表。
+- 晋级配置/提成配置/股权配置 → 保存后即时生效；股权结算 → 生成月度结算 → 股份台账。
+- 提现财务审核：待线上财务审核 →（通过）线下财务审核中 → 登记打款 → 已打款；（驳回）已驳回。
+- 身份认购仅支持健康顾问/健康大使/联创/董事四档目标身份，健康管家由自购晋级；不填写认购金额。
+
+## 六、边界与状态
+
+- 空态：无提现申请、无台账记录、无结算记录、无分销员或下级时展示空态。
+- 无权限：分销模块受后台角色权限控制，未授权角色不可见。
+- 极端数据：认购金额不在区间内时提示；提成比例超出 0–100 时禁止保存；股权结算重复生成同月结算时拦截提示。
+- 审计：认购、结算、提现审核、配置保存等关键操作写入操作日志。
+- 状态：贡献值子页按月份展示「统计中」（当月未到结算时点）与「已发放」两种状态。
+- 结算时间：直推 / 间推 / 顾客复购佣金订单支付后实时到账；现金业绩加权与股权团队奖励均按月统计，次月 1 日 0:00 结算发放上月。
+`;
+      function mdToHtml(md){
+        const escMd = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        const lines = md.split('\n'); let html = ''; let inTable = false; let tableRow = 0; let inList = false;
+        const inline = s => s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+        const closeList = () => { if(inList){ html += '</ul>'; inList = false; } };
+        const closeTable = () => { if(inTable){ html += '</table>'; inTable = false; tableRow = 0; } };
+        for(const raw of lines){
+          const line = raw.trim();
+          if(!line){ closeList(); closeTable(); continue; }
+          if(/^\|.*\|$/.test(line) && /^\|(\s*:?-{3,}:?\s*\|)+$/.test(line)){ continue; }
+          if(/^\|.*\|$/.test(line)){
+            if(!inTable){ html += '<table>'; inTable = true; tableRow = 0; }
+            const cells = line.slice(1,-1).split('|').map(c=>c.trim());
+            const tag = tableRow===0 ? 'th' : 'td';
+            html += '<tr>' + cells.map(c=>`<${tag}>${inline(escMd(c))}</${tag}>`).join('') + '</tr>';
+            tableRow++;
+            continue;
+          }
+          closeList(); closeTable();
+          if(/^###\s/.test(line)) html += `<h3>${inline(escMd(line.slice(4)))}</h3>`;
+          else if(/^##\s/.test(line)) html += `<h2>${inline(escMd(line.slice(3)))}</h2>`;
+          else if(/^#\s/.test(line)) html += `<h2>${inline(escMd(line.slice(2)))}</h2>`;
+          else if(/^[-*]\s/.test(line)){ if(!inList){ html += '<ul>'; inList = true; } html += `<li>${inline(escMd(line.slice(2)))}</li>`; }
+          else if(/^---$/.test(line)) html += '<hr style="border:0;border-top:1px solid #eef3f2;margin:14px 0">';
+          else html += `<p>${inline(escMd(line))}</p>`;
+        }
+        closeList(); closeTable();
+        return html;
+      }
+      const reqDocOpen = () => { $('#reqDocDrawer').hidden = false; $('#reqDocMask').hidden = false; requestAnimationFrame(()=>$('#reqDocDrawer').classList.add('open')); $('#reqDocFab').setAttribute('aria-expanded','true'); };
+      const reqDocClose = () => { $('#reqDocDrawer').classList.remove('open'); setTimeout(()=>{ $('#reqDocDrawer').hidden = true; $('#reqDocMask').hidden = true; },240); $('#reqDocFab').setAttribute('aria-expanded','false'); };
+      function reqDocCopyMd(){
+        const done = () => toast('已复制 Markdown');
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(REQ_DOC_MD).then(done).catch(()=>{ const ta=document.createElement('textarea'); ta.value=REQ_DOC_MD; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }); }
+        else { const ta=document.createElement('textarea'); ta.value=REQ_DOC_MD; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+      }
+      function reqDocCopyHtml(){
+        const content = mdToHtml(REQ_DOC_MD)
+          .replace(/<table>/g,'<table style="width:100%;margin:10px 0;border-collapse:collapse;font-size:12px">')
+          .replace(/<th>/g,'<th style="border:1px solid #d8e4e1;padding:7px 9px;text-align:left;background:#eef6f4;font-weight:700">')
+          .replace(/<td>/g,'<td style="border:1px solid #d8e4e1;padding:7px 9px;text-align:left;vertical-align:top">');
+        const html = `<div style="font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#172321">${content}</div>`;
+        const done = () => toast('已复制富文本');
+        const fallback = () => { const host=document.createElement('div'); host.contentEditable='true'; host.style.position='fixed'; host.style.left='-9999px'; host.innerHTML=html; document.body.appendChild(host); const range=document.createRange(); range.selectNodeContents(host); const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(range); document.execCommand('copy'); sel.removeAllRanges(); host.remove(); done(); };
+        if(navigator.clipboard && window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html],{type:'text/html'}),'text/plain': new Blob([REQ_DOC_MD],{type:'text/plain'})})]).then(done).catch(fallback); }
+        else fallback();
+      }
+      $('#reqDocFab').addEventListener('click', reqDocOpen);
+      $('#reqDocClose').addEventListener('click', reqDocClose);
+      $('#reqDocMask').addEventListener('click', reqDocClose);
+      $('#reqDocCopyMd').addEventListener('click', reqDocCopyMd);
+      $('#reqDocCopyHtml').addEventListener('click', reqDocCopyHtml);
+      document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#reqDocDrawer').hidden) reqDocClose(); });
+      $('#reqDocBody').innerHTML = mdToHtml(REQ_DOC_MD);
+
       render(false);
     })();
   </script>
